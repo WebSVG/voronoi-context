@@ -1,6 +1,6 @@
 # Voronoi editor: next-level plan
 
-As of 26 December 2026. No editor code has been written and nothing has changed on GitHub.
+As of 26 December 2026. A first version of the new editor exists on the local branch `next`. Nothing has changed on GitHub.
 
 - Live doc of the plan: https://claude.ai/artifact/HfNSuWNb838XS9LxwifGpQ (behind this file since the decisions of 26 December, afternoon)
 - Current mock-up: [collapsible panels](mockups/a2-collapsible.html), or https://claude.ai/artifact/FgxKCycE6arfgjZQ7zirjA
@@ -25,23 +25,36 @@ All on 26 December 2026.
 
 - **Interface:** mock-up A, one panel on the side, with the "Try next" pictures from C. The panel gets collapsible sections: as many open as the height allows, and a section that is opened moves fully into view. "Try next" may sit at the bottom.
 - **Not everything at once:** every function stays reachable, but showing all of them together would overwhelm people. Rare functions, such as relaxation, are harder to find and never disturb the standard flow.
-- **Replacing the old editor:** branch `next`, tag `v1-classic`, the old editor kept under `/classic/`. This approves the method, not the start of the work or the switch.
+- **Replacing the old editor:** branch `next`, tag `v1-classic`, the old editor kept under `/classic/`. This approves the method, not the switch.
 - **Displacement and turbulence stay.** Wassim's idea, not final: a special mode that turns them on and leaves CAD export.
 - **Export at real size.**
 - **Discussions 41 and 42** get no reply until the features are developed.
 - **Plugins are low priority, and Fusion 360 comes last among them.** This replaces the earlier choice of Fusion 360 as first plugin. Other tools come first, for example FreeCAD. Wassim has only a free Fusion account and it is no longer his main CAD program.
 - **Hans Kellner is not contacted now.** First build something and judge whether it works. If it would mostly repeat his add-in without a benefit, drop it. If it is clearly more useful, contacting him about cooperation is optional.
 
+- **Side panel:** version 2 of [a2-collapsible.html](mockups/a2-collapsible.html), the sections with shortcuts on the edge. Sections start open, because scrolling is easy, and people may still close them. The shortcuts show which sections are on screen, and each shortcut is visually tied to its section, for example by a background shade.
+- **The real implementation may start** (26 December 2026, afternoon). It happens on the branch `next`. The switch still needs an approval of its own.
+
+## Where the new editor stands
+
+On 26 December 2026 a first working version exists on the local branch `next` of `../voronoi`, in `engine/` and `app/`. It is not pushed. See `app/README.md` there to run it.
+
+- Works: size in mm, cm and inch, four outlines, SVG import with groups, transforms, several shapes and holes, cell number, evenness, density by direction or picture, bar width, rim, roundness, frame, pieces and lines, "Try next", undo, moving, adding and removing cells, zoom, SVG and DXF at real size, links, design files, seeds of the old editor, relaxation, picture mode for displacement and turbulence.
+- No build step was needed, so putting the site online stays as simple as today.
+- **Not tested yet:** opening the SVG and DXF files in Fusion 360, Inkscape or FreeCAD, and use in Firefox and Safari.
+- Not carried over from the old editor: cutting cells sharply at the outline, and the "walls stick" choice. Not built yet: seamless tiling, text in cells, a gallery.
+
 ## Still open for Wassim
 
-1. Which collapsible panel in [a2-collapsible.html](mockups/a2-collapsible.html): 1 stacked sections, 2 the same with shortcuts on the edge, or 3 four groups? Recommended: 3, because the group titles stay on screen and act as the shortcuts.
-2. Does the picture mode shown in that mock-up fit for displacement and turbulence?
+1. Does the first version feel right, and what should change?
+2. May the branch `next` be pushed to GitHub, where everybody can see it? `master` and both live addresses stay unchanged.
+3. Does an exported file open at the right size in the programs he uses?
 
 Working assumption, not confirmed: when a choice must favour one audience, makers (laser, CNC, 3D printing) come before graphic designers.
 
 Before any Fusion 360 plugin: find out what publishing costs, where it is published, whether Autodesk must be contacted, and whether a free account is enough.
 
-## First step once approved
+## First check of the exported files
 
 Test in Fusion 360 and Inkscape whether an SVG with a stated millimetre size, and coordinates correct at 96 dpi, opens at the right size. The result decides how export is written.
 
@@ -114,7 +127,7 @@ Everything stays in [WebSVG/voronoi](https://github.com/WebSVG/voronoi), so its 
 4. **Switch.** `next` is merged into the main branch. The usual addresses open the new editor, and the old one stays available under `/classic/`.
 5. **Go back if needed.** Restoring the tag brings the old editor back.
 
-The first three steps change nothing for current users. The switch happens only when you approve it. It also changes how the site is put online, because the new editor needs a build step and the old one does not.
+The first three steps change nothing for current users. The switch happens only when you approve it. The new editor needs no build step, so the site is put online the same way as today.
 
 ## No backend and no login
 

@@ -4,8 +4,8 @@ Read [README.md](README.md) for the map and [plan.md](plan.md) for the wishes, d
 
 ## Limits set by the owner
 
-- **No editor code yet.** The owner wants full clarity on the change, and on where the code is stored, before work starts. Mock-ups and plans are fine. Code starts when the owner says so.
-- **The old editor stays as it is.** Change nothing in `../voronoi`, on its `master` branch, or on the two live addresses. The switch to the new editor needs the owner's approval of its own.
+- **Editor code goes on the branch `next` only.** The owner approved the start on 26 December 2026. New code lives in `engine/` and `app/`.
+- **The old editor stays as it is.** Change nothing on the `master` branch of `../voronoi`, in the old files at its root, or on the two live addresses. The switch to the new editor needs the owner's approval of its own.
 - **Editor first, plugins later.** Plugins are low priority. Other tools such as FreeCAD come before Fusion 360, which is pending.
 - **Simple web app.** It opens right away. Every function is reachable, but rare ones stay out of the standard flow. Frontend only. A backend or a login needs a reason the owner accepts.
 - **Free, no ads.**
@@ -41,6 +41,6 @@ Rule of the owner, 2026-12-26. Any computer and any AI agent must be able to con
 ## Where files go
 
 - Knowledge, plans and mock-ups: this folder.
-- Editor code, once approved: WebSVG/voronoi, as [plan.md](plan.md#where-the-code-lives) describes. The owner approved the way of replacing the old editor, but not the start of the work.
+- Editor code: WebSVG/voronoi, branch `next`, as [plan.md](plan.md#where-the-code-lives) describes.
 - Scratch files: `.cache/` here, ignored by git.
 - Never change `../voronoi` from two threads at once. Use a git worktree for parallel work.
