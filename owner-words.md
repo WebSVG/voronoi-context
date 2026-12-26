@@ -33,3 +33,11 @@ After trying the first working version, the same day:
 > The "Rare" section can be just "More" or something and right after Try next no need to hide it in the bottom
 > Use effect, if possible to keep Displacement and turbulence sliders visible but grayed to avoid shift on clicking. same for show cell center if we use a checkbox or something more obvios that does not let the state ambiguous interpreted just from the button color.
 > The link to the user guide and source code should be clear and obvious, and we might have to check if the user guide needs any changes
+
+After trying the second round, the same day:
+
+> * user guide and source code if you could add an arrow that show that they open on a new page and open them in new page. The github source code, if you could add github icon somehow
+> * two shades are definitely much better so you can remove the toggle buttons
+> * https://www.homesmartmesh.com/3dprinting/voronoi-shapes/ is dead, we have currently https://homesmartmesh.github.io/3dprinting/voronoi/ but might move soon in the Electro claude project and electro-context probably, anyway.
+> * Other colours, hint somehow that it is only active or related to Pieces. Make is a bit hard to guess that it is Pieces Lines , Frame but not sure if anythig else could be better, if can make few proposals to decide if we stick with Make
+> * the resizing anchor points, not very obvious as circles but ok, also here not sure, now thing is, on first resize, the text size above the SVG gets selected and when it is selected the resize no longer work, if we can find a fix for that, especially when selected in blue, text of size is no longer visible
