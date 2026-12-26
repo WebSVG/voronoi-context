@@ -67,3 +67,7 @@ After comparing the themes, the same day:
 
 > Let's go for the blue, so we remove the selector all the rest is perfect now.
 > how do we proceed with deployment ? we deploy this next to the old on a sub path, until I test both and we have them link to each other and then toggle ? I want to keep the old later on with a link to the classic webapp or something like that
+
+On putting the new editor online beside the old one, the same day:
+
+> yes, please go ahead, and publish, ok to update firebase only later, we test now the double deployment on github. SVG and DXF are fine, will be testing and bugfixing when dual deployment is done

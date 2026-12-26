@@ -1,6 +1,6 @@
 # Voronoi editor: next-level plan
 
-As of 26 December 2026. The new editor is on the branch `next` of WebSVG/voronoi. The `master` branch and both live sites are unchanged.
+As of 26 December 2026. The new editor is on the branch `next` of WebSVG/voronoi. Since the evening it is also in `master` and online at https://websvg.github.io/voronoi/app/, beside the old editor at https://websvg.github.io/voronoi/. The Firebase site is unchanged.
 
 - Live doc of the plan: https://claude.ai/artifact/HfNSuWNb838XS9LxwifGpQ (behind this file since the decisions of 26 December, afternoon)
 - Current mock-up: [collapsible panels](mockups/a2-collapsible.html), or https://claude.ai/artifact/FgxKCycE6arfgjZQ7zirjA
@@ -56,7 +56,7 @@ On 26 December 2026 a first working version exists on the branch `next` of `../v
 
 - Works: size in mm, cm and inch, four outlines, SVG import with groups, transforms, several shapes and holes, cell number, evenness, density by direction or picture, bar width, rim, roundness, frame, pieces and lines, "Try next", undo, moving, adding and removing cells, zoom, SVG and DXF at real size, links, design files, seeds of the old editor, relaxation, picture mode for displacement and turbulence.
 - No build step was needed, so putting the site online stays as simple as today.
-- **Not tested yet:** opening the SVG and DXF files in Fusion 360, Inkscape or FreeCAD, and use in Firefox and Safari.
+- The owner says that the saved SVG and DXF files are fine (26 December 2026). The programs were not named. **Not tested yet:** use in Firefox and Safari.
 - Not carried over from the old editor: cutting cells sharply at the outline, and the "walls stick" choice. Not built yet: seamless tiling, text in cells, a gallery.
 
 - The user guide of the old editor is the README of `../voronoi`. Much of it doesn't apply to the new editor: seeds, cubic cells, minimum edge, cell cutting, and the unit ratio as a workaround. The new editor has its own page, `app/guide.html`. At the switch, the README needs a new guide section and the old text belongs with the classic version. Its link to the printed examples is dead.
@@ -64,9 +64,9 @@ On 26 December 2026 a first working version exists on the branch `next` of `../v
 
 ## Still open for Wassim
 
-0. May `next` go into `master`, so that the new editor opens at `/voronoi/app/` beside the old one? The owner proposed this way and asked how to proceed.
+0. Testing both editors on GitHub Pages. The bugs he finds get fixed. Then: may the old editor link to the new one?
 1. Does the first version feel right, and what should change?
-2. Does an exported file open at the right size in the programs he uses?
+2. (Answered on 26 December 2026: the saved SVG and DXF files are fine.)
 
 Working assumption, not confirmed: when a choice must favour one audience, makers (laser, CNC, 3D printing) come before graphic designers.
 
@@ -140,14 +140,14 @@ Everything stays in [WebSVG/voronoi](https://github.com/WebSVG/voronoi), so its 
 ### How the new editor replaces the old one
 
 1. **Build beside it.** Done on the branch `next`.
-2. **Put it online beside the old one.** `next` goes into `master`. It only adds the folders `app/` and `engine/`, and no old file changes. GitHub Pages then shows the new editor at https://websvg.github.io/voronoi/app/, and the old one stays at the usual address. The owner tests both there. The new editor already links to the old one.
+2. **Put it online beside the old one.** Done on 26 December 2026 with the owner's approval: `next` (b7da1c6) went into `master`. It only added the folders `app/` and `engine/`. The new editor is at https://websvg.github.io/voronoi/app/, and the old one is unchanged at the usual address. The owner tests both there. The new editor links to the old one.
 3. **Tell the users.** The old editor gets a small link "Try the new editor".
 4. **Switch.** Today's code gets the tag `v1-classic`. The old editor moves to `/classic/` with `src`, `libs`, `data` and `media`. The usual address opens the new editor. `/voronoi/app/` keeps working, because shared links point there. The link "Classic editor" then points to `/classic/`.
 5. **Go back if needed.** Reverting the switch brings the old page back to the usual address.
 
-Steps 2, 3 and 4 each need the owner's approval. Checked on 26 December 2026 on a local copy: both editors work side by side, the old one also works in `/classic/`, and their saved settings don't mix.
+Steps 3 and 4 each need the owner's approval. Checked on 26 December 2026 on a local copy: both editors work side by side, the old one also works in `/classic/`, and their saved settings don't mix.
 
-GitHub Pages updates by itself after a push to `master`. https://voronoi-editor.web.app/ is on Firebase: it needs a separate upload with the owner's Firebase sign-in, and its rule in `firebase.json` shows the old editor for every unknown path. It can stay as it is until the switch.
+GitHub Pages updates by itself after a push to `master`. https://voronoi-editor.web.app/ is on Firebase: it needs a separate upload with the owner's Firebase sign-in, and its rule in `firebase.json` shows the old editor for every unknown path. The owner agreed to update it only later.
 
 ## No backend and no login
 
