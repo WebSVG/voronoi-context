@@ -62,3 +62,8 @@ After trying the fifth round, the same day:
 > * User guide is now a first class service, can we give it a nicer more appealing button not just a link like not sure what to do with the star on github maybe not to keep them next to each other, or what do you think ?
 > * The userguide is by the way amazing top
 > * no cell centers, the dot yes, are enough
+
+After comparing the themes, the same day:
+
+> Let's go for the blue, so we remove the selector all the rest is perfect now.
+> how do we proceed with deployment ? we deploy this next to the old on a sub path, until I test both and we have them link to each other and then toggle ? I want to keep the old later on with a link to the classic webapp or something like that

@@ -47,7 +47,8 @@ All on 26 December 2026.
 - **Guides use moving pictures** where a function changes something. `app/guide/make.mjs` draws them with the engine. They stand still for people who switched off animations.
 
 - **User guide** has a button of its own with a book icon, next to the title. "Star on GitHub" moved away from it, to the bottom left corner of the drawing. The owner likes the guide a lot.
-- **Theme, on trial:** orange had grown to dominate without a decision. The preview has a switch for blue, green, grey and the earlier orange. Blue is recommended and set on the branch `next` until the owner chooses. The colours are in the first lines of `app/style.css`. The pictures of the guides get theirs from `app/guide/make.mjs`.
+- **Theme: blue** (26 December 2026). The owner chose it over green, grey and orange, and finds everything else perfect now. The colours are in the first lines of `app/style.css`. The pictures of the guides get theirs from `app/guide/make.mjs`.
+- **The old editor stays online for good** as the classic version, linked from the new one. "Classic editor" stands beside "Star on GitHub".
 
 ## Where the new editor stands
 
@@ -63,7 +64,7 @@ On 26 December 2026 a first working version exists on the branch `next` of `../v
 
 ## Still open for Wassim
 
-0. Which theme: blue, green, grey or orange?
+0. May `next` go into `master`, so that the new editor opens at `/voronoi/app/` beside the old one? The owner proposed this way and asked how to proceed.
 1. Does the first version feel right, and what should change?
 2. Does an exported file open at the right size in the programs he uses?
 
@@ -138,13 +139,15 @@ Everything stays in [WebSVG/voronoi](https://github.com/WebSVG/voronoi), so its 
 
 ### How the new editor replaces the old one
 
-1. **Build beside it.** Work happens on a branch called `next`. The current branch and both live addresses do not change.
-2. **Preview it.** The new editor gets its own test address, and willing users from the discussions try it.
-3. **Mark the old version.** Before the switch, today’s code gets a permanent tag, `v1-classic`.
-4. **Switch.** `next` is merged into the main branch. The usual addresses open the new editor, and the old one stays available under `/classic/`.
-5. **Go back if needed.** Restoring the tag brings the old editor back.
+1. **Build beside it.** Done on the branch `next`.
+2. **Put it online beside the old one.** `next` goes into `master`. It only adds the folders `app/` and `engine/`, and no old file changes. GitHub Pages then shows the new editor at https://websvg.github.io/voronoi/app/, and the old one stays at the usual address. The owner tests both there. The new editor already links to the old one.
+3. **Tell the users.** The old editor gets a small link "Try the new editor".
+4. **Switch.** Today's code gets the tag `v1-classic`. The old editor moves to `/classic/` with `src`, `libs`, `data` and `media`. The usual address opens the new editor. `/voronoi/app/` keeps working, because shared links point there. The link "Classic editor" then points to `/classic/`.
+5. **Go back if needed.** Reverting the switch brings the old page back to the usual address.
 
-The first three steps change nothing for current users. The switch happens only when you approve it. The new editor needs no build step, so the site is put online the same way as today.
+Steps 2, 3 and 4 each need the owner's approval. Checked on 26 December 2026 on a local copy: both editors work side by side, the old one also works in `/classic/`, and their saved settings don't mix.
+
+GitHub Pages updates by itself after a push to `master`. https://voronoi-editor.web.app/ is on Firebase: it needs a separate upload with the owner's Firebase sign-in, and its rule in `firebase.json` shows the old editor for every unknown path. It can stay as it is until the switch.
 
 ## No backend and no login
 
