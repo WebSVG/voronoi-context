@@ -15,7 +15,7 @@ Turn the [Voronoi editor](https://voronoi-editor.web.app/) into the free, precis
 | [owner-words.md](owner-words.md) | The owner's request for the new editor, word for word |
 | [mockups/](mockups/README.md) | Clickable interface proposals. The current one is `a2-collapsible.html` |
 | [user-stories.md](user-stories.md) | Who uses the editor, for what, and what they ask for. Public sources only |
-| `private/from-emails.md` | Names, email links and visitor figures. Exists only on the owner's PC, ignored by git |
+| `private/from-emails.md` | Names, email links and visitor figures. Ignored by git, so it isn't in a fresh clone. See [below](#set-up-a-new-computer) |
 
 ## Where things are
 
@@ -35,3 +35,20 @@ Turn the [Voronoi editor](https://voronoi-editor.web.app/) into the free, precis
 The editor is plain JavaScript without a build step. `index.html` loads `src/main.js`. The pattern code is in `src/voronoi_diag.js`, `seeds.js` and `shape.js`, the page controls in `src/main.js` and `main_bs.js`. The Voronoi library is `libs/rhill-voronoi-core.js`. `firebase.json` publishes the repository's root folder. What limits the code is listed in [plan.md](plan.md#where-the-editor-stands).
 
 To try it locally, run `python -m http.server 8080 --bind 127.0.0.1` in `../voronoi` and open <http://localhost:8080>.
+
+## Set up a new computer
+
+The three repositories sit next to each other in one folder. Its name and place are free, because all paths here are relative.
+
+1. Install Git and Python, and add the computer's SSH key to GitHub.
+2. Create a folder, such as `WebSVG`, and run this in it:
+
+   ```text
+   git clone git@github.com:WebSVG/voronoi-context.git
+   git clone git@github.com:WebSVG/voronoi.git
+   git clone git@github.com:WebSVG/svg-edge-editor.git
+   ```
+
+3. Create `CLAUDE.md` in that folder with the one line `@voronoi-context/AGENTS.md`.
+4. In the Claude app, add the folder to the app's folders and turn on Remote Control. Put its new path into the project instructions.
+5. If the private notes are needed, ask the owner for the file and save it as `private/from-emails.md`. The original emails are in the owner's mailbox.
