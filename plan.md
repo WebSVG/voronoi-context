@@ -35,6 +35,9 @@ All on 26 December 2026.
 - **Side panel:** version 2 of [a2-collapsible.html](mockups/a2-collapsible.html), the sections with shortcuts on the edge. Sections start open, because scrolling is easy, and people may still close them. The shortcuts show which sections are on screen, and each shortcut is visually tied to its section, for example by a background shade.
 - **The real implementation may start** (26 December 2026, afternoon). It happens on the branch `next`. The switch still needs an approval of its own.
 
+- **Panel, second round** (26 December 2026, evening): "More" replaces "Rarely used" and follows "Try next". On and off choices are checkboxes. Controls that don't apply stay visible but grey, so nothing moves on a click. Links to the user guide and the source code are at the top of the page.
+- **Panel colours:** two soft shades that alternate, on trial. The preview has a switch to compare them with the first colours.
+
 ## Where the new editor stands
 
 On 26 December 2026 a first working version exists on the local branch `next` of `../voronoi`, in `engine/` and `app/`. It is not pushed. See `app/README.md` there to run it.
@@ -44,8 +47,11 @@ On 26 December 2026 a first working version exists on the local branch `next` of
 - **Not tested yet:** opening the SVG and DXF files in Fusion 360, Inkscape or FreeCAD, and use in Firefox and Safari.
 - Not carried over from the old editor: cutting cells sharply at the outline, and the "walls stick" choice. Not built yet: seamless tiling, text in cells, a gallery.
 
+- The user guide of the old editor is the README of `../voronoi`. Much of it doesn't apply to the new editor: seeds, cubic cells, minimum edge, cell cutting, and the unit ratio as a workaround. The new editor has its own page, `app/guide.html`. At the switch, the README needs a new guide section and the old text belongs with the classic version.
+
 ## Still open for Wassim
 
+0. Two soft shades, or the first colours?
 1. Does the first version feel right, and what should change?
 2. May the branch `next` be pushed to GitHub, where everybody can see it? `master` and both live addresses stay unchanged.
 3. Does an exported file open at the right size in the programs he uses?

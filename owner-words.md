@@ -26,3 +26,10 @@ After trying the three collapsible panels, the same day:
 
 > I like the 2 shortcuts, and we can even leave them alwas expanded, not sure if we save space or keep the option for users if they want to collapse them, but usually scrolling with the mouse is easy so the shortcut are really practical and give and overview, important though to keep track which ones are wisible highlighted with the shortcuts and not sure how but we should make visual linkage between each shortcut and its section maybe bkg shade or something.
 > Are we settled for a real live implementation attempt ? If so please go ahead
+
+After trying the first working version, the same day:
+
+> the shortcuts are really great, but too any colors, can we make the shades softer and simply alternate between two of them to keep close to an overall site theme, lybe let's try that to copare
+> The "Rare" section can be just "More" or something and right after Try next no need to hide it in the bottom
+> Use effect, if possible to keep Displacement and turbulence sliders visible but grayed to avoid shift on clicking. same for show cell center if we use a checkbox or something more obvios that does not let the state ambiguous interpreted just from the button color.
+> The link to the user guide and source code should be clear and obvious, and we might have to check if the user guide needs any changes
