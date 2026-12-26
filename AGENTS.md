@@ -32,7 +32,7 @@ Rule of the owner, 2026-12-26. Any computer and any AI agent must be able to con
 - Rules go into `AGENTS.md` or a file it links to. A file for one tool, such as `CLAUDE.md`, only points there.
 - Use paths relative to the repository or the development folder, not the path of one computer.
 - Only disposable, generated test files stay uncommitted, in `.cache/`.
-- The private notes below are the exception.
+- The private notes below stay out of git. They are kept in the owner's private Google Drive folder `Projects/voronoi`.
 
 ## Private material
 

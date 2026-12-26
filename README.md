@@ -51,4 +51,4 @@ The three repositories sit next to each other in one folder. Its name and place 
 
 3. Create `CLAUDE.md` in that folder with the one line `@voronoi-context/AGENTS.md`.
 4. In the Claude app, add the folder to the app's folders and turn on Remote Control. Put its new path into the project instructions.
-5. If the private notes are needed, ask the owner for the file and save it as `private/from-emails.md`. The original emails are in the owner's mailbox.
+5. If the private notes are needed, copy `PRIVATE-from-emails.md` from the owner's private Google Drive folder `Projects/voronoi` to `private/from-emails.md`.
