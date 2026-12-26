@@ -41,3 +41,10 @@ After trying the second round, the same day:
 > * https://www.homesmartmesh.com/3dprinting/voronoi-shapes/ is dead, we have currently https://homesmartmesh.github.io/3dprinting/voronoi/ but might move soon in the Electro claude project and electro-context probably, anyway.
 > * Other colours, hint somehow that it is only active or related to Pieces. Make is a bit hard to guess that it is Pieces Lines , Frame but not sure if anythig else could be better, if can make few proposals to decide if we stick with Make
 > * the resizing anchor points, not very obvious as circles but ok, also here not sure, now thing is, on first resize, the text size above the SVG gets selected and when it is selected the resize no longer work, if we can find a fix for that, especially when selected in blue, text of size is no longer visible
+
+After trying the third round, the same day:
+
+> * the user guide, I'm thinking of making a popup or rather something that darkens the screen and show focus on one function and explains what it does with photos like on the user guide, would that make sense, possible or overkill ? If that does not work, then just popup screen that can be closed after no moving away from the site.
+> * is there any way to encourage people to star it on github, like clicking on a button would take you to the star click or already start it for you, does that make sense, and is it a fair practice, as clear to the user intent ?
+> * the drag anchors and too big, if we can make them more subtle and anyway drop the diagonal one, unless you can make it more subtle not taking too much space like that
+> * The frame pieces lines icon are an overhead, now it's more complex to match the real result, that's not what I meant, not on visibility of selectors but more the "Make" word, how does it relate to pieces, lines,... if we can select other words, I get that make is the best we probably keep it, how about Fill ? just asking

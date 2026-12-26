@@ -39,6 +39,11 @@ All on 26 December 2026.
 - **Panel colours:** two soft shades that alternate. Decided after comparing them with the first colours.
 - **Links** to the user guide and the source code open in a new page and show an arrow. The source code link has the GitHub icon.
 
+- **"Make" stays** as the name of the section with Frame, Pieces and Lines, as plain buttons without pictures. "Fill" was considered. It means the colour inside a shape in drawing programs, so people would look for colours there.
+- **Guide inside the editor:** "User guide" darkens the page and shows one function at a time, with pictures. It opens only on request and never by itself. The long guide stays on a page of its own, linked from the last step.
+- **Resize grips:** small grey bars at the right and at the bottom. There is no diagonal one.
+- **Stars on GitHub:** a plain link, on the last step of the guide and once after the first saved file. No automatic star and no reward for one, because [GitHub's rules](https://docs.github.com/en/site-policy/acceptable-use-policies/github-acceptable-use-policies) forbid both. A star needs the person's own click on GitHub.
+
 ## Where the new editor stands
 
 On 26 December 2026 a first working version exists on the local branch `next` of `../voronoi`, in `engine/` and `app/`. It is not pushed. See `app/README.md` there to run it.
@@ -53,7 +58,6 @@ On 26 December 2026 a first working version exists on the local branch `next` of
 
 ## Still open for Wassim
 
-0. The name of the section "Make", where people choose Frame, Pieces or Lines. Proposals: Make (now), Type, Result, Style, or a shortcut that shows the current choice. Recommended: Type, with the title "Pattern type".
 1. Does the first version feel right, and what should change?
 2. May the branch `next` be pushed to GitHub, where everybody can see it? `master` and both live addresses stay unchanged.
 3. Does an exported file open at the right size in the programs he uses?
