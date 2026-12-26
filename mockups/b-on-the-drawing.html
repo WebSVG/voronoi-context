@@ -1,0 +1,213 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Voronoi editor mock-up B. On the drawing</title>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;600&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#E9EEF0}
+a{color:#B4430F}a:hover{color:#7F2F0A}
+.app{font-family:'IBM Plex Sans',system-ui,sans-serif;color:#17242B;font-size:14px;font-variant-numeric:tabular-nums}
+.app button,.app input{font:inherit;color:inherit}
+.b{min-height:36px;padding:0 12px;border:1px solid #D3DBDE;border-radius:6px;background:#fff;cursor:pointer}
+.b:hover{border-color:#54636B}.b:disabled{color:#66747B;background:#F3F6F7;cursor:default}
+.app .go{background:#B4430F;border-color:#B4430F;color:#fff;font-weight:600}.app .go:hover{background:#8F350B}
+.seg{display:flex;border:1px solid #D3DBDE;border-radius:6px;overflow:hidden;background:#fff}
+.seg button{flex:1 1 0;min-height:34px;padding:0 8px;border:0;border-right:1px solid #D3DBDE;background:none;cursor:pointer}.seg button:last-child{border-right:0}
+.app [aria-pressed=true],.app [aria-expanded=true]{background:#17242B;color:#fff}
+.n{width:58px;min-height:32px;box-sizing:border-box;padding:0 6px;border:1px solid #D3DBDE;border-radius:6px;background:#fff;text-align:right}
+input[type=range]{accent-color:#B4430F;width:100%;min-width:0;margin:0;height:24px;cursor:pointer}
+.app :focus-visible{outline:2px solid #B4430F;outline-offset:2px}
+h1,h2{margin:0;font-size:14px;font-weight:600}
+.r{display:grid;grid-template-columns:104px minmax(0,1fr) 58px;gap:10px;align-items:center;min-height:36px}
+.dk{background:none}
+.t{display:flex;flex-direction:column;align-items:center;gap:4px;padding:8px 4px 6px;border:1px solid #D3DBDE;border-radius:6px;background:#fff;cursor:pointer;font-size:12.5px;white-space:nowrap}
+</style>
+</head>
+<body>
+<div id="app">
+<div class="app" style="min-height: 100vh; display: flex; flex-direction: column; position: relative">
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 8px; padding: 12px 16px"><h1 style="margin-right: auto; font-size: 16px">Voronoi editor</h1><button type="button" class="b" onClick="{{undo}}" disabled="{{noUndo}}">Undo</button><button type="button" class="b" onClick="{{redo}}" disabled="{{noRedo}}">Redo</button><button type="button" class="b" onClick="{{shuffle}}">New pattern</button><button type="button" class="b" onClick="{{share}}">Copy link</button></div>
+<main style="position: relative; flex: 1 1 560px; min-height: 560px"><sc-if value="{{hasNote}}" hint-placeholder-val="{{ false }}"><div role="status" style="position: absolute; left: 50%; top: 14px; transform: translateX(-50%); z-index: 5; display: flex; align-items: center; gap: 12px; padding: 8px 8px 8px 14px; border-radius: 6px; background: #17242B; color: #fff; width: max-content; max-width: 86%"><span>{{note}}</span><button type="button" onClick="{{shut}}" style="min-height: 30px; padding: 0 10px; border: 1px solid #72838B; border-radius: 5px; background: none; color: #fff; cursor: pointer">Close</button></div></sc-if><svg ref="{{svgRef}}" viewBox="{{view}}" role="img" aria-label="Voronoi pattern preview" onPointerDown="{{down}}" onPointerMove="{{move}}" onPointerUp="{{up}}" onPointerCancel="{{up}}" style="position: absolute; inset: 0; width: 100%; height: 100%; touch-action: none; user-select: none"><path d="{{mat}}" fill="#17242B" fill-rule="evenodd"></path><path d="{{edge}}" fill="#fff" stroke="#17242B" stroke-width="1.5" vector-effect="non-scaling-stroke"></path><path d="{{c0}}" fill="#1F5F8B"></path><path d="{{c1}}" fill="#E0A03A"></path><path d="{{c2}}" fill="#5B8C5A"></path><path d="{{c3}}" fill="#C65D3B"></path><path d="{{c4}}" fill="#7A6C9D"></path><path d="{{line}}" fill="none" stroke="#17242B" stroke-width="1.5" vector-effect="non-scaling-stroke"></path><path d="{{dots}}" fill="none" stroke="#fff" stroke-width="10" stroke-linecap="round" vector-effect="non-scaling-stroke"></path><path d="{{dots}}" fill="none" stroke="#B4430F" stroke-width="6.5" stroke-linecap="round" vector-effect="non-scaling-stroke"></path><path d="{{dimW}}" fill="none" stroke="#54636B" stroke-width="1" vector-effect="non-scaling-stroke"></path><path d="{{dimH}}" fill="none" stroke="#54636B" stroke-width="1" vector-effect="non-scaling-stroke"></path><circle cx="{{ex}}" cy="{{ey}}" r="{{kr}}" fill="#fff" stroke="#B4430F" stroke-width="2" vector-effect="non-scaling-stroke" onPointerDown="{{grabE}}" style="cursor: ew-resize"></circle><circle cx="{{sx}}" cy="{{sy}}" r="{{kr}}" fill="#fff" stroke="#B4430F" stroke-width="2" vector-effect="non-scaling-stroke" onPointerDown="{{grabS}}" style="cursor: ns-resize"></circle><circle cx="{{cx}}" cy="{{cy}}" r="{{kr}}" fill="#B4430F" stroke="#B4430F" stroke-width="2" vector-effect="non-scaling-stroke" onPointerDown="{{grabC}}" style="cursor: nwse-resize"></circle></svg>
+<div style="position: absolute; left: {{wLeft}}; top: {{wTop}}; transform: translate(-50%, -50%); display: flex; align-items: center; gap: 6px; padding: 3px 8px 3px 3px; background: #fff; border: 1px solid #D3DBDE; border-radius: 8px"><input class="n" style="" aria-label="Width" inputmode="decimal" value="{{wTxt}}" onChange="{{wType}}" onBlur="{{settle}}" onKeyDown="{{enter}}"><span>{{unit}}</span></div>
+<div style="position: absolute; left: {{hLeft}}; top: {{hTop}}; transform: translate(-100%, -50%); display: flex; align-items: center; gap: 6px; padding: 3px 8px 3px 3px; background: #fff; border: 1px solid #D3DBDE; border-radius: 8px"><input class="n" style="" aria-label="Height" inputmode="decimal" value="{{hTxt}}" onChange="{{hType}}" onBlur="{{settle}}" onKeyDown="{{enter}}"><span>{{unit}}</span></div>
+<div style="position: absolute; left: 16px; right: 16px; bottom: 16px; display: flex; flex-direction: column; align-items: center; gap: 10px; pointer-events: none">
+<div style="pointer-events: auto; max-width: 100%"><sc-if value="{{open_size}}" hint-placeholder-val="{{ false }}"><section style="width: 380px; max-width: 100%; box-sizing: border-box; padding: 14px 16px; border-radius: 10px; background: #fff; border: 1px solid #D3DBDE; box-shadow: 0 6px 20px rgba(23,36,43,.14); display: flex; flex-direction: column; gap: 8px"><h2>Size</h2><div style="display: flex; flex-wrap: wrap; align-items: center; gap: 8px"><label>Width <input class="n" style="" aria-label="Width" inputmode="decimal" value="{{wTxt}}" onChange="{{wType}}" onBlur="{{settle}}" onKeyDown="{{enter}}"></label><label>Height <input class="n" style="" aria-label="Height" inputmode="decimal" value="{{hTxt}}" onChange="{{hType}}" onBlur="{{settle}}" onKeyDown="{{enter}}"></label><div class="seg" role="group" aria-label="Units" style="flex:1 1 130px"><button type="button" aria-pressed="{{unit_mm}}" onClick="{{set_unit_mm}}">mm</button><button type="button" aria-pressed="{{unit_cm}}" onClick="{{set_unit_cm}}">cm</button><button type="button" aria-pressed="{{unit_in}}" onClick="{{set_unit_in}}">inch</button></div></div><p style="margin: 0; color: #54636B">Or drag the round handles on the drawing.</p></section></sc-if><sc-if value="{{open_shape}}" hint-placeholder-val="{{ false }}"><section style="width: 420px; max-width: 100%; box-sizing: border-box; padding: 14px 16px; border-radius: 10px; background: #fff; border: 1px solid #D3DBDE; box-shadow: 0 6px 20px rgba(23,36,43,.14); display: flex; flex-direction: column; gap: 8px"><h2>Outline</h2><div role="group" aria-label="Outline" style="display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px"><button type="button" class="t" aria-pressed="{{shape_rect}}" onClick="{{set_shape_rect}}"><svg width="32" height="28" viewBox="0 0 32 28" aria-hidden="true"><path d="M3 6H29V22H3Z" fill="none" stroke="currentColor" stroke-width="1.6"></path></svg>Box</button><button type="button" class="t" aria-pressed="{{shape_round}}" onClick="{{set_shape_round}}"><svg width="32" height="28" viewBox="0 0 32 28" aria-hidden="true"><path d="M16 4a12 10 0 1 0 .01 0Z" fill="none" stroke="currentColor" stroke-width="1.6"></path></svg>Round</button><button type="button" class="t" aria-pressed="{{shape_arch}}" onClick="{{set_shape_arch}}"><svg width="32" height="28" viewBox="0 0 32 28" aria-hidden="true"><path d="M4 24V14a12 10 0 0 1 24 0V24Z" fill="none" stroke="currentColor" stroke-width="1.6"></path></svg>Arch</button><button type="button" class="t" aria-pressed="{{shape_leaf}}" onClick="{{set_shape_leaf}}"><svg width="32" height="28" viewBox="0 0 32 28" aria-hidden="true"><path d="M2 14Q16 -4 30 14Q16 32 2 14Z" fill="none" stroke="currentColor" stroke-width="1.6"></path></svg>Leaf</button><button type="button" class="t" onClick="{{imp}}" style="border-style:dashed"><svg width="32" height="28" viewBox="0 0 32 28" aria-hidden="true"><path d="M16 4V18M10 12L16 18L22 12M5 24H27" fill="none" stroke="currentColor" stroke-width="1.6"></path></svg>Import</button></div></section></sc-if><sc-if value="{{open_cells}}" hint-placeholder-val="{{ true }}"><section style="width: 380px; max-width: 100%; box-sizing: border-box; padding: 14px 16px; border-radius: 10px; background: #fff; border: 1px solid #D3DBDE; box-shadow: 0 6px 20px rgba(23,36,43,.14); display: flex; flex-direction: column; gap: 8px"><h2>Cells</h2><div class="r"><label for="count">How many</label><input id="count" type="range" min="3" max="200" step="1" value="{{count}}" onChange="{{countSlide}}"><input class="n" aria-label="How many, exact value" inputmode="decimal" value="{{countTxt}}" onChange="{{countType}}" onBlur="{{settle}}" onKeyDown="{{enter}}"></div><div class="r"><label for="even">Evenness</label><input id="even" type="range" min="0" max="10" step="1" value="{{even}}" onChange="{{evenSlide}}"><input class="n" aria-label="Evenness, exact value" inputmode="decimal" value="{{evenTxt}}" onChange="{{evenType}}" onBlur="{{settle}}" onKeyDown="{{enter}}"></div><div style="display: flex; align-items: center; justify-content: space-between"><span>Smaller cells at</span><button type="button" class="b" onClick="{{img}}" style="border-style: dashed">Use a picture</button></div><div class="seg" role="group" aria-label="Where cells are smaller" style=""><button type="button" aria-pressed="{{density_even}}" onClick="{{set_density_even}}">Even</button><button type="button" aria-pressed="{{density_side}}" onClick="{{set_density_side}}">Side</button><button type="button" aria-pressed="{{density_centre}}" onClick="{{set_density_centre}}">Centre</button><button type="button" aria-pressed="{{density_edge}}" onClick="{{set_density_edge}}">Edge</button></div></section></sc-if><sc-if value="{{open_finish}}" hint-placeholder-val="{{ false }}"><section style="width: 380px; max-width: 100%; box-sizing: border-box; padding: 14px 16px; border-radius: 10px; background: #fff; border: 1px solid #D3DBDE; box-shadow: 0 6px 20px rgba(23,36,43,.14); display: flex; flex-direction: column; gap: 8px"><h2>Finish</h2><div class="r"><label for="gap">Bar width</label><input id="gap" type="range" min="0.4" max="12" step="0.2" value="{{gap}}" onChange="{{gapSlide}}"><input class="n" aria-label="Bar width, exact value" inputmode="decimal" value="{{gapTxt}}" onChange="{{gapType}}" onBlur="{{settle}}" onKeyDown="{{enter}}"></div><div class="r"><label for="rim">Outer rim</label><input id="rim" type="range" min="0" max="20" step="0.5" value="{{rim}}" onChange="{{rimSlide}}"><input class="n" aria-label="Outer rim, exact value" inputmode="decimal" value="{{rimTxt}}" onChange="{{rimType}}" onBlur="{{settle}}" onKeyDown="{{enter}}"></div><div class="r"><label for="round">Roundness</label><input id="round" type="range" min="0" max="100" step="1" value="{{round}}" onChange="{{roundSlide}}"><input class="n" aria-label="Roundness, exact value" inputmode="decimal" value="{{roundTxt}}" onChange="{{roundType}}" onBlur="{{settle}}" onKeyDown="{{enter}}"></div><div class="seg" role="group" aria-label="What you are making" style=""><button type="button" aria-pressed="{{look_frame}}" onClick="{{set_look_frame}}">Frame</button><button type="button" aria-pressed="{{look_pieces}}" onClick="{{set_look_pieces}}">Pieces</button><button type="button" aria-pressed="{{look_lines}}" onClick="{{set_look_lines}}">Lines</button></div></section></sc-if><sc-if value="{{open_save}}" hint-placeholder-val="{{ false }}"><section style="width: 380px; max-width: 100%; box-sizing: border-box; padding: 14px 16px; border-radius: 10px; background: #fff; border: 1px solid #D3DBDE; box-shadow: 0 6px 20px rgba(23,36,43,.14); display: flex; flex-direction: column; gap: 8px"><h2>Save at real size</h2><p style="margin: 0">{{wLab}} × {{hLab}}</p><div style="display: flex; gap: 8px"><button type="button" class="b go" onClick="{{saveSvg}}" style="flex: 1 1 0">SVG</button><button type="button" class="b" onClick="{{saveDxf}}" style="flex: 1 1 0">DXF for CAD</button></div></section></sc-if></div>
+<nav aria-label="Pattern settings" style="pointer-events: auto; display: flex; flex-wrap: wrap; justify-content: center; gap: 4px; padding: 6px; border-radius: 12px; background: #fff; border: 1px solid #D3DBDE; box-shadow: 0 6px 20px rgba(23,36,43,.14)"><button type="button" aria-expanded="{{open_size}}" onClick="{{tog_size}}" style="min-height: 52px; min-width: 112px; padding: 6px 14px; border: 0; border-radius: 8px; cursor: pointer; text-align: left; display: flex; flex-direction: column; justify-content: center" class="dk"><strong style="font-weight: 600">Size</strong><span style="font-size: 12.5px">{{wLab}} × {{hLab}}</span></button><button type="button" aria-expanded="{{open_shape}}" onClick="{{tog_shape}}" style="min-height: 52px; min-width: 112px; padding: 6px 14px; border: 0; border-radius: 8px; cursor: pointer; text-align: left; display: flex; flex-direction: column; justify-content: center" class="dk"><strong style="font-weight: 600">Outline</strong><span style="font-size: 12.5px">{{shapeName}}</span></button><button type="button" aria-expanded="{{open_cells}}" onClick="{{tog_cells}}" style="min-height: 52px; min-width: 112px; padding: 6px 14px; border: 0; border-radius: 8px; cursor: pointer; text-align: left; display: flex; flex-direction: column; justify-content: center" class="dk"><strong style="font-weight: 600">Cells</strong><span style="font-size: 12.5px">{{count}} cells</span></button><button type="button" aria-expanded="{{open_finish}}" onClick="{{tog_finish}}" style="min-height: 52px; min-width: 112px; padding: 6px 14px; border: 0; border-radius: 8px; cursor: pointer; text-align: left; display: flex; flex-direction: column; justify-content: center" class="dk"><strong style="font-weight: 600">Finish</strong><span style="font-size: 12.5px">{{gapLab}} bars</span></button><button type="button" aria-expanded="{{open_save}}" onClick="{{tog_save}}" style="min-height: 52px; min-width: 112px; padding: 6px 14px; border: 0; border-radius: 8px; cursor: pointer; text-align: left; display: flex; flex-direction: column; justify-content: center" class="dk"><strong style="font-weight: 600">Save</strong><span style="font-size: 12.5px">SVG or DXF</span></button></nav>
+</div></main>
+</div>
+</div>
+<script>
+class DCLogic{constructor(p){this.props=p||{}}setState(p){Object.assign(this.state,p);this._draw&&this._draw()}forceUpdate(){this._draw&&this._draw()}}
+const UNIT = { mm: { k: 1, d: 0, s: 1 }, cm: { k: 10, d: 1, s: 0.1 }, in: { k: 25.4, d: 2, s: 0.05 } };
+const PAL = ['#1F5F8B', '#E0A03A', '#5B8C5A', '#C65D3B', '#7A6C9D'];
+const LIM = { w: [20, 1000], h: [20, 1000], count: [3, 200], even: [0, 10], gap: [0.4, 12], rim: [0, 20], round: [0, 100] };
+const rng = (a) => () => { a |= 0; a = a + 0x6D2B79F5 | 0; let t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; };
+// outline as a convex polygon in millimetres, clockwise on screen
+const outline = (shape, w, h) => {
+  const p = [];
+  if (shape === 'round') for (let i = 0; i < 64; i++) { const a = i / 64 * 2 * Math.PI; p.push([w / 2 + w / 2 * Math.cos(a), h / 2 + h / 2 * Math.sin(a)]); }
+  else if (shape === 'arch') { const r = Math.min(h * 0.75, w / 2); for (let i = 0; i <= 32; i++) { const a = Math.PI + i / 32 * Math.PI; p.push([w / 2 + w / 2 * Math.cos(a), r + r * Math.sin(a)]); } p.push([w, h], [0, h]); }
+  else if (shape === 'leaf') { for (let i = 0; i < 32; i++) { const t = i / 32; p.push([w * t, h / 2 - h / 2 * Math.sin(Math.PI * t)]); } for (let i = 0; i < 32; i++) { const t = 1 - i / 32; p.push([w * t, h / 2 + h / 2 * Math.sin(Math.PI * t)]); } }
+  else p.push([0, 0], [w, 0], [w, h], [0, h]);
+  return p;
+};
+// keep the part of a polygon where nx*x + ny*y <= c
+const clip = (poly, nx, ny, c) => {
+  const out = [];
+  for (let i = 0; i < poly.length; i++) {
+    const a = poly[i], b = poly[(i + 1) % poly.length], da = nx * a[0] + ny * a[1] - c, db = nx * b[0] + ny * b[1] - c;
+    if (da <= 0) out.push(a);
+    if ((da < 0 && db > 0) || (da > 0 && db < 0)) { const t = da / (da - db); out.push([a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t]); }
+  }
+  return out;
+};
+const clipTo = (poly, ol, inset) => {
+  let p = poly;
+  for (let i = 0; i < ol.length && p.length > 2; i++) { const a = ol[i], b = ol[(i + 1) % ol.length], dx = b[0] - a[0], dy = b[1] - a[1], l = Math.hypot(dx, dy); if (l < 1e-6) continue; const nx = dy / l, ny = -dx / l; p = clip(p, nx, ny, nx * a[0] + ny * a[1] - inset); }
+  return p;
+};
+const inside = (p, ol) => { for (let i = 0; i < ol.length; i++) { const a = ol[i], b = ol[(i + 1) % ol.length]; if ((b[0] - a[0]) * (p[1] - a[1]) - (b[1] - a[1]) * (p[0] - a[0]) < 0) return false; } return true; };
+const cellsOf = (pts, base, gap) => pts.map((p, i) => {
+  let c = base;
+  for (let j = 0; j < pts.length && c.length > 2; j++) { if (j === i) continue; const q = pts[j], dx = q[0] - p[0], dy = q[1] - p[1], l = Math.hypot(dx, dy); if (l < 1e-6) continue; const nx = dx / l, ny = dy / l; c = clip(c, nx, ny, nx * (p[0] + q[0]) / 2 + ny * (p[1] + q[1]) / 2 - gap / 2); }
+  return c;
+});
+const area = (c) => { let s = 0; for (let i = 0; i < c.length; i++) { const a = c[i], b = c[(i + 1) % c.length]; s += a[0] * b[1] - b[0] * a[1]; } return Math.abs(s / 2); };
+const centroid = (c) => { let x = 0, y = 0, s = 0; for (let i = 0; i < c.length; i++) { const a = c[i], b = c[(i + 1) % c.length], k = a[0] * b[1] - b[0] * a[1]; x += (a[0] + b[0]) * k; y += (a[1] + b[1]) * k; s += k; } return [x / (3 * s), y / (3 * s)]; };
+const scatter = (s) => {
+  const r = rng(s.seed * 7919), ol = outline(s.shape, s.w, s.h), pts = [], tries = 1 + s.even * 3;
+  const size = ([x, y]) => { const u = x / s.w, v = y / s.h, d = Math.min(1, Math.hypot(u - 0.5, v - 0.5) * 2); return s.density === 'side' ? 0.45 + 1.3 * u : s.density === 'centre' ? 0.45 + 1.3 * d : s.density === 'edge' ? 1.6 - 1.15 * d : 1; };
+  while (pts.length < s.count) {
+    let best = null, bd = -1;
+    for (let t = 0; t < tries; t++) { let p, g = 0; do { p = [r() * s.w, r() * s.h]; } while (!inside(p, ol) && ++g < 60); let d = 1e9; for (const q of pts) d = Math.min(d, Math.hypot(q[0] - p[0], q[1] - p[1])); d /= size(p); if (d > bd) { bd = d; best = p; } }
+    pts.push(best);
+  }
+  let out = pts;
+  for (let k = 0; k < Math.floor(s.even / (s.density === 'even' ? 2 : 5)); k++) out = cellsOf(out, ol, 0).map((c, i) => c.length > 2 && area(c) > 1e-6 ? centroid(c) : out[i]);
+  return out.map(([x, y]) => [x / s.w, y / s.h]);
+};
+const n2 = (v) => Math.round(v * 100) / 100;
+const lines = (c) => c.length > 2 ? 'M' + c.map((p) => n2(p[0]) + ' ' + n2(p[1])).join('L') + 'Z' : '';
+const soft = (c, r) => {
+  if (c.length < 3) return '';
+  if (r <= 0) return lines(c);
+  let d = '';
+  c.forEach((v, i) => { const a = c[(i + c.length - 1) % c.length], b = c[(i + 1) % c.length], k = r / 200, p = [v[0] + (a[0] - v[0]) * k, v[1] + (a[1] - v[1]) * k], q = [v[0] + (b[0] - v[0]) * k, v[1] + (b[1] - v[1]) * k]; d += (i ? 'L' : 'M') + n2(p[0]) + ' ' + n2(p[1]) + 'Q' + n2(v[0]) + ' ' + n2(v[1]) + ' ' + n2(q[0]) + ' ' + n2(q[1]); });
+  return d + 'Z';
+};
+const drawing = (s) => {
+  const ol = outline(s.shape, s.w, s.h), base = clipTo(ol, ol, s.rim);
+  const paths = base.length > 2 ? cellsOf(s.pts.map(([u, v]) => [u * s.w, v * s.h]), base, s.gap).filter((c) => c.length > 2 && area(c) > 1).map((c) => soft(c, s.round)) : [];
+  return { edge: lines(ol), cells: paths };
+};
+class Component extends DCLogic {
+  margin = [130, 44, 60, 352]; modeless = true; alwaysPoints = true;
+  constructor(p) { super(p); const s = { w: 200, h: 120, unit: 'mm', shape: 'rect', count: 60, even: 6, density: 'even', gap: 3, rim: 4, round: 60, look: 'frame', points: false, seed: 4, tool: 'move' }; s.pts = scatter(s); this.state = { ...s, view: null, draft: null, note: '', open: 'cells', sel: -1 }; this.past = []; this.future = []; this.memo = {}; }
+  componentDidMount() { this.onSize = () => this.forceUpdate(); window.addEventListener('resize', this.onSize); this.forceUpdate(); }
+  componentWillUnmount() { window.removeEventListener('resize', this.onSize); }
+  snap() { const { w, h, unit, shape, count, even, density, gap, rim, round, look, points, seed, pts } = this.state; return { w, h, unit, shape, count, even, density, gap, rim, round, look, points, seed, pts }; }
+  change(key, patch, extra) {
+    const now = Date.now(); if (key !== this.lastKey || now - this.lastAt > 700) { this.past.push(this.snap()); if (this.past.length > 60) this.past.shift(); }
+    this.lastKey = key; this.lastAt = now; this.future = [];
+    const next = { ...this.snap(), ...patch };
+    if (['shape', 'count', 'even', 'density', 'seed'].some((k) => k in patch) && !patch.pts) patch = { ...patch, pts: scatter(next) };
+    this.setState({ note: '', ...patch, ...extra });
+  }
+  step(from, to) { if (!from.length) return; to.push(this.snap()); this.lastKey = null; this.setState({ ...from.pop(), note: '' }); }
+  drawn(id, s) { const k = JSON.stringify([s.w, s.h, s.shape, s.gap, s.rim, s.round, s.pts]); const m = this.memo[id]; if (m && m.k === k) return m.v; const v = drawing(s); this.memo[id] = { k, v }; return v; }
+  at(e) { const p = this.svg.createSVGPoint(); p.x = e.clientX; p.y = e.clientY; const q = p.matrixTransform(this.svg.getScreenCTM().inverse()); return [q.x, q.y]; }
+  renderVals() {
+    const s = this.state, U = UNIT[s.unit], M = this.margin, box = this.svg ? this.svg.getBoundingClientRect() : { width: 900, height: 640 };
+    const bw = Math.max(200, box.width), bh = Math.max(160, box.height);
+    const fit = Math.max(s.w / (bw - M[0] - M[2]), s.h / (bh - M[1] - M[3]));
+    const V = s.view || { u: fit, x: -M[0] * fit - ((bw - M[0] - M[2]) * fit - s.w) / 2, y: -M[1] * fit - ((bh - M[1] - M[3]) * fit - s.h) / 2 }, u = V.u;
+    const px = (x) => (x - V.x) / u, py = (y) => (y - V.y) / u;
+    const show = (mm) => (mm / U.k).toFixed(U.d), sgap = (mm) => (mm / U.k).toFixed(U.d + 1);
+    const d = this.drawn('main', s), dots = s.pts.map(([a, b]) => [a * s.w, b * s.h]);
+    const v = { svgRef: this.setSvg = this.setSvg || ((el) => { this.svg = el; }), view: [V.x, V.y, bw * u, bh * u].map(n2).join(' ') };
+    v.mat = s.look === 'frame' ? d.edge + d.cells.join('') : '';
+    v.edge = s.look === 'frame' ? '' : d.edge;
+    v.line = s.look === 'lines' ? d.cells.join('') : '';
+    PAL.forEach((c, i) => { v['c' + i] = s.look === 'pieces' ? d.cells.filter((_, j) => j % PAL.length === i).join('') : ''; });
+    const pointsOn = s.points || this.alwaysPoints || s.tool !== 'move';
+    v.dots = pointsOn ? dots.map((p) => 'M' + n2(p[0]) + ' ' + n2(p[1]) + 'h0').join('') : '';
+    v.dimW = `M0 ${-16 * u}H${s.w}M0 ${-22 * u}V${-10 * u}M${s.w} ${-22 * u}V${-10 * u}`;
+    v.dimH = `M${-16 * u} 0V${s.h}M${-22 * u} 0H${-10 * u}M${-22 * u} ${s.h}H${-10 * u}`;
+    v.fs = 13 * u; v.wx = s.w / 2; v.wy = -26 * u; v.hx = -26 * u; v.hy = s.h / 2; v.hr = `rotate(-90 ${v.hx} ${v.hy})`;
+    v.wLab = show(s.w) + ' ' + s.unit; v.hLab = show(s.h) + ' ' + s.unit;
+    const k = 6 * u; v.kr = 7 * u; v.kw = 2 * k; v.ex = s.w + 14 * u; v.ey = s.h / 2; v.sx = s.w / 2; v.sy = s.h + 14 * u; v.cx = s.w + 14 * u; v.cy = s.h + 14 * u;
+    v.wLeft = Math.round(px(s.w / 2)) + 'px'; v.wTop = Math.round(py(0) - 16) + 'px'; v.hLeft = Math.round(px(0) - 16) + 'px'; v.hTop = Math.round(py(s.h / 2)) + 'px';
+    // sliders and typed values share one path
+    const field = (key, toText, k2) => {
+      const lim = LIM[key], put = (x) => { if (!Number.isFinite(x)) return; x = Math.min(lim[1], Math.max(lim[0], x)); this.change(key, { [key]: x }); };
+      v[key] = s[key]; v[key + 'Txt'] = s.draft && s.draft.key === key ? s.draft.text : toText(s[key]);
+      v[key + 'Slide'] = (e) => put(parseFloat(e.target.value));
+      v[key + 'Type'] = (e) => { const t = e.target.value; const x = parseFloat(t.replace(',', '.')) * k2; this.setState({ draft: { key, text: t } }); if (Number.isFinite(x) && x >= lim[0] && x <= lim[1]) put(key === 'count' || key === 'even' || key === 'round' ? Math.round(x) : x); };
+    };
+    field('w', show, U.k); field('h', show, U.k); field('gap', sgap, U.k); field('rim', sgap, U.k);
+    field('count', String, 1); field('even', String, 1); field('round', String, 1);
+    v.settle = () => this.setState({ draft: null });
+    v.enter = (e) => { if (e.key === 'Enter') e.target.blur(); };
+    const pick = (key, names) => names.forEach((n) => { v[key + '_' + n] = s[key] === n; v['set_' + key + '_' + n] = () => key === 'tool' ? this.setState({ tool: n }) : this.change(key, { [key]: n }); });
+    pick('unit', ['mm', 'cm', 'in']); pick('shape', ['rect', 'round', 'arch', 'leaf']); pick('density', ['even', 'side', 'centre', 'edge']); pick('look', ['frame', 'pieces', 'lines']); pick('tool', ['move', 'add', 'remove']);
+    ['size', 'shape', 'cells', 'finish', 'save'].forEach((n) => { v['open_' + n] = s.open === n; v['tog_' + n] = () => this.setState({ open: s.open === n ? '' : n }); });
+    v.points = s.points; v.setPoints = () => this.change('points', { points: !s.points });
+    v.unit = s.unit; v.undo = () => this.step(this.past, this.future); v.redo = () => this.step(this.future, this.past); v.noUndo = !this.past.length; v.noRedo = !this.future.length;
+    v.shuffle = () => this.change('seed' + s.seed, { seed: s.seed + 1 });
+    v.file = `voronoi-${show(s.w)}x${show(s.h)}${s.unit}`;
+    const say = (t) => () => this.setState({ note: t });
+    v.saveSvg = say(`Mock-up: the real editor saves ${v.file}.svg here.`); v.saveDxf = say(`Mock-up: the real editor saves ${v.file}.dxf here.`);
+    v.share = say('Mock-up: the real editor copies a link that reopens this exact pattern.'); v.imp = say('Mock-up: the real editor opens your own SVG outline here.'); v.img = say('Mock-up: dark areas of your picture would get smaller cells.');
+    v.note = s.note; v.hasNote = !!s.note; v.shut = () => this.setState({ note: '' });
+    v.shapeName = { rect: 'Rectangle', round: 'Round', arch: 'Arch', leaf: 'Leaf' }[s.shape]; v.gapLab = sgap(s.gap) + ' ' + s.unit; v.lookName = { frame: 'Frame', pieces: 'Pieces', lines: 'Lines' }[s.look];
+    // drawing: resize from the handles, edit points on the pattern
+    const grab = (axis) => (e) => { e.stopPropagation(); e.preventDefault(); this.svg.setPointerCapture(e.pointerId); this.drag = { axis, from: this.at(e), w: s.w, h: s.h }; this.setState({ view: V }); };
+    v.grabE = grab('x'); v.grabS = grab('y'); v.grabC = grab('xy');
+    const near = (p, r) => { let bi = -1, bd = r * u; dots.forEach((q, i) => { const l = Math.hypot(q[0] - p[0], q[1] - p[1]); if (l < bd) { bd = l; bi = i; } }); return bi; };
+    const setPts = (key, pts) => { this.change(key, { pts, count: pts.length }); };
+    const add = (p) => { if (s.pts.length < 200) setPts('pt' + Date.now(), [...s.pts, [p[0] / s.w, p[1] / s.h]]); };
+    const drop = (i) => { if (s.pts.length > 3) setPts('pt' + Date.now(), s.pts.filter((_, j) => j !== i)); };
+    v.down = (e) => {
+      const p = this.at(e); if (!inside(p, outline(s.shape, s.w, s.h))) return;
+      if (this.modeless) { const i = near(p, 12); if (i >= 0) { this.svg.setPointerCapture(e.pointerId); this.drag = { point: i, from: p, moved: false }; this.setState({ view: V }); } else add(p); return; }
+      if (s.tool === 'add') return add(p);
+      const i = near(p, 1e4); if (i < 0) return;
+      if (s.tool === 'remove') return drop(i);
+      this.svg.setPointerCapture(e.pointerId); this.drag = { point: i, from: p, moved: true }; this.setState({ view: V });
+    };
+    v.move = (e) => {
+      const g = this.drag; if (!g) return; const p = this.at(e);
+      if (g.axis) { const r = (x, k) => Math.min(LIM.w[1], Math.max(LIM.w[0], Math.round(x / k) * k)), st = U.k * U.s; const patch = {}; if (g.axis !== 'y') patch.w = r(g.w + p[0] - g.from[0], st); if (g.axis !== 'x') patch.h = r(g.h + p[1] - g.from[1], st); this.change('drag', patch); return; }
+      if (!g.moved && Math.hypot(p[0] - g.from[0], p[1] - g.from[1]) < 3 * u) return; g.moved = true;
+      if (inside(p, outline(s.shape, s.w, s.h))) this.change('pt', { pts: s.pts.map((q, i) => i === g.point ? [p[0] / s.w, p[1] / s.h] : q) });
+    };
+    v.up = () => { const g = this.drag; if (!g) return; this.drag = null; this.lastKey = null; this.setState({ view: null }); if (g.point >= 0 && !g.moved && this.modeless) drop(g.point); };
+    if (this.ideas) this.ideas(v, s);
+    return v;
+  }
+}
+
+
+
+// Small stand-alone runtime: fills {{names}} in the page from renderVals().
+const EV={onclick:'click',onchange:'input',onblur:'blur',onkeydown:'keydown',onpointerdown:'pointerdown',onpointermove:'pointermove',onpointerup:'pointerup',onpointercancel:'pointercancel'};
+const root=document.getElementById('app'),c=new Component({}),binds=[];let V=c.renderVals();
+const H=/\{\{\s*([\w.]+)\s*\}\}/g,fill=(t)=>t.replace(H,(_,k)=>k==='true'||k==='false'?k:String(V[k]??''));
+(function walk(n){
+  if(n.nodeType===3){if(n.data.includes('{{')){const t=n.data;binds.push(()=>{const x=fill(t);if(n.data!==x)n.data=x})}return}
+  if(n.nodeType!==1)return;
+  if(n.localName==='sc-if'){const k=n.getAttribute('value').replace(/[{}\s]/g,'');binds.push(()=>{n.style.display=V[k]?'contents':'none'})}
+  else for(const a of [...n.attributes]){if(!a.value.includes('{{'))continue;const t=a.value,k=t.replace(/[{}\s]/g,''),nm=a.name.toLowerCase();
+    if(nm==='ref'){n.removeAttribute(a.name);V[k](n)}
+    else if(EV[nm]){n.removeAttribute(a.name);n.addEventListener(EV[nm],(e)=>V[k](e))}
+    else if(nm==='value')binds.push(()=>{const x=String(V[k]);if(n.value!==x)n.value=x});
+    else if(nm==='disabled')binds.push(()=>{n.disabled=!!V[k]});
+    else binds.push(()=>{const x=fill(t);if(n.getAttribute(a.name)!==x)n.setAttribute(a.name,x)})}
+  [...n.childNodes].forEach(walk)})(root);
+let busy=false;c._draw=()=>{if(busy)return;busy=true;queueMicrotask(()=>{busy=false;V=c.renderVals();binds.forEach((b)=>b())})};
+c._draw();c.componentDidMount();
+</script>
+</body>
+</html>
