@@ -55,3 +55,10 @@ After trying the fourth round, the same day:
 > * It is alwas much more impressive when the userguide show images from examples of what changes or a small animation, e.g. resize,... some already have, if we can consider to add to some others would be a great win
 > * The github start, yeah, never intended to star for people, but what people usually do is just replace Source code with Start on Github, and people get with that that it is link to github repo no ?
 > * after that yes, push on next already
+
+After trying the fifth round, the same day:
+
+> * I feel the oraneg colour has been radually dominating the theme, was that a concious decision or can you please propose 2 or 3 theme styles to chose from, like Blueish, green, grey, or more,...
+> * User guide is now a first class service, can we give it a nicer more appealing button not just a link like not sure what to do with the star on github maybe not to keep them next to each other, or what do you think ?
+> * The userguide is by the way amazing top
+> * no cell centers, the dot yes, are enough

@@ -43,8 +43,11 @@ All on 26 December 2026.
 - **Guide inside the editor:** "User guide" darkens the page and shows one function at a time, with pictures. It opens only on request and never by itself. The long guide stays on a page of its own, linked from the last step.
 - **Resize grips:** small grey bars at the right and at the bottom. There is no diagonal one.
 - **Stars on GitHub:** the link at the top says "Star on GitHub" and replaces "Source code", as many projects do. It opens the repository. The last step of the guide mentions it too. No automatic star and no reward for one, because [GitHub's rules](https://docs.github.com/en/site-policy/acceptable-use-policies/github-acceptable-use-policies) forbid both.
-- **Cells are always easy to see:** the cell centres are shown by default. The switches "Cell centres" and "Cell borders" are the first line of the section Cells. They are not in Make, because they are a help on the screen and not part of the saved file. To be confirmed: whether the borders should be on by default too.
+- **Cells are always easy to see:** the cell centres are shown by default. The switches "Cell centres" and "Cell borders" are the first line of the section Cells. They are not in Make, because they are a help on the screen and not part of the saved file. The borders stay off by default, because the dots are enough.
 - **Guides use moving pictures** where a function changes something. `app/guide/make.mjs` draws them with the engine. They stand still for people who switched off animations.
+
+- **User guide** has a button of its own with a book icon, next to the title. "Star on GitHub" moved away from it, to the bottom left corner of the drawing. The owner likes the guide a lot.
+- **Theme, on trial:** orange had grown to dominate without a decision. The preview has a switch for blue, green, grey and the earlier orange. Blue is recommended and set on the branch `next` until the owner chooses. The colours are in the first lines of `app/style.css`. The pictures of the guides get theirs from `app/guide/make.mjs`.
 
 ## Where the new editor stands
 
@@ -60,6 +63,7 @@ On 26 December 2026 a first working version exists on the branch `next` of `../v
 
 ## Still open for Wassim
 
+0. Which theme: blue, green, grey or orange?
 1. Does the first version feel right, and what should change?
 2. Does an exported file open at the right size in the programs he uses?
 
