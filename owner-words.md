@@ -48,3 +48,10 @@ After trying the third round, the same day:
 > * is there any way to encourage people to star it on github, like clicking on a button would take you to the star click or already start it for you, does that make sense, and is it a fair practice, as clear to the user intent ?
 > * the drag anchors and too big, if we can make them more subtle and anyway drop the diagonal one, unless you can make it more subtle not taking too much space like that
 > * The frame pieces lines icon are an overhead, now it's more complex to match the real result, that's not what I meant, not on visibility of selectors but more the "Make" word, how does it relate to pieces, lines,... if we can select other words, I get that make is the best we probably keep it, how about Fill ? just asking
+
+After trying the fourth round, the same day:
+
+> * I realised that the cells are a very important aspect of voronoi, now we lost them and not sure if we have an option to enable them, can we set them on by default and set a very clear pleace where to toggle them ? should they be a checkbox in Make ?
+> * It is alwas much more impressive when the userguide show images from examples of what changes or a small animation, e.g. resize,... some already have, if we can consider to add to some others would be a great win
+> * The github start, yeah, never intended to star for people, but what people usually do is just replace Source code with Start on Github, and people get with that that it is link to github repo no ?
+> * after that yes, push on next already

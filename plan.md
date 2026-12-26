@@ -1,6 +1,6 @@
 # Voronoi editor: next-level plan
 
-As of 26 December 2026. A first version of the new editor exists on the local branch `next`. Nothing has changed on GitHub.
+As of 26 December 2026. The new editor is on the branch `next` of WebSVG/voronoi. The `master` branch and both live sites are unchanged.
 
 - Live doc of the plan: https://claude.ai/artifact/HfNSuWNb838XS9LxwifGpQ (behind this file since the decisions of 26 December, afternoon)
 - Current mock-up: [collapsible panels](mockups/a2-collapsible.html), or https://claude.ai/artifact/FgxKCycE6arfgjZQ7zirjA
@@ -42,11 +42,13 @@ All on 26 December 2026.
 - **"Make" stays** as the name of the section with Frame, Pieces and Lines, as plain buttons without pictures. "Fill" was considered. It means the colour inside a shape in drawing programs, so people would look for colours there.
 - **Guide inside the editor:** "User guide" darkens the page and shows one function at a time, with pictures. It opens only on request and never by itself. The long guide stays on a page of its own, linked from the last step.
 - **Resize grips:** small grey bars at the right and at the bottom. There is no diagonal one.
-- **Stars on GitHub:** a plain link, on the last step of the guide and once after the first saved file. No automatic star and no reward for one, because [GitHub's rules](https://docs.github.com/en/site-policy/acceptable-use-policies/github-acceptable-use-policies) forbid both. A star needs the person's own click on GitHub.
+- **Stars on GitHub:** the link at the top says "Star on GitHub" and replaces "Source code", as many projects do. It opens the repository. The last step of the guide mentions it too. No automatic star and no reward for one, because [GitHub's rules](https://docs.github.com/en/site-policy/acceptable-use-policies/github-acceptable-use-policies) forbid both.
+- **Cells are always easy to see:** the cell centres are shown by default. The switches "Cell centres" and "Cell borders" are the first line of the section Cells. They are not in Make, because they are a help on the screen and not part of the saved file. To be confirmed: whether the borders should be on by default too.
+- **Guides use moving pictures** where a function changes something. `app/guide/make.mjs` draws them with the engine. They stand still for people who switched off animations.
 
 ## Where the new editor stands
 
-On 26 December 2026 a first working version exists on the local branch `next` of `../voronoi`, in `engine/` and `app/`. It is not pushed. See `app/README.md` there to run it.
+On 26 December 2026 a first working version exists on the branch `next` of `../voronoi`, in `engine/` and `app/`. It is pushed to GitHub since 26 December 2026, with the owner's approval. See `app/README.md` there to run it.
 
 - Works: size in mm, cm and inch, four outlines, SVG import with groups, transforms, several shapes and holes, cell number, evenness, density by direction or picture, bar width, rim, roundness, frame, pieces and lines, "Try next", undo, moving, adding and removing cells, zoom, SVG and DXF at real size, links, design files, seeds of the old editor, relaxation, picture mode for displacement and turbulence.
 - No build step was needed, so putting the site online stays as simple as today.
@@ -59,8 +61,7 @@ On 26 December 2026 a first working version exists on the local branch `next` of
 ## Still open for Wassim
 
 1. Does the first version feel right, and what should change?
-2. May the branch `next` be pushed to GitHub, where everybody can see it? `master` and both live addresses stay unchanged.
-3. Does an exported file open at the right size in the programs he uses?
+2. Does an exported file open at the right size in the programs he uses?
 
 Working assumption, not confirmed: when a choice must favour one audience, makers (laser, CNC, 3D printing) come before graphic designers.
 
