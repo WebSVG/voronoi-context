@@ -7,3 +7,17 @@ Written in chat on 26 December 2026, after reading the first version of the plan
 On moving to a project of its own, the same day:
 
 > from now on I think voronoi can go to a separate project; itself will have many threads.
+
+After trying mock-ups A, B and C, the same day. The numbers answer the open questions of that moment: 2 replacing the old editor, 3 displacement and turbulence filters, 4 makers first and export at real size, 5 replies to discussions 41 and 42, 6 contacting Hans Kellner.
+
+> Excellent idea for A with try next, should we go for collapsible sections, where first are expanded as much as the vertical height allows, then expanded one gets shifted in the screen fully, and try next could be at the bottom even if not first in the screen, with maybe somehow shortcut that brings them, I have to be realistic on expose everything, as doing it at the same time might overwhelm the users, so maybe we group them in interest focus, can you please mock at least 3 variants of such collapsible sections on the side with or without shortcuts that shift to them or expands them, like a hierarchical panel of some sort could be cool
+>
+> 2. yes good ieda about the branching strategy, that way we can switch easily
+>
+> 3. no displacement and turbulence should stay but with a special mode to enable them that takes you out of the CAD export, for example, not sure just an idea
+>
+> 4. I did not get what do I have to chose from here ? exporting at real size of course
+>
+> 5. let's wait until we develop them, relaxation is an oddity and in the UI it should be treated accordingly, I'm for a big number of functions but not at the cost of the basic ones, so rare functions should be more hidden harder to find and not distrubing the standard flow.
+>
+> 6. Her I'd rather have it done and assess the success and or failure before deciding to solve a problem that does not exist yet, I also need to understand the stakes, if Fusion has unlimited pluins who cares, if my plugin ends up taking most of his ideas without benefit, I would drop it, but if I manage to get something way more useful and practical then I can optionally contact him for cooperation with suggestion if he wants to align his plugin or find a way. It also edpends on the stakes, what does it cost me, where do I publish it, do I need to contact autodesk or have an account, as I only have a free one and no longer consider fusion as my main CAD so we'll see, keep this fusion plugin as pending and lowest prio, plugins are low prio, and in the list of tools we'll start with other tools first e.g. FreeCAd,...

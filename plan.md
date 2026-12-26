@@ -2,8 +2,9 @@
 
 As of 26 December 2026. No editor code has been written and nothing has changed on GitHub.
 
-- Live doc with the same plan: https://claude.ai/artifact/HfNSuWNb838XS9LxwifGpQ
-- Mock-ups to try: [A](mockups/a-one-panel.html), [B](mockups/b-on-the-drawing.html), [C](mockups/c-try-next.html), or https://claude.ai/artifact/Wif2hTw5ry22doWUaqgkYu
+- Live doc of the plan: https://claude.ai/artifact/HfNSuWNb838XS9LxwifGpQ (behind this file since the decisions of 26 December, afternoon)
+- Current mock-up: [collapsible panels](mockups/a2-collapsible.html), or https://claude.ai/artifact/FgxKCycE6arfgjZQ7zirjA
+- First mock-ups: [A](mockups/a-one-panel.html), [B](mockups/b-on-the-drawing.html), [C](mockups/c-try-next.html), or https://claude.ai/artifact/Wif2hTw5ry22doWUaqgkYu
 - User stories: [user-stories.md](user-stories.md). Private material: [private/from-emails.md](private/from-emails.md), kept out of git, never to be published.
 - Code: https://github.com/WebSVG/voronoi and https://github.com/WebSVG/svg-edge-editor. Live at https://voronoi-editor.web.app/ and https://websvg.github.io/voronoi/
 
@@ -20,16 +21,25 @@ As of 26 December 2026. No editor code has been written and nothing has changed 
 
 ## Decided
 
-- The first plugin will be for Fusion 360 (chosen 26 December 2026), after the new editor is done.
+All on 26 December 2026.
+
+- **Interface:** mock-up A, one panel on the side, with the "Try next" pictures from C. The panel gets collapsible sections: as many open as the height allows, and a section that is opened moves fully into view. "Try next" may sit at the bottom.
+- **Not everything at once:** every function stays reachable, but showing all of them together would overwhelm people. Rare functions, such as relaxation, are harder to find and never disturb the standard flow.
+- **Replacing the old editor:** branch `next`, tag `v1-classic`, the old editor kept under `/classic/`. This approves the method, not the start of the work or the switch.
+- **Displacement and turbulence stay.** Wassim's idea, not final: a special mode that turns them on and leaves CAD export.
+- **Export at real size.**
+- **Discussions 41 and 42** get no reply until the features are developed.
+- **Plugins are low priority, and Fusion 360 comes last among them.** This replaces the earlier choice of Fusion 360 as first plugin. Other tools come first, for example FreeCAD. Wassim has only a free Fusion account and it is no longer his main CAD program.
+- **Hans Kellner is not contacted now.** First build something and judge whether it works. If it would mostly repeat his add-in without a benefit, drop it. If it is clearly more useful, contacting him about cooperation is optional.
 
 ## Still open for Wassim
 
-1. Which mock-up is closest, A, B or C, and what should change in it? Recommended: A, with the "Try next" pictures from C later.
-2. Is the proposed way to replace the old editor fine (branch `next`, tag `v1-classic`, old one under `/classic/`)?
-3. Can the displacement and turbulence filters go? CAD programs ignore them.
-4. Will Wassim contact Hans Kellner about the existing Fusion add-in? This can wait until plugins start. A draft is at the end of this file.
-5. Do the recommendations on audience (makers first) and real-size export hold?
-6. Two GitHub discussions had no reply yet when they were read on 26 December: [41](https://github.com/WebSVG/voronoi/discussions/41) (relaxation slider) and [42](https://github.com/WebSVG/voronoi/discussions/42) (use as a chart).
+1. Which collapsible panel in [a2-collapsible.html](mockups/a2-collapsible.html): 1 stacked sections, 2 the same with shortcuts on the edge, or 3 four groups? Recommended: 3, because the group titles stay on screen and act as the shortcuts.
+2. Does the picture mode shown in that mock-up fit for displacement and turbulence?
+
+Working assumption, not confirmed: when a choice must favour one audience, makers (laser, CNC, 3D printing) come before graphic designers.
+
+Before any Fusion 360 plugin: find out what publishing costs, where it is published, whether Autodesk must be contacted, and whether a free account is enough.
 
 ## First step once approved
 
@@ -41,14 +51,14 @@ The proposal: make the editor the free, precise pattern tool for people who cut,
 
 ## Recommendations and decisions
 
-1. **First plugin.** Decided on 26 December 2026: Fusion 360, because users name it most and its add-ins can show a web page, so the editor’s JavaScript can be reused.
-2. **Fusion: join or build.** Recommended: ask Hans Kellner about contributing to the [existing free add-in](https://github.com/hanskellner/Fusion360Voronoi) before writing a rival. It has 372 stars and uses the same Voronoi library.
+1. **First plugin.** Not Fusion 360 any more: other tools such as FreeCAD come first, and Fusion is pending with the lowest priority. See [Decided](#decided).
+2. **Fusion: join or build.** Decided later, once there is something to compare with the [existing free add-in](https://github.com/hanskellner/Fusion360Voronoi). It has 372 stars and uses the same Voronoi library.
 3. **Main audience.** Recommended: makers (laser, CNC, 3D printing) before graphic designers. Most of the collected stories come from them.
-4. **Export at real size.** The README lists this as a discarded feature. Recommended: reverse that, since it is now the most repeated request.
+4. **Export at real size.** Decided. The old README lists this as a discarded feature, but it is now the most repeated request.
 
 ## The new interface
 
-The recommendation is mock-up A, with the “Try next” pictures from C added later. All three are in the [mockups](mockups/) folder, with a live pattern to try.
+Mock-up A was chosen, with the “Try next” pictures from C and collapsible sections. The three versions of those sections are in [a2-collapsible.html](mockups/a2-collapsible.html). The first three mock-ups are in the [mockups](mockups/) folder, with a live pattern to try.
 
 | Mock-up | How it works | Good for | Weak point |
 | --- | --- | --- | --- |
@@ -81,7 +91,8 @@ Two findings support A. Figma tried floating panels and [went back to fixed ones
 | Mouse: add, move, remove | The same three tools, above the drawing |
 | Random colours | Pieces, with the colours kept in the file |
 | Export seeds | Kept, so old seed files still open. A link does the same for simple patterns |
-| Displacement and turbulence filters | Proposed for removal, because CAD programs ignore them |
+| Displacement and turbulence filters | Kept, in a picture mode that switches CAD export off |
+| None | Relaxation, among the rarely used functions |
 | None | Undo and redo, outer rim, DXF |
 
 ## Where the code lives
@@ -140,11 +151,11 @@ A competitor already covers part of this. [Made Good Designs](https://madegoodde
 
 ## Plugins, in order
 
-Fusion 360 comes first, then Inkscape and LightBurn. The order follows what users mention and how much of the JavaScript engine can be reused.
+Plugins are low priority. Other tools come before Fusion 360, for example FreeCAD, which has not been researched yet. The exact order is open.
 
 | Tool | What exists already | How ours would fit | Proposal |
 | --- | --- | --- | --- |
-| Fusion 360 | A [free add-in](https://github.com/hanskellner/Fusion360Voronoi) and a [paid one at $4.99 a month](https://marketplace.autodesk.com/apps/21f84e77-56fb-4bb0-849e-79830b183ccd) | The free add-in already shows its editor as a panel inside Fusion. We would bring image-controlled density and cells that follow the outline | First |
+| Fusion 360 | A [free add-in](https://github.com/hanskellner/Fusion360Voronoi) and a [paid one at $4.99 a month](https://marketplace.autodesk.com/apps/21f84e77-56fb-4bb0-849e-79830b183ccd) | The free add-in already shows its editor as a panel inside Fusion. We would bring image-controlled density and cells that follow the outline | Pending, last |
 | Inkscape | A [built-in Voronoi fill](https://git.progress-linux.org/packages/fuchur/inkscape/tree/share/extensions/generate_voronoi.inx) with only cell size and border | Extensions are normally Python, so the engine needs a port or a bundled runtime. [Reviewed extensions](https://inkscape.org/release/addons/) install from inside Inkscape | Second |
 | LightBurn | A [REST API](https://forum.lightburnsoftware.com/t/the-lightburn-rest-api-is-here/192868), announced in September 2026 as an experimental feature | A “Send to LightBurn” button or small helper. Whether a web page may call it directly is untested | Second, as a trial |
 | Illustrator | Adobe’s newer plugin system is [not public for Illustrator](https://mapsoft.com/posts/illustrator-uxp-status.html) as of May 2026 | The older panel system still works, but may be replaced | Wait |
@@ -162,9 +173,9 @@ The new editor comes first, and plugins start only after it has replaced the old
 Check: sizes are right in Fusion and Inkscape, and test users approve\
 2\. The new editor replaces the old one · Same repository and addresses, old one under /classic/ · npm package for bulk SVGs, gallery of real objects\
 Check: the new editor is stable and the engine runs without a page\
-3\. First plugin · Fusion 360, with or alongside the existing add-in · Guides for each use\
+3\. First plugin · A tool other than Fusion 360, for example FreeCAD · Guides for each use\
 Check: people outside the project use the plugin and it is stable\
-4\. More tools, more contributors · Inkscape and LightBurn, then Figma for reach · Seamless tiling, colour export, puzzle-style edges
+4\. More tools, more contributors · Inkscape and LightBurn, then Figma for reach, Fusion 360 last · Seamless tiling, colour export, puzzle-style edges
 
 Phase 1 starts with the size test in Fusion 360, because its result decides how export is written. The current site stays as it is throughout phase 1.
 
@@ -186,13 +197,13 @@ The growth loop is simple: someone makes a real object, shows it, and the next p
 
 - **Size in Fusion 360:** the README notes that Fusion ignores SVG scaling. [Forum users also report](https://forums.autodesk.com/t5/fusion-support-forum/fix-dimensions-of-imported-svg/m-p/12481033) that it assumes 96 dots per inch, even when the file says millimetres. The export should therefore use coordinates that are correct at 96 dpi and state the millimetre size too. Test this before building the export.
 - **Upkeep:** every plugin breaks when its host changes. Ship one, and start the next only when the first has users and is stable.
-- **Overlap in Fusion:** a second free add-in could split a small community, which is why contacting Hans Kellner comes first.
+- **Overlap in Fusion:** a second free add-in could split a small community, so a Fusion plugin only goes ahead if it is clearly more useful than the existing one.
 - **Browser support:** the README warns of a blank page in Firefox. This needs a fresh check.
 - **Edge editor:** the [SVG edge editor](https://github.com/WebSVG/svg-edge-editor) could later become a cell-edge style in the main editor, for puzzle makers. That is the puzzle-style edges item in phase 4.
 
 The GitHub discussion pages could not be opened while writing this. Their requests are taken from the collected [user stories](user-stories.md).
 
-## Draft message to Hans Kellner (not sent)
+## Draft message to Hans Kellner (not sent, on hold)
 
 > Hi Hans, I maintain the WebSVG Voronoi editor, which uses the same Voronoi library as your add-in. I would like to bring two of its features to Fusion 360: cells that follow the outline of any shape, and an image that controls cell density. Would you be open to contributions, or would you prefer that I make a separate add-in? Everything stays free and open source.
 

@@ -13,7 +13,7 @@ Turn the [Voronoi editor](https://voronoi-editor.web.app/) into the free, precis
 | [AGENTS.md](AGENTS.md) | The rules and the way of working |
 | [plan.md](plan.md) | The owner's wishes, decisions, open questions, the plan and its risks. **This is the current state** |
 | [owner-words.md](owner-words.md) | The owner's request for the new editor, word for word |
-| [mockups/](mockups/README.md) | Three clickable interface proposals |
+| [mockups/](mockups/README.md) | Clickable interface proposals. The current one is `a2-collapsible.html` |
 | [user-stories.md](user-stories.md) | Who uses the editor, for what, and what they ask for. Public sources only |
 | `private/from-emails.md` | Names, email links and visitor figures. Exists only on the owner's PC, ignored by git |
 
@@ -27,7 +27,7 @@ Turn the [Voronoi editor](https://voronoi-editor.web.app/) into the free, precis
 | Second address | <https://websvg.github.io/voronoi/>, on GitHub Pages | In use |
 | User questions | [Issues](https://github.com/WebSVG/voronoi/issues) and [discussions](https://github.com/WebSVG/voronoi/discussions) | Discussions 41 and 42 waited for a reply |
 | Donations | [Open Collective](https://opencollective.com/micro-web-stacks) | Optional, linked from the repository |
-| Plan and mock-ups as private pages | [Plan](https://claude.ai/artifact/HfNSuWNb838XS9LxwifGpQ), [mock-ups](https://claude.ai/artifact/Wif2hTw5ry22doWUaqgkYu), [user stories](https://claude.ai/artifact/3GWcB2xqo6ttA4d93uy9Tf) | Copies of the files here, open only to the owner's account |
+| Plan and mock-ups as private pages | [Plan](https://claude.ai/artifact/HfNSuWNb838XS9LxwifGpQ), [collapsible panels](https://claude.ai/artifact/FgxKCycE6arfgjZQ7zirjA), [first mock-ups](https://claude.ai/artifact/Wif2hTw5ry22doWUaqgkYu), [user stories](https://claude.ai/artifact/3GWcB2xqo6ttA4d93uy9Tf) | Copies of the files here, open only to the owner's account |
 | Voronoi page on the owner's website | [Data file](https://github.com/HomeSmartMesh/smart-home-projects/blob/main/data/projects/voronoi.yaml) in HomeSmartMesh/smart-home-projects | Belongs to the website project, with its photos |
 
 ## The code today
