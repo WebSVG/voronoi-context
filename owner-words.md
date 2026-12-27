@@ -97,3 +97,12 @@ After the update of voronoi-editor.web.app, the same day:
 
 > as of now, can we start to look at the issues, classify them in a table and tell me in it what make sense, what is easy, impact and how much would you recomend which, then we'll dive into each solution separately
 > https://github.com/WebSVG/voronoi/issues
+
+On the sorted issues, the same day:
+
+> * clolours don't export, please answer and close then, mention the new version of the webapp link to new webapp and the code fix line evidence
+> * svg import, also answer and close, but with evidence, e.g. code lines and file tested with
+> * then we focus on preview, not to make it too complex, would it be active by default, or what do you suggest ?
+> * I also just tested firefox, working very fine, tested with version downloaded Today and on new webapp version, so we can close
+> * 36 failed drop, is a small thing, if you can do it go ahead
+> * Text inside each cell, not now, deferr it that is more for other editors, but also not excluded, that is going to burn code for just one dedication thing, it's a rabit hole, so deferr, mention nothing on the ticket

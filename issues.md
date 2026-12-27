@@ -13,3 +13,11 @@ As of 27 December 2026: 7 of 31 [issues and pull requests](https://github.com/We
 | [29](https://github.com/WebSVG/voronoi/issues/29) | Text inside each cell | Missing | Medium for numbers, large for free text, because CAD needs outlines instead of fonts | Low to medium, one request | 2: later, numbers first |
 
 Answers and closing on GitHub need the owner's approval, as nothing is posted in the owner's name without it.
+
+## Decisions of 27 December 2026
+
+- **33, 31:** answer with a link to the new editor and the code lines, then close. **14:** the owner tested the new editor in a Firefox downloaded that day and it works, so close. The drafts are in [issue-answers.md](issue-answers.md).
+- **36:** fixed. A drop without a file now shows a message. Online on GitHub Pages, not yet on the Firebase site.
+- **22:** a simple preview is built on the branch `next`: with Add, the new cell shows in blue under the mouse, and a click adds exactly that. Always on with Add, no extra setting, nothing on touch screens. It waits for the owner's opinion.
+- **29:** deferred, not excluded. It is more for other editors. Write nothing on the issue.
+- **27:** after the preview.
