@@ -1,6 +1,6 @@
 # Answers for the GitHub issues
 
-Posted on 27 December 2026 with the owner's approval. Issues 33, 31, 14 and 36 are closed.
+Posted on 27 December 2026 with the owner's approval. Issues 33, 31, 14, 36 and 22 are closed.
 
 ## 33: Color does not export
 
@@ -42,3 +42,11 @@ The new version of the editor now explains it when the browser passes on no file
 The change: [app/main.js, line 166](https://github.com/WebSVG/voronoi/blob/b3a5f43a9ce1c3acff10470c3eb07d6a4866cd15/app/main.js#L166). It is tested with simulated drops, not on Wayland itself.
 
 Thanks @janjan for finding the cause and for the suggestion. I'm closing this.
+
+## 22: feature requests: mouseover preview for the 'add' function, undo/redo
+
+Both are in the new version of the editor: https://voronoi-editor.web.app/
+
+With "Add", the new cell appears in blue under the mouse before you click, and a click adds exactly that cell. Undo and Redo are above the drawing, or Ctrl+Z.
+
+Thanks to raminrahni for the idea! I'm closing this.

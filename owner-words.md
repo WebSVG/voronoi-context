@@ -112,3 +112,10 @@ On the GitHub sign-in, the preview always on in Add mode, and going live with th
 > 1 signed in in github inside claude app
 > 2 ok for preview always on
 > 3 yes, just close and go live
+
+On closing issue 22 and the tool diameter for issue 27, with a picture of two corners that stay sharp:
+
+> mybe we could do remove highlight in redish the one to be removed ? and move and a corresponding mouse cursor
+> 1 yes, all good
+> 2 it seems like current roundness has a bug missing some edges, if you can check it, but yeah makes sense that tool diameter when set locks roundness to given minimum, can you really ensure proper calculations so that we do not deliver something approximate and geometrically wrong ? strong suit of this project is geoetric resolution of shapes for vectoriel work.
+> please make evenness 1 by default
