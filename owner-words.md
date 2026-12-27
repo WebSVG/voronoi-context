@@ -155,3 +155,11 @@ On the icon and a dark theme, 27 December 2026:
 On the new icon, the four dark themes and the paper behind the pattern:
 
 > the icon is cool yes, D is good, and I suggest to start it white but allow to select a color for it like for the cells
+
+On the dark theme that follows the system:
+
+> in addition to following system, I think it's good to add a manual override, light dark system
+
+On the paper colour, beside the colours of the frame and the cells:
+
+> this is also confusing, Frame, cells, paper 3 things for two, why not just cells color and frame color ?

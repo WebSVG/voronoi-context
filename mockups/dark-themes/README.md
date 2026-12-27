@@ -1,6 +1,6 @@
 # Four dark themes to choose from
 
-Made on 27 December 2026 on a copy of the real editor, version `96e3b17`. The owner chose D the same day, with a colour to pick for the paper. It is built in `../voronoi` (`49df2a4`).
+Made on 27 December 2026 on a copy of the real editor, version `96e3b17`. The owner chose D the same day, with a colour to pick for the paper, which became the frame colour later that day. It is built in `../voronoi` (`49df2a4`).
 
 ![The built dark theme](built-dark-theme.jpg)
 
