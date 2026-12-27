@@ -4,8 +4,8 @@ Read [README.md](README.md) for the map and [plan.md](plan.md) for the wishes, d
 
 ## Limits set by the owner
 
-- **Editor code goes on the branch `next` only.** The owner approved the start on 26 December 2026. New code lives in `engine/` and `app/`.
-- **The old editor stays as it is.** Change nothing on the `master` branch of `../voronoi`, in the old files at its root, or on the two live addresses. The switch to the new editor needs the owner's approval of its own.
+- **Editor code goes on the branch `next` first.** The owner approved the start on 26 December 2026. Code lives in `engine/`, `app/` and the root `index.html`. Tested work then goes to `master`, which GitHub Pages puts online.
+- **The classic editor stays as it is,** in `classic/`. The owner approved the switch on GitHub Pages on 27 December 2026. An upload to the Firebase site needs an approval of its own.
 - **Editor first, plugins later.** Plugins are low priority. Other tools such as FreeCAD come before Fusion 360, which is pending.
 - **Simple web app.** It opens right away. Every function is reachable, but rare ones stay out of the standard flow. Frontend only. A backend or a login needs a reason the owner accepts.
 - **Free, no ads.**

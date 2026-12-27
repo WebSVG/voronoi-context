@@ -84,3 +84,7 @@ On 27 December 2026, after comparing both editors side by side:
 On the three vertical versions, the same day:
 
 > clearly B, one at a time, now question, can we toggle it automatically depending on area window dimentions ? or do we leave the option to the user to override ? and store it, might get complex to manage then, no ? Also star on github and link to classic editor find themselves at an odd location when in vertical mode, can we then shift them on top next to the user guide ?
+
+On the vertical mode and the swap, the same day:
+
+> This is perfect, I think we can swap now and start thinking about the .web.app update, before, how can we improve google search results to show more evidence when we're first hit, like showing a screenshot or what it can do, animation or something that helps the user know what they would get ?

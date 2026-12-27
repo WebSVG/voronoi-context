@@ -21,7 +21,7 @@ Turn the [Voronoi editor](https://voronoi-editor.web.app/) into the free, precis
 
 | What | Place | State on 26 December 2026 |
 | --- | --- | --- |
-| Editor code | [WebSVG/voronoi](https://github.com/WebSVG/voronoi), public, branch `master`. Clone: `../voronoi` | `master`: last change July 2024, must not be touched. `next`: the new editor |
+| Editor code | [WebSVG/voronoi](https://github.com/WebSVG/voronoi), public, branch `master`. Clone: `../voronoi` | `master`: online on GitHub Pages, the new editor and `classic/`. `next`: work before it goes online |
 | Edge editor for puzzle makers | [WebSVG/svg-edge-editor](https://github.com/WebSVG/svg-edge-editor), public. Clone: `../svg-edge-editor` | Last change November 2022. Its live demo is offline |
 | Live editor | <https://voronoi-editor.web.app/>, on Firebase Hosting | In use |
 | Second address | <https://websvg.github.io/voronoi/>, on GitHub Pages | In use |

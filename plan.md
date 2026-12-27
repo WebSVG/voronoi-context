@@ -1,6 +1,6 @@
 # Voronoi editor: next-level plan
 
-As of 26 December 2026. The new editor is on the branch `next` of WebSVG/voronoi. Since the evening it is also in `master` and online at https://websvg.github.io/voronoi/app/, beside the old editor at https://websvg.github.io/voronoi/. The Firebase site is unchanged.
+As of 27 December 2026. The new editor is at the usual GitHub address, https://websvg.github.io/voronoi/, and the old one is at https://websvg.github.io/voronoi/classic/. The Firebase site https://voronoi-editor.web.app/ still shows the old one.
 
 - Live doc of the plan: https://claude.ai/artifact/HfNSuWNb838XS9LxwifGpQ (behind this file since the decisions of 26 December, afternoon)
 - Current mock-up: [collapsible panels](mockups/a2-collapsible.html), or https://claude.ai/artifact/FgxKCycE6arfgjZQ7zirjA
@@ -57,6 +57,9 @@ All on 26 December 2026.
 - **Star on GitHub and Classic editor** stand beside the user guide when the controls are below, and at the bottom left of the drawing when they are at the side.
 - **Guides:** the highlights fit both modes, a step shows how to change the mode, and the pictures use the violet pieces.
 
+- **Better search results** (27 December 2026). Facts from Google's documentation: the choice of the small picture beside a result is automatic, but a page can suggest one with `og:image`. A star or price line for an app needs real ratings shown on the page, so we don't have it and don't invent it. Videos are only listed for pages whose main content is the video. The editor now has a clear title and description, a real picture (`app/share.png`, 1200 × 630), permission for large previews, a description as a web app, and a plain link to the guide. The guide has its own title and description. Google decides when and whether it shows them.
+- **Ideas for later:** a short video on a page of its own, and pages for each use with photos.
+
 ## Where the new editor stands
 
 On 26 December 2026 a first working version exists on the branch `next` of `../voronoi`, in `engine/` and `app/`. It is pushed to GitHub since 26 December 2026, with the owner's approval. See `app/README.md` there to run it.
@@ -71,7 +74,7 @@ On 26 December 2026 a first working version exists on the branch `next` of `../v
 
 ## Still open for Wassim
 
-0. Testing both editors on GitHub Pages. The bugs he finds get fixed. Then: may the old editor link to the new one?
+0. May the Firebase site get the new editor too, and be the main address for Google? It needs the owner's Firebase sign-in.
 1. Does the first version feel right, and what should change?
 2. (Answered on 26 December 2026: the saved SVG and DXF files are fine.)
 
@@ -148,13 +151,13 @@ Everything stays in [WebSVG/voronoi](https://github.com/WebSVG/voronoi), so its 
 
 1. **Build beside it.** Done on the branch `next`.
 2. **Put it online beside the old one.** Done on 26 December 2026 with the owner's approval: `next` (b7da1c6) went into `master`. It only added the folders `app/` and `engine/`. The new editor is at https://websvg.github.io/voronoi/app/, and the old one is unchanged at the usual address. The owner tests both there. The new editor links to the old one.
-3. **Tell the users.** The old editor gets a small link "Try the new editor".
-4. **Switch.** Today's code gets the tag `v1-classic`. The old editor moves to `/classic/` with `src`, `libs`, `data` and `media`. The usual address opens the new editor. `/voronoi/app/` keeps working, because shared links point there. The link "Classic editor" then points to `/classic/`.
+3. **Link both ways.** Done on 27 December 2026: each editor links to the other.
+4. **Switch.** Done on GitHub Pages on 27 December 2026 with the owner's approval. The tag `v1-classic` marks the last state before the new editor. The old editor is in `classic/` with its pages, code, sample files and guide. `media/` stays in place, because other pages may show its pictures. The page of the new editor is `index.html` in the root folder. `app/` leads there and keeps the design of a shared link.
 5. **Go back if needed.** Reverting the switch brings the old page back to the usual address.
 
-Steps 3 and 4 each need the owner's approval. Checked on 26 December 2026 on a local copy: both editors work side by side, the old one also works in `/classic/`, and their saved settings don't mix.
+Still to do: the Firebase site.
 
-GitHub Pages updates by itself after a push to `master`. https://voronoi-editor.web.app/ is on Firebase: it needs a separate upload with the owner's Firebase sign-in, and its rule in `firebase.json` shows the old editor for every unknown path. The owner agreed to update it only later.
+GitHub Pages updates by itself after a push to `master`. https://voronoi-editor.web.app/ is on Firebase and needs a separate upload with the owner's Firebase sign-in. `firebase.json` is ready for it: unknown addresses no longer open the editor, and `classic/` is included.
 
 ## No backend and no login
 
