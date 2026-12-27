@@ -1,6 +1,6 @@
 # Voronoi editor: next-level plan
 
-As of 27 December 2026. The new editor is at the usual GitHub address, https://websvg.github.io/voronoi/, and the old one is at https://websvg.github.io/voronoi/classic/. The Firebase site https://voronoi-editor.web.app/ still shows the old one.
+As of 27 December 2026. The new editor is online at its main address https://voronoi-editor.web.app/ and at https://websvg.github.io/voronoi/. The classic one is under `/classic/` on both.
 
 - Live doc of the plan: https://claude.ai/artifact/HfNSuWNb838XS9LxwifGpQ (behind this file since the decisions of 26 December, afternoon)
 - Current mock-up: [collapsible panels](mockups/a2-collapsible.html), or https://claude.ai/artifact/FgxKCycE6arfgjZQ7zirjA
@@ -74,7 +74,7 @@ On 26 December 2026 a first working version exists on the branch `next` of `../v
 
 ## Still open for Wassim
 
-0. May the Firebase site get the new editor too, and be the main address for Google? It needs the owner's Firebase sign-in.
+0. Asking Google in Search Console to visit https://voronoi-editor.web.app/ again. It needs the owner's sign-in.
 1. Does the first version feel right, and what should change?
 2. (Answered on 26 December 2026: the saved SVG and DXF files are fine.)
 
@@ -155,9 +155,9 @@ Everything stays in [WebSVG/voronoi](https://github.com/WebSVG/voronoi), so its 
 4. **Switch.** Done on GitHub Pages on 27 December 2026 with the owner's approval. The tag `v1-classic` marks the last state before the new editor. The old editor is in `classic/` with its pages, code, sample files and guide. `media/` stays in place, because other pages may show its pictures. The page of the new editor is `index.html` in the root folder. `app/` leads there and keeps the design of a shared link.
 5. **Go back if needed.** Reverting the switch brings the old page back to the usual address.
 
-Still to do: the Firebase site.
+The Firebase site followed on 27 December 2026 with the owner's approval. https://voronoi-editor.web.app/ is the main address for search engines, because most visitors from Google land there. Both sites name it as the original (`rel=canonical`).
 
-GitHub Pages updates by itself after a push to `master`. https://voronoi-editor.web.app/ is on Firebase and needs a separate upload with the owner's Firebase sign-in. `firebase.json` is ready for it: unknown addresses no longer open the editor, and `classic/` is included.
+GitHub Pages updates by itself after a push to `master`. The Firebase site needs an upload of its own, from a clean `master` in `../voronoi`: `npx firebase-tools deploy --only hosting --project voronoi-editor`. A new computer needs `npx firebase-tools login` first. After an upload, check that `/.git/config` gives 404: the first upload took the hidden folder with it for a few minutes. It held nothing that isn't public on GitHub, and `firebase.json` now leaves hidden folders out.
 
 ## No backend and no login
 

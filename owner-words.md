@@ -88,3 +88,7 @@ On the three vertical versions, the same day:
 On the vertical mode and the swap, the same day:
 
 > This is perfect, I think we can swap now and start thinking about the .web.app update, before, how can we improve google search results to show more evidence when we're first hit, like showing a screenshot or what it can do, animation or something that helps the user know what they would get ?
+
+On updating voronoi-editor.web.app and making it the main address, the same day:
+
+> please go ahead, I'm logged in https://firebase.google.com/
