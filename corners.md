@@ -1,6 +1,6 @@
 # Round corners and the tool diameter
 
-As of 27 December 2026, on the branch `next` of WebSVG/voronoi, commit `404b75f`.
+As of 27 December 2026, online on both sites, commit `404b75f` of WebSVG/voronoi.
 
 ## The bug
 
@@ -29,4 +29,4 @@ Cells with an inward corner or a hole exist only in imported outlines. They go t
 
 - The outline itself is not changed. A tool that cuts around an imported shape may not reach its inward corners.
 - For Pieces the tool runs between the cells, so the bars must be at least as wide as the tool. The editor says so.
-- The new DXF arcs are not tested in Fusion 360 yet.
+- The owner was asked to open the new DXF in Fusion 360 and answered “all good, go ahead”, without naming the program.

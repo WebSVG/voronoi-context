@@ -119,3 +119,7 @@ On closing issue 22 and the tool diameter for issue 27, with a picture of two co
 > 1 yes, all good
 > 2 it seems like current roundness has a bug missing some edges, if you can check it, but yeah makes sense that tool diameter when set locks roundness to given minimum, can you really ensure proper calculations so that we do not deliver something approximate and geometrically wrong ? strong suit of this project is geoetric resolution of shapes for vectoriel work.
 > please make evenness 1 by default
+
+On checking the new DXF in Fusion 360 and putting the exact corners and the tool diameter online on both sites:
+
+> all good, go ahead
