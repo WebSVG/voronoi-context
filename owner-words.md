@@ -71,3 +71,12 @@ After comparing the themes, the same day:
 On putting the new editor online beside the old one, the same day:
 
 > yes, please go ahead, and publish, ok to update firebase only later, we test now the double deployment on github. SVG and DXF are fine, will be testing and bugfixing when dual deployment is done
+
+On 27 December 2026, after comparing both editors side by side:
+
+> see comparison, now we've done a lot already and improved a lot yet few things I would like to align.
+>
+> * The default to make Pieces and that same vioet color and blue dots with black circle, if we can match that people using the classic app would still feel at home.
+> * See how the old webapp was using a grid to organize the ,enu controls in a way to give more space to the work area, now in such a vertical mode, we have a very strong and good menu but stick to the side. Can we instead of breaking the design and grids, just make two modes not more and toggle between them, horizontal and vertical, in the vertical, we would give same are to the workzone on top and have all controls under, yet keep the shortcuts, that could become e.g. on top instead of on the side, or stay on the side but offer more expansion of controls over the wide area, if you could please test or mock 3 vertical versions to pick the best
+> * The Make can stay but its icon should show at least e.g. cells in Pieces or some better hint, and for the Other colours, we could change it to randomize colors maybe and add a button for unique color and color picker I guess, not sure
+> * don't forget the userguide highlights for new vertical mode but we can fix it once we settle on the mode

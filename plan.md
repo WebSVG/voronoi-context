@@ -50,6 +50,10 @@ All on 26 December 2026.
 - **Theme: blue** (26 December 2026). The owner chose it over green, grey and orange, and finds everything else perfect now. The colours are in the first lines of `app/style.css`. The pictures of the guides get theirs from `app/guide/make.mjs`.
 - **The old editor stays online for good** as the classic version, linked from the new one. "Classic editor" stands beside "Star on GitHub".
 
+- **Same look as the classic editor at the start** (27 December 2026), so that its users feel at home: Pieces is the default, in the classic violet `#d3cfdd`, with its blue dots in a black ring. Links made before this change still open as a frame.
+- **Colours of pieces:** "One colour" with a colour picker, or "Randomize colours". The Make icon shows separate pieces.
+- **Two modes and no more:** controls at the side, or controls below the drawing, with a toggle in the top bar. The vertical mode gives the drawing about as much space as the classic editor and keeps the shortcuts. Three versions are on trial on the branch `vertical-modes`: A shows all sections in columns, B shows one section at a time over the full width, C is like A with the shortcuts at the side. B is recommended. The highlights and pictures of the user guide follow once the owner has chosen.
+
 ## Where the new editor stands
 
 On 26 December 2026 a first working version exists on the branch `next` of `../voronoi`, in `engine/` and `app/`. It is pushed to GitHub since 26 December 2026, with the owner's approval. See `app/README.md` there to run it.
@@ -64,6 +68,7 @@ On 26 December 2026 a first working version exists on the branch `next` of `../v
 
 ## Still open for Wassim
 
+0. Which vertical version: A, B or C?
 0. Testing both editors on GitHub Pages. The bugs he finds get fixed. Then: may the old editor link to the new one?
 1. Does the first version feel right, and what should change?
 2. (Answered on 26 December 2026: the saved SVG and DXF files are fine.)
