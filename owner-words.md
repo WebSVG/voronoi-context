@@ -147,3 +147,7 @@ On putting the phone version online and on zooming with two fingers:
 After testing the zoom and the cells on a phone:
 
 > yes, everything is working perfectly fine
+
+On the icon and a dark theme, 27 December 2026:
+
+> The webapp icon renders bad on dark browsers, by the way, does it make sense to support dark and white from system ? could you create me few mocks 3 or 4 of examples of dark themes to chose from ?

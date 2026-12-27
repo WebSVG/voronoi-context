@@ -65,6 +65,7 @@ All on 26 December 2026.
 - **Star on GitHub and Classic editor** stand beside the user guide when the controls are below, and at the bottom left of the drawing when they are at the side.
 - **Guides:** the highlights fit both modes, a step shows how to change the mode, and the pictures use the violet pieces.
 
+- **Icon for dark and light browsers** (27 December 2026): white cells in a blue frame, because the old dark outline disappeared on dark tabs. Also as `favicon.ico`, and as `app/icon-180.png` for the home screen of a phone. On the GitHub copy (`3e2023b`), not on Firebase yet.
 - **Better search results** (27 December 2026). Facts from Google's documentation: the choice of the small picture beside a result is automatic, but a page can suggest one with `og:image`. A star or price line for an app needs real ratings shown on the page, so we don't have it and don't invent it. Videos are only listed for pages whose main content is the video. The editor now has a clear title and description, a real picture (`app/share.png`, 1200 × 630), permission for large previews, a description as a web app, and a plain link to the guide. The guide has its own title and description. Google decides when and whether it shows them.
 - **Ideas for later:** a short video on a page of its own, and pages for each use with photos.
 
@@ -81,6 +82,8 @@ On 26 December 2026 a first working version exists on the branch `next` of `../v
 - Printed examples are at https://homesmartmesh.github.io/3dprinting/voronoi/ for now. The page may move to a site of the electronics project. Then change the link in `app/guide.html`.
 
 ## Still open for Wassim
+
+- **Dark theme** (asked for on 27 December 2026): which of the [four mock-ups](mockups/dark-themes/README.md)? The editor will then follow the light or dark setting of the system.
 
 The open GitHub issues are sorted in [issues.md](issues.md). Each solution is discussed on its own.
 
