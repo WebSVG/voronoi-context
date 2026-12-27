@@ -127,3 +127,7 @@ On checking the new DXF in Fusion 360 and putting the exact corners and the tool
 Instead of an approval for the answer to issue 27, on Roundness with a tool diameter:
 
 > wait, woud it be possible that the tool diameter locks the roundness in a certain minimum ? because now a range of the roundness slider has no effect
+
+On putting the locked Roundness online and closing issue 27:
+
+> let's deploy, so I can test it then we'llclose the issue after

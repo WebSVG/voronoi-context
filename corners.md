@@ -18,7 +18,7 @@ Cells with an inward corner or a hole exist only in imported outlines. They go t
 
 ## Roundness together with a tool
 
-Asked for by the owner on 27 December 2026, on the branch `next` (`aafde5d`), not online yet. A tool rounds the cells by itself, so the lower part of Roundness had almost no effect.
+Asked for by the owner on 27 December 2026, online on both sites the same day (`aafde5d`). A tool rounds the cells by itself, so the lower part of Roundness had almost no effect.
 
 - With a tool, Roundness starts at a locked minimum. There the cells have exactly the shape the tool leaves. The locked part of the slider is hatched.
 - Every step above the minimum makes the cells rounder, up to 100. A test checks this in steps of 5.
