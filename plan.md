@@ -66,7 +66,7 @@ All on 26 December 2026.
 - **Guides:** the highlights fit both modes, a step shows how to change the mode, and the pictures use the violet pieces.
 
 - **Icon for dark and light browsers** (27 December 2026): white cells in a blue frame, because the old dark outline disappeared on dark tabs. Also as `favicon.ico`, and as `app/icon-180.png` for the home screen of a phone. On both sites since the same day (`3e2023b`), with the owner's OK.
-- **Dark theme D** (27 December 2026): the owner chose it from [four mock-ups](mockups/dark-themes/README.md). The pattern keeps its colours, and the light theme is unchanged. The owner then asked for a choice by hand: **Light, Dark or System** is under More, with System at the start. The browser remembers it, and the user guide follows. On the GitHub copy (`e17987b`), not on Firebase yet: it waits for the owner's test.
+- **Dark theme D** (27 December 2026): the owner chose it from [four mock-ups](mockups/dark-themes/README.md). The pattern keeps its colours, and the light theme is unchanged. The owner then asked for a choice by hand: **Light, Dark or System**, with System at the start. Nobody finds it under More, said the owner, so it is one small button beside the user guide that goes through the three. The browser remembers the choice, and the guide page follows. The owner finds the dark theme and the two colours good. On the GitHub copy (`8402afd`), not on Firebase yet: the button waits for the owner's look.
 - **Two colours, cells and frame** (27 December 2026): the owner found frame, cells and paper confusing, three things for two, so the paper is gone again. Frame colour is everything between and around the cells. It starts white for Pieces and, by Claude's choice, dark blue for Frame, until a colour is picked. Then both use it. Openings of a frame show the cells colour on the screen only. An SVG of pieces gets the frame as one shape below them (`id="frame"`) only when a colour other than white was picked, so files for cutting stay as they were. Lines have no colours: their SVG is always black. DXF has none either.
 - **Better search results** (27 December 2026). Facts from Google's documentation: the choice of the small picture beside a result is automatic, but a page can suggest one with `og:image`. A star or price line for an app needs real ratings shown on the page, so we don't have it and don't invent it. Videos are only listed for pages whose main content is the video. The editor now has a clear title and description, a real picture (`app/share.png`, 1200 × 630), permission for large previews, a description as a web app, and a plain link to the guide. The guide has its own title and description. Google decides when and whether it shows them.
 - **Ideas for later:** a short video on a page of its own, and pages for each use with photos.
@@ -85,7 +85,7 @@ On 26 December 2026 a first working version exists on the branch `next` of `../v
 
 ## Still open for Wassim
 
-- **Dark theme, the choice of light or dark, and the two colours** on the GitHub copy: may they go on Firebase after the test?
+- **Dark theme, the choice of light or dark, and the two colours** on the GitHub copy: the owner finds them good. May they go on Firebase, now that the choice is a button at the top?
 
 The open GitHub issues are sorted in [issues.md](issues.md). Each solution is discussed on its own.
 

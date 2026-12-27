@@ -163,3 +163,8 @@ On the dark theme that follows the system:
 On the paper colour, beside the colours of the frame and the cells:
 
 > this is also confusing, Frame, cells, paper 3 things for two, why not just cells color and frame color ?
+
+After testing the dark theme, the choice of light or dark under More, and the two colours:
+
+> under more no one can find it, let's make a single icon on top next to user guide that toggles so not much space
+> rest is good
