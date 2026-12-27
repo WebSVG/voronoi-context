@@ -135,3 +135,7 @@ On putting the locked Roundness online and closing issue 27:
 After testing the locked Roundness, on issue 27:
 
 > All great, working fine, so you can post the comment on the Issue and close it
+
+On phones and small screens, 27 December 2026:
+
+> on mobile and small screens, the seeds centers should be smaller, if you can simulate it and see, we should also leave a bigger area for the workzone it is too small, maybe even on mobile and small screen start with lower seed count default
