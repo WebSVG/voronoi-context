@@ -65,7 +65,9 @@ All on 26 December 2026.
 - **Star on GitHub and Classic editor** stand beside the user guide when the controls are below, and at the bottom left of the drawing when they are at the side.
 - **Guides:** the highlights fit both modes, a step shows how to change the mode, and the pictures use the violet pieces.
 
-- **Icon for dark and light browsers** (27 December 2026): white cells in a blue frame, because the old dark outline disappeared on dark tabs. Also as `favicon.ico`, and as `app/icon-180.png` for the home screen of a phone. On the GitHub copy (`3e2023b`), not on Firebase yet.
+- **Icon for dark and light browsers** (27 December 2026): white cells in a blue frame, because the old dark outline disappeared on dark tabs. Also as `favicon.ico`, and as `app/icon-180.png` for the home screen of a phone. On both sites since the same day (`3e2023b`), with the owner's OK.
+- **Dark theme D, with white paper** (27 December 2026): the owner chose it from [four mock-ups](mockups/dark-themes/README.md). Editor and user guide follow the light or dark setting of the system or browser, without a button of their own. The pattern keeps its colours, and the light theme is unchanged. On the GitHub copy (`49df2a4`), not on Firebase yet: it waits for the owner's test.
+- **Paper colour** (27 December 2026): the owner wants the paper white at the start, with a colour to pick like for the cells. It is under Make, for frame, pieces and lines, and is kept in links and design files. On dark paper the frame and the lines turn light. Claude's choice: a paper that isn't white is saved in the SVG as a shape of its own, named `paper`. White paper isn't saved, so files for cutting stay as they were. DXF never has paper.
 - **Better search results** (27 December 2026). Facts from Google's documentation: the choice of the small picture beside a result is automatic, but a page can suggest one with `og:image`. A star or price line for an app needs real ratings shown on the page, so we don't have it and don't invent it. Videos are only listed for pages whose main content is the video. The editor now has a clear title and description, a real picture (`app/share.png`, 1200 × 630), permission for large previews, a description as a web app, and a plain link to the guide. The guide has its own title and description. Google decides when and whether it shows them.
 - **Ideas for later:** a short video on a page of its own, and pages for each use with photos.
 
@@ -83,7 +85,7 @@ On 26 December 2026 a first working version exists on the branch `next` of `../v
 
 ## Still open for Wassim
 
-- **Dark theme** (asked for on 27 December 2026): which of the [four mock-ups](mockups/dark-themes/README.md)? The editor will then follow the light or dark setting of the system.
+- **Dark theme and paper colour** on the GitHub copy: may they go on Firebase after the test?
 
 The open GitHub issues are sorted in [issues.md](issues.md). Each solution is discussed on its own.
 

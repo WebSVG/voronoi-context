@@ -151,3 +151,7 @@ After testing the zoom and the cells on a phone:
 On the icon and a dark theme, 27 December 2026:
 
 > The webapp icon renders bad on dark browsers, by the way, does it make sense to support dark and white from system ? could you create me few mocks 3 or 4 of examples of dark themes to chose from ?
+
+On the new icon, the four dark themes and the paper behind the pattern:
+
+> the icon is cool yes, D is good, and I suggest to start it white but allow to select a color for it like for the cells
