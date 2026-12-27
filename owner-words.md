@@ -80,3 +80,7 @@ On 27 December 2026, after comparing both editors side by side:
 > * See how the old webapp was using a grid to organize the ,enu controls in a way to give more space to the work area, now in such a vertical mode, we have a very strong and good menu but stick to the side. Can we instead of breaking the design and grids, just make two modes not more and toggle between them, horizontal and vertical, in the vertical, we would give same are to the workzone on top and have all controls under, yet keep the shortcuts, that could become e.g. on top instead of on the side, or stay on the side but offer more expansion of controls over the wide area, if you could please test or mock 3 vertical versions to pick the best
 > * The Make can stay but its icon should show at least e.g. cells in Pieces or some better hint, and for the Other colours, we could change it to randomize colors maybe and add a button for unique color and color picker I guess, not sure
 > * don't forget the userguide highlights for new vertical mode but we can fix it once we settle on the mode
+
+On the three vertical versions, the same day:
+
+> clearly B, one at a time, now question, can we toggle it automatically depending on area window dimentions ? or do we leave the option to the user to override ? and store it, might get complex to manage then, no ? Also star on github and link to classic editor find themselves at an odd location when in vertical mode, can we then shift them on top next to the user guide ?

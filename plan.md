@@ -52,7 +52,10 @@ All on 26 December 2026.
 
 - **Same look as the classic editor at the start** (27 December 2026), so that its users feel at home: Pieces is the default, in the classic violet `#d3cfdd`, with its blue dots in a black ring. Links made before this change still open as a frame.
 - **Colours of pieces:** "One colour" with a colour picker, or "Randomize colours". The Make icon shows separate pieces.
-- **Two modes and no more:** controls at the side, or controls below the drawing, with a toggle in the top bar. The vertical mode gives the drawing about as much space as the classic editor and keeps the shortcuts. Three versions are on trial on the branch `vertical-modes`: A shows all sections in columns, B shows one section at a time over the full width, C is like A with the shortcuts at the side. B is recommended. The highlights and pictures of the user guide follow once the owner has chosen.
+- **Two modes and no more** (27 December 2026): controls at the side, or below the drawing. Below it, the shortcuts are tabs and one section is open at a time over the full width. The owner chose this version B over all sections open (A) and shortcuts at the side (C).
+- **The window chooses the mode, a click wins:** narrower than 1.25 times its height means below, otherwise at the side. Only a choice against the window is stored, in the browser. A click on the mode that suits the window makes it automatic again, so no third setting is needed. Phones keep a layout of their own.
+- **Star on GitHub and Classic editor** stand beside the user guide when the controls are below, and at the bottom left of the drawing when they are at the side.
+- **Guides:** the highlights fit both modes, a step shows how to change the mode, and the pictures use the violet pieces.
 
 ## Where the new editor stands
 
@@ -68,7 +71,6 @@ On 26 December 2026 a first working version exists on the branch `next` of `../v
 
 ## Still open for Wassim
 
-0. Which vertical version: A, B or C?
 0. Testing both editors on GitHub Pages. The bugs he finds get fixed. Then: may the old editor link to the new one?
 1. Does the first version feel right, and what should change?
 2. (Answered on 26 December 2026: the saved SVG and DXF files are fine.)
