@@ -143,3 +143,7 @@ On phones and small screens, 27 December 2026:
 On putting the phone version online and on zooming with two fingers:
 
 > let's test on github only and deploy on firebase only when it's ok. Is it reasonable to support cell operations ? If it works, why not, go ahead with the zoom then
+
+After testing the zoom and the cells on a phone:
+
+> yes, everything is working perfectly fine
