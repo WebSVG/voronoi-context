@@ -74,6 +74,8 @@ On 26 December 2026 a first working version exists on the branch `next` of `../v
 
 ## Still open for Wassim
 
+The open GitHub issues are sorted in [issues.md](issues.md). Each solution is discussed on its own.
+
 0. To do on 28 December 2026: request indexing in Search Console for https://voronoi-editor.web.app/ and https://voronoi-editor.web.app/app/guide.html. On 27 December the daily quota was used up. It needs the owner's sign-in.
 1. Does the first version feel right, and what should change?
 2. (Answered on 26 December 2026: the saved SVG and DXF files are fine.)

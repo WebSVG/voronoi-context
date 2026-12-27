@@ -92,3 +92,8 @@ On the vertical mode and the swap, the same day:
 On updating voronoi-editor.web.app and making it the main address, the same day:
 
 > please go ahead, I'm logged in https://firebase.google.com/
+
+After the update of voronoi-editor.web.app, the same day:
+
+> as of now, can we start to look at the issues, classify them in a table and tell me in it what make sense, what is easy, impact and how much would you recomend which, then we'll dive into each solution separately
+> https://github.com/WebSVG/voronoi/issues
