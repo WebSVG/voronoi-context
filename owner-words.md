@@ -131,3 +131,7 @@ Instead of an approval for the answer to issue 27, on Roundness with a tool diam
 On putting the locked Roundness online and closing issue 27:
 
 > let's deploy, so I can test it then we'llclose the issue after
+
+After testing the locked Roundness, on issue 27:
+
+> All great, working fine, so you can post the comment on the Issue and close it

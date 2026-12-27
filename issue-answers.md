@@ -1,6 +1,6 @@
 # Answers for the GitHub issues
 
-Posted on 27 December 2026 with the owner's approval. Issues 33, 31, 14, 36 and 22 are closed.
+Posted on 27 December 2026 with the owner's approval. Issues 33, 31, 14, 36, 22 and 27 are closed.
 
 ## 33: Color does not export
 
@@ -50,3 +50,18 @@ Both are in the new version of the editor: https://voronoi-editor.web.app/
 With "Add", the new cell appears in blue under the mouse before you click, and a click adds exactly that cell. Undo and Redo are above the drawing, or Ctrl+Z.
 
 Thanks to raminrahni for the idea! I'm closing this.
+
+## 27: Add offset from shape edges
+
+All of this is now in the new version of the editor: https://voronoi-editor.web.app/
+
+- **Complex shapes:** import an SVG with several paths. A shape inside another one becomes a hole.
+- **Offset from the edge:** "Outer rim" sets the distance to the outline and to the holes, in mm or inches.
+- **Minimum radius for milling:** "Tool diameter" makes sure that no corner of a cell is tighter than your tool. Cells it does not fit in are left out.
+- **DXF:** "Save DXF" writes the real size in mm, with true arcs.
+
+One limit: the outline itself is not changed, so check the inward corners of your own shape.
+
+How the corners are calculated: [engine/corners.js](https://github.com/WebSVG/voronoi/blob/404b75f/engine/corners.js), with [tests](https://github.com/WebSVG/voronoi/blob/404b75f/engine/test/corners.test.js).
+
+Thanks @yves-chevallier for the clear list and the pictures! I'm closing this. If a shape does not work, please attach it here.
