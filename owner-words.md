@@ -172,3 +172,7 @@ After testing the dark theme, the choice of light or dark under More, and the tw
 On the button beside the user guide, which showed all three icons at once:
 
 > I only see one button with all 3 icons at the same time, icons are ok, but not at the same time, also I guess when it is light, then the next toggle should be contrasted and so on, so we need two of each to cycle
+
+On putting the icon, the dark theme and the two colours online:
+
+> excellent, all good, deploy now
