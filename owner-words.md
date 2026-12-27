@@ -106,3 +106,9 @@ On the sorted issues, the same day:
 > * I also just tested firefox, working very fine, tested with version downloaded Today and on new webapp version, so we can close
 > * 36 failed drop, is a small thing, if you can do it go ahead
 > * Text inside each cell, not now, deferr it that is more for other editors, but also not excluded, that is going to burn code for just one dedication thing, it's a rabit hole, so deferr, mention nothing on the ticket
+
+On the GitHub sign-in, the preview always on in Add mode, and going live with the preview, the drop fix and the answer to issue 36:
+
+> 1 signed in in github inside claude app
+> 2 ok for preview always on
+> 3 yes, just close and go live

@@ -16,8 +16,8 @@ Answers and closing on GitHub need the owner's approval, as nothing is posted in
 
 ## Decisions of 27 December 2026
 
-- **33, 31:** answer with a link to the new editor and the code lines, then close. **14:** the owner tested the new editor in a Firefox downloaded that day and it works, so close. The drafts are in [issue-answers.md](issue-answers.md).
-- **36:** fixed. A drop without a file now shows a message. Online on GitHub Pages, not yet on the Firebase site.
-- **22:** a simple preview is built on the branch `next`: with Add, the new cell shows in blue under the mouse, and a click adds exactly that. Always on with Add, no extra setting, nothing on touch screens. It waits for the owner's opinion.
+- **33, 31, 14, 36:** answered and closed. The answers are in [issue-answers.md](issue-answers.md). The owner tested the new editor in a Firefox downloaded that day.
+- **36, the fix:** a drop without a file now shows a message. Online on both sites.
+- **22:** the preview is always on in Add mode, as the owner decided. The new cell shows in blue under the mouse, and a click adds exactly that. No extra setting, nothing on touch screens. Online on both sites. The issue is still open: the answer needs the owner's approval.
 - **29:** deferred, not excluded. It is more for other editors. Write nothing on the issue.
-- **27:** after the preview.
+- **27:** next, the smallest corner radius in mm for milling.

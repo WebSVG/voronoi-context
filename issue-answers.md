@@ -1,6 +1,6 @@
 # Answers for the GitHub issues
 
-Drafts of 27 December 2026, not posted yet. The owner asked to answer and close 33 and 31, and to close 14 after a test in Firefox. The answer for 36 still needs an approval.
+Posted on 27 December 2026 with the owner's approval. Issues 33, 31, 14 and 36 are closed.
 
 ## 33: Color does not export
 
@@ -37,7 +37,7 @@ I'm closing this. If you still see a white page there, please reopen it with you
 
 ## 36: "only one file allowed" on Linux + Firefox/Chrome
 
-The new version of the editor now explains it when the browser passes on no file, and points to the Import button, which works without drag and drop: https://websvg.github.io/voronoi/
+The new version of the editor now explains it when the browser passes on no file, and points to the Import button, which works without drag and drop: https://voronoi-editor.web.app/
 
 The change: [app/main.js, line 166](https://github.com/WebSVG/voronoi/blob/b3a5f43a9ce1c3acff10470c3eb07d6a4866cd15/app/main.js#L166). It is tested with simulated drops, not on Wayland itself.
 
