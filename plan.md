@@ -74,7 +74,7 @@ On 26 December 2026 a first working version exists on the branch `next` of `../v
 
 ## Still open for Wassim
 
-0. Asking Google in Search Console to visit https://voronoi-editor.web.app/ again. It needs the owner's sign-in.
+0. To do on 28 December 2026: request indexing in Search Console for https://voronoi-editor.web.app/ and https://voronoi-editor.web.app/app/guide.html. On 27 December the daily quota was used up. It needs the owner's sign-in.
 1. Does the first version feel right, and what should change?
 2. (Answered on 26 December 2026: the saved SVG and DXF files are fine.)
 
