@@ -54,11 +54,13 @@ All on 26 December 2026.
 - **Colours of pieces:** "One colour" with a colour picker, or "Randomize colours". The Make icon shows separate pieces.
 - **Two modes and no more** (27 December 2026): controls at the side, or below the drawing. Below it, the shortcuts are tabs and one section is open at a time over the full width. The owner chose this version B over all sections open (A) and shortcuts at the side (C).
 - **The window chooses the mode, a click wins:** narrower than 1.25 times its height means below, otherwise at the side. Only a choice against the window is stored, in the browser. A click on the mode that suits the window makes it automatic again, so no third setting is needed. Phones keep a layout of their own.
-- **Small screens, asked for on 27 December 2026.** Built on the branch `next` (`be46583`), not online yet:
+- **Small screens, asked for on 27 December 2026.** Online on the GitHub copy (`be46583`, zoom and touch `96e3b17`). **Not on Firebase:** the owner tests on GitHub first, and Firebase follows only after their OK.
   - Upright phones and tablets give 54% of the height to the drawing, and one row of buttons, with icons on phones. On a 390 × 844 screen the pattern goes from 283 × 170 to 340 × 340 pixels.
   - Phones held sideways have narrow controls at the side.
   - A phone starts with 25 cells on 150 × 150 mm when upright, and with 30 cells on 200 × 120 mm sideways. The square was Claude's choice, because it uses the larger area. Tablets and computers still start with 60 cells on 200 × 120 mm.
   - Cell centres are at most 5.5 pixels wide on phones instead of 8, and down to 3 where cells are small, on every screen.
+  - Two fingers zoom and move the view. **Fit**, or zooming out, shows everything again.
+  - Cells can be edited by touch. Move drags a cell. Add and Remove show the change while the finger is down and do it when it lifts. A second finger, or sliding off the pattern, cancels.
   - Checked in simulated sizes from 320 × 568 to 1280 × 800, not on a real phone.
 - **Star on GitHub and Classic editor** stand beside the user guide when the controls are below, and at the bottom left of the drawing when they are at the side.
 - **Guides:** the highlights fit both modes, a step shows how to change the mode, and the pictures use the violet pieces.

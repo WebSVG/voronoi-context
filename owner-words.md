@@ -139,3 +139,7 @@ After testing the locked Roundness, on issue 27:
 On phones and small screens, 27 December 2026:
 
 > on mobile and small screens, the seeds centers should be smaller, if you can simulate it and see, we should also leave a bigger area for the workzone it is too small, maybe even on mobile and small screen start with lower seed count default
+
+On putting the phone version online and on zooming with two fingers:
+
+> let's test on github only and deploy on firebase only when it's ok. Is it reasonable to support cell operations ? If it works, why not, go ahead with the zoom then
