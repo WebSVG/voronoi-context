@@ -1,5 +1,32 @@
 // ref, key in shapes.mjs, title, group, what one can do with it, story, what makes the pattern work, own options it could get in the editor
 export const GROUPS = ['Animals', 'Plants and sea', 'Pattern and illusion', 'Home and workshop'];
+// Dropped by the owner on 28 December 2026
+export const DROPPED = ['A07', 'A10', 'I04', 'P02', 'P04', 'H10'];
+// What the pattern does in the second version, where the cells follow the outline
+const NEW = {
+  butterfly: 'One even row of small cells along every wing, and larger ones towards the middle.',
+  dragonfly: 'Rows that run along the wing from the body to the tip, like real veins.',
+  turtle: 'The plates of the shell stay as they were. The flippers now have rows along their edge.',
+  owl: 'Rows around the body, and rings around the eyes that nobody drew: the holes count as outline too.',
+  cat: 'A row along the whole silhouette, large cells in the belly, and one cell after the other in the tail.',
+  stag: 'One cell after the other up each branch, and rows along the face and the ears.',
+  whale: 'Rows from the mouth to the tail, larger towards the back.',
+  fish: 'Rows along the body and each fin, instead of the small regular scales.',
+  tree: 'The crown opens from one large cell to small leaves along the edge. The trunk keeps its long cells.',
+  eye: 'The rings of the iris stay. The cells outside follow the lids into both corners.',
+  lamp: 'Arcs that run around the shade, small at both rims. It rolls to about 70 mm at the top and 145 mm at the bottom. Add your own strip for gluing.',
+  vase: 'Large cells in the belly, and rows that follow the curve up into the neck.',
+  fan: 'Rings that follow the round edge, with one large cell in the middle.',
+  clock: 'Twelve large openings mark the hours, the four main ones larger. The cells flow around them and along the rim.',
+  moon: 'Rows along both curves, which come together in the tips.',
+  heart: 'Rows that repeat the heart inside itself, down to the point.',
+  bauble: 'Rings from a large middle to small cells at the rim, like a snowflake.',
+  window: 'A border of small panes along the arch, and large ones inside, as in real church windows.',
+  panel: 'Rows along the four sides, large openings in the middle for air, and a solid edge around the screw holes.',
+  skull: 'Rows around the head, the eyes and the nose, and large cells on the forehead.',
+  guitar: 'Rows around the body and the sound hole. The neck keeps one cell for each step.',
+  earrings: 'Rows that follow the drop, with one large opening low in the middle. 3 mm holes for the hooks.'
+};
 export default [
 ['A01', 'butterfly', 'Butterfly', 0, 'Hang it on a window in coloured acrylic, or print a row of them for a wall.', 'This is the one from your project page. A wing already looks like cells between veins, so nobody has to explain the pattern.', 'Both halves mirror each other, and the cells get small towards the wing edge.', 'Wing shape, mirror on or off'],
 ['A02', 'dragonfly', 'Dragonfly', 0, 'Cut it from thin clear acrylic, so that light goes through the wings.', 'Harvard researchers studied the wings of 232 species of dragonflies and damselflies. They could reproduce the small veins with Voronoi cells, so this drawing is close to the real thing.', 'Large cells near the body and tiny ones at the rear edge and the tip, with very thin gaps.', 'Number of cells, how small the rim gets'],
@@ -40,4 +67,4 @@ export default [
 ['H11', 'skull', 'Skull', 3, 'A Halloween lantern front, a shirt print or a guitar pick guard.', 'Bone inside looks like this pattern, with solid lines where the load goes. Skulls keep coming back in this style.', 'Mirrored halves, big cells on the forehead and tiny ones around the eyes.', 'With or without teeth'],
 ['H12', 'guitar', 'Guitar', 3, 'A wall piece for a music room, or a rosette test for a real guitar.', 'The body follows the same soft curves that people like in furniture. The outline alone tells who it is for.', 'A ring around the sound hole, and one cell for each step on the neck.', 'Acoustic or electric body'],
 ['H13', 'earrings', 'Drop earrings', 3, 'Laser-cut in thin wood or acrylic, or sent to a metal service.', 'The studio Nervous System made cell patterns known in jewellery. Small pieces cost little material, so they are a good first project.', 'Fine at the top and open below, with 3 mm holes for the hooks.', 'Drop, circle or leaf. Pair or single']
-].map(([ref, key, title, group, use, story, trick, options]) => ({ ref, key, title, group, use, story, trick, options }));
+].map(([ref, key, title, group, use, story, trick, options]) => ({ ref, key, title, group, use, story, trick: NEW[key] || trick, first: key in NEW, dropped: DROPPED.includes(ref), options }));

@@ -2,7 +2,7 @@
 
 | Plan | Waits for | Next action |
 | --- | --- | --- |
-| [A library of shapes](2026-12/28/shape-library/plan.md) | Owner | Choose Keep or Drop for the 36 candidates, then decide about the button |
+| [A library of shapes](2026-12/28/shape-library/plan.md) | Owner | 30 designs are kept. Choose first or new cells for 22 of them, then decide about the button and "Follow the outline" |
 | [Better results in Google](2026-12/27/google-results/plan.md) | Owner | On 29 December, request indexing for two addresses in Search Console |
 | [Replies to discussions 41 and 42](2026-12/28/discussion-replies/plan.md) | Owner | 41 is answered. Decide what to say on 42, use as a chart |
 | [Checks that are still missing](2026-12/28/remaining-checks/plan.md) | Anyone with the device | Safari, a real phone, Linux with Wayland, Inkscape |

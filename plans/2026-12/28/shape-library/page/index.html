@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Shape library preselection</title>
-<meta name="claude:search" content="A picture wall of candidate designs for the shape library of a Voronoi pattern editor. Each has a reference, a title, a short story and an idea for use, with Keep and Drop buttons, a note field, and a large view to try gap and roundness. Also known as a design shortlist or voting page.">
+<meta name="claude:search" content="A picture wall of the designs kept for the shape library of a Voronoi pattern editor. Most show a new version whose cells follow the outline beside the first one, with buttons to choose between them, a note field, and a large view to try gap and roundness. Also known as a design shortlist or voting page.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@400;500;700&display=swap">
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#fff,#15181b);--ink:light-dark(#17201f,#eef1ee);--soft:light-dark(#56625f,#a9b4b0);--line:light-dark(#d9dedb,#343b3f);--paper:light-dark(#eef0ea,#dfe3dc);--keep:light-dark(#0b6b57,#4fd0ae);--drop:light-dark(#b3341f,#ff8f78);--on:light-dark(#fff,#10211c)}
@@ -25,8 +25,8 @@ article{scroll-margin-top:72px;display:flex;flex-direction:column;gap:8px}
 article .t{display:flex;gap:10px;align-items:baseline;margin-top:4px}.ref{font-weight:500;color:var(--soft);font-variant-numeric:tabular-nums}
 article p{margin:0;font-size:15.5px}article .use{font-weight:500}.how{color:var(--soft)}
 .vote{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:auto;padding-top:6px}
-.vote [aria-pressed=true][data-v=keep]{background:var(--keep);border-color:var(--keep);color:var(--on)}.vote [aria-pressed=true][data-v=drop]{background:var(--drop);border-color:var(--drop);color:var(--on)}
-article[data-v=drop] .pic img{opacity:.28}.mynote{border-left:0;font-style:italic}
+.vote [aria-pressed=true][data-v=new]{background:var(--keep);border-color:var(--keep);color:var(--on)}.vote [aria-pressed=true][data-v=first]{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+.cmp{align-self:start}.cmp[aria-pressed=true]{background:var(--ink);color:var(--bg)}.same{color:var(--soft);margin-top:auto!important}.mynote{border-left:0;font-style:italic}
 [hidden]{display:none!important}
 dialog{border:0;padding:0;width:min(1040px,100vw);max-width:100vw;max-height:100dvh;background:var(--bg);color:var(--ink);border-radius:12px}dialog::backdrop{background:#000a}
 #in{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr)}#big{background:var(--paper);padding:20px;display:grid;place-items:center}#big svg{width:100%;height:min(66vh,560px);display:block}
@@ -41,38 +41,36 @@ label{display:grid;gap:4px;font-weight:500}input[type=range]{width:100%;height:3
 footer{padding-block:20px 60px}
 @media(max-width:760px){#in{grid-template-columns:minmax(0,1fr)}#big svg{height:42vh}dialog{border-radius:0;height:100dvh}.pic{height:260px}}
 </style></head><body>
-<header><h1>Which shapes go into the library?</h1>
-<p>Here are 36 candidates: the butterfly from your project page and 35 new drawings, none of them copied. Choose Keep or Drop under each. Tap a picture to see it large, change its look, open it in the editor or leave a note.</p></header>
+<header><h1>The cells now follow the outline</h1>
+<p>These are the 30 designs you kept. 22 of them have new cells: tap “Show first” to compare. Choose New or First under each. The 8 others live from their own order, such as the spiral of the sunflower, and stay as they were.</p></header>
 <nav id="bar" aria-label="Show"><div><span id="filters" style="display:contents"></span><span id="saved" role="status"></span></div></nav>
 <main id="wall"></main>
 <main>
-<h2>What impresses people, and why</h2>
+<h2>How the cells find their place</h2>
 <div class="two">
-<div><h3>Soft curves</h3><p>In <a href="https://www.ncbi.nlm.nih.gov/pmc/articles/PMC4975689/">four experiments with abstract shapes</a>, people were drawn to curved ones for their own sake. So round cells are the better start than sharp ones.</p></div>
-<div><h3>Mirror symmetry</h3><p>A <a href="https://peerj.com/articles/7078">study of shapes, faces, flowers and landscapes</a> found that people prefer symmetry in shapes and faces, but not in landscapes. So the animals seen from the front are mirrored, and the free patterns are not.</p></div>
-<div><h3>Rich, but not too rich</h3><p>In <a href="https://www.sussex.ac.uk/research/full-news-list?id=71802">tests with fractal patterns</a>, people looked longest at the most complex ones but liked the middle best. Most designs here have 100 to 300 cells.</p></div>
-<div><h3>A pattern that belongs there</h3><p>The cells of a <a href="https://seas.harvard.edu/news/lord-wings">dragonfly wing</a>, a turtle shell or a sunflower are part of the thing itself. That is my own strongest impression from drawing these.</p></div>
-<div><h3>Light, use and gifts</h3><p>On <a href="https://makerworld.com/en/more-models/Voronoi-3d-print-model-download">MakerWorld</a>, animals, cars, vases, lamps and a hand fan stand out. The highest counters belong to film and game characters. Those are protected, so they are not here.</p></div>
-<div><h3>The settings that matter most</h3><p>Small cells along the outline and large ones inside, a thin gap of about 1% of the width, round corners, and one strong colour on a dark frame.</p></div>
+<div><h3>The outline comes first</h3><p>For each place in the shape, the program measures how far the edge is and how thick the shape is there. Holes count as edges too.</p></div>
+<div><h3>Rows that fit exactly</h3><p>From that follow whole rows along the outline: small at the edge, larger inside. A thin tail gets one row, a belly gets four.</p></div>
+<div><h3>Thousands of tries</h3><p>9,000 places are scored: in the middle of its row, and with room to its neighbours. The best one gets the next cell, until the shape is full.</p></div>
+<div><h3>Then small moves</h3><p>Each cell tries hundreds of small steps and keeps the ones that improve its score. This makes the rows even. Your classic editor had the first idea of this, with many samples and a cost for being near the path.</p></div>
 </div>
 <h2>How it could look in the editor</h2>
-<div class="two"><div id="mock"><b>Outline</b><div class="shapes"><i>Box</i><i>Round</i><i>Arch</i><i>Leaf</i></div><div class="lib"><div id="minis"></div><p>Shape library, <span id="n">36</span> designs</p></div><div class="shapes" style="grid-template-columns:1fr"><i class="imp">Import</i></div></div>
-<div><p>One wide button between the simple shapes and Import, with six small pictures that change from visit to visit. It opens a window like the wall above.</p><p>A click loads the whole design: outline, cells, gaps and colours. Undo brings the old one back.</p><p>One thing needs work in the editor. The spiral, the rings and the rows are lost today when someone moves Evenness or asks for a new pattern. They should become a choice of their own, called Arrangement.</p></div></div>
+<div class="two"><div id="mock"><b>Outline</b><div class="shapes"><i>Box</i><i>Round</i><i>Arch</i><i>Leaf</i></div><div class="lib"><div id="minis"></div><p>Shape library, <span id="n">30</span> designs</p></div><div class="shapes" style="grid-template-columns:1fr"><i class="imp">Import</i></div></div>
+<div><p>One wide button between the simple shapes and Import, with six small pictures that change from visit to visit. It opens a window like the wall above.</p><p>A click loads the whole design: outline, cells, gaps and colours. Undo brings the old one back.</p><p>The new way to place cells should also be there for every shape, imported ones included, as “Follow the outline”. It takes 1 to 12 seconds for a design today, so it must become faster first.</p></div></div>
 </main>
 <footer><button id="copy">Copy my choices as text</button></footer>
-<dialog id="dlg" aria-labelledby="dt"><div id="in"><div id="big"></div><div id="side"><div class="top"><h3 id="dt"></h3><button id="close">Close</button></div><div class="seg" id="look" role="group" aria-label="Look"><button data-l="pieces">Pieces</button><button data-l="frame">Frame</button><button data-l="lines">Lines</button></div><label for="gap">Gap <input type="range" id="gap" min="0.3" max="8" step="0.1"></label><label for="round">Roundness <input type="range" id="round" min="0" max="100"></label><p id="opt"></p><a class="btn" id="open" target="_blank" rel="noopener">Open in the editor</a><div class="vote" id="dv"><button data-v="keep">Keep</button><button data-v="drop">Drop</button></div><label for="note">Note, such as “bigger eyes”<textarea id="note" maxlength="600"></textarea></label></div></div></dialog>
+<dialog id="dlg" aria-labelledby="dt"><div id="in"><div id="big"></div><div id="side"><div class="top"><h3 id="dt"></h3><button id="close">Close</button></div><button id="ver" aria-pressed="false">Show first</button><div class="seg" id="look" role="group" aria-label="Look"><button data-l="pieces">Pieces</button><button data-l="frame">Frame</button><button data-l="lines">Lines</button></div><label for="gap">Gap <input type="range" id="gap" min="0.3" max="8" step="0.1"></label><label for="round">Roundness <input type="range" id="round" min="0" max="100"></label><p id="opt"></p><a class="btn" id="open" target="_blank" rel="noopener">Open in the editor</a><div class="vote" id="dv"><button data-v="new">New</button><button data-v="first">First</button></div><label for="note">Note, such as “bigger eyes”<textarea id="note" maxlength="600"></textarea></label></div></div></dialog>
 <script type="module">
 import { GROUPS, LIST } from './list.js';
-const $ = (i) => document.getElementById(i), picks = {}, KEY = 'library-picks';
-let show = 'all', cur = null, designs = null, eng = null, d = null, db = null, ready = false;
+const $ = (i) => document.getElementById(i), picks = {}, KEY = 'library-cells';
+let show = 'all', cur = null, old = false, designs = null, eng = null, d = null, db = null, ready = false;
 try { Object.assign(picks, JSON.parse(localStorage.getItem(KEY) || '{}')); } catch {}
-$('wall').innerHTML = GROUPS.map((g, i) => `<section><h2>${g}</h2><div class="grid">${LIST.filter((x) => x.group === i).map((x) => `<article id="${x.ref}"><button class="pic" data-open="${x.ref}" aria-label="Show ${x.title} large"><img loading="lazy" src="pics/${x.ref}.svg" alt="${x.title} filled with cells"></button><div class="t"><h3>${x.title}</h3><span class="ref">${x.ref}</span></div><p class="use">${x.use}</p><p>${x.story}</p><p class="how">${x.trick} ${x.cells} cells, ${x.w} × ${x.h} mm.</p><p class="mynote" hidden></p><div class="vote"><button data-v="keep">Keep</button><button data-v="drop">Drop</button></div></article>`).join('')}</div></section>`).join('');
-$('minis').innerHTML = ['A01', 'P01', 'A03', 'I02', 'H08', 'A10'].map((r) => `<span><img src="pics/${r}.svg" alt=""></span>`).join(''); $('n').textContent = LIST.length;
-const FIL = [['all', 'All'], ['open', 'Undecided'], ['keep', 'Keep'], ['drop', 'Drop']];
+$('wall').innerHTML = GROUPS.map((g, i) => `<section><h2>${g}</h2><div class="grid">${LIST.filter((x) => x.group === i).map((x) => `<article id="${x.ref}"><button class="pic" data-open="${x.ref}" aria-label="Show ${x.title} large"><img loading="lazy" src="pics/${x.ref}.svg" alt="${x.title} filled with cells"></button>${x.first ? `<button class="cmp" data-cmp="${x.ref}" aria-pressed="false">Show first</button>` : ""}<div class="t"><h3>${x.title}</h3><span class="ref">${x.ref}</span></div><p class="use">${x.use}</p><p>${x.story}</p><p class="how">${x.trick} ${x.cells} cells, ${x.w} × ${x.h} mm.</p><p class="mynote" hidden></p>${x.first ? `<div class="vote"><button data-v="new">New</button><button data-v="first">First</button></div>` : `<p class="same">Not changed</p>`}</article>`).join('')}</div></section>`).join('');
+$('minis').innerHTML = ['A01', 'P01', 'A03', 'I02', 'H08', 'H02'].map((r) => `<span><img src="pics/${r}.svg" alt=""></span>`).join(''); $('n').textContent = LIST.length;
+const FIL = [['all', 'All'], ['open', 'Undecided'], ['new', 'New'], ['first', 'First'], ['same', 'Not changed']];
 const paint = () => {
-  const c = { all: LIST.length, open: 0, keep: 0, drop: 0 };
+  const c = { all: LIST.length, open: 0, new: 0, first: 0, same: 0 };
   for (const x of LIST) {
-    const p = picks[x.ref] || {}, el = $(x.ref), v = p.v || ''; c[v || 'open']++; el.dataset.v = v; el.hidden = show !== 'all' && (v || 'open') !== show;
+    const p = picks[x.ref] || {}, el = $(x.ref), v = p.v || '', st = x.first ? v || 'open' : 'same'; c[st]++; el.hidden = show !== 'all' && st !== show;
     el.querySelectorAll('[data-v]').forEach((b) => b.setAttribute('aria-pressed', b.dataset.v === v)); const n = el.querySelector('.mynote'); n.hidden = !p.note; n.textContent = p.note ? 'Your note: ' + p.note : '';
   }
   document.querySelectorAll('#wall section').forEach((s) => { s.hidden = !s.querySelector('article:not([hidden])'); });
@@ -83,7 +81,7 @@ const paint = () => {
 const say = (t) => { $('saved').textContent = t; }, busy = {}, dirty = new Set();
 const push = async (ref) => { // one write at a time for each design; the last state wins
   if (!db || !ready) { dirty.add(ref); return; } if (busy[ref]) { dirty.add(ref); return; } busy[ref] = true; dirty.delete(ref);
-  try { const p = picks[ref] || {}; await db.doc('picks/' + ref).set({ v: p.v || '', note: p.note || '', title: LIST.find((x) => x.ref === ref).title }); say('Saved'); } catch { dirty.add(ref); say('Not saved, only in this browser'); busy[ref] = false; return; }
+  try { const p = picks[ref] || {}; await db.doc('cells/' + ref).set({ v: p.v || '', note: p.note || '', title: LIST.find((x) => x.ref === ref).title }); say('Saved'); } catch { dirty.add(ref); say('Not saved, only in this browser'); busy[ref] = false; return; }
   busy[ref] = false; if (dirty.has(ref)) push(ref);
 };
 const set = (ref, patch) => { picks[ref] = { ...picks[ref], ...patch }; try { localStorage.setItem(KEY, JSON.stringify(picks)); } catch {} paint(); push(ref); };
@@ -92,27 +90,27 @@ const draw = () => {
   const o = eng.work(d), f = o.region.map((r) => eng.ringPath(r)).join(''), P = (x) => x.paths.map((p) => eng.toPath(p)).join('');
   $('big').innerHTML = `<svg viewBox="-2 -2 ${d.w + 4} ${d.h + 4}" role="img" aria-label="${cur.title}">` + (d.look === 'lines' ? `<path fill="none" stroke="#17201f" stroke-width="${d.w / 350}" d="${f}${o.lines.map(([a, b]) => `M${a}L${b}`).join('')}"/>` : `<path fill="${eng.frameColour(d)}" fill-rule="evenodd" d="${f}${d.look === 'frame' ? o.cells.map(P).join('') : ''}"/>` + (d.look === 'frame' ? '' : o.cells.map((c) => `<path fill="${eng.colour(d)(c.i)}" fill-rule="evenodd" d="${P(c)}"/>`).join(''))) + '</svg>';
   $('look').querySelectorAll('button').forEach((b) => b.setAttribute('aria-pressed', b.dataset.l === d.look));
-  const raw = { ...designs[cur.ref], look: d.look, gap: d.gap, round: d.round };
+  const raw = { ...designs[cur.ref + (old ? '-1' : '')], look: d.look, gap: d.gap, round: d.round };
   $('open').href = 'https://voronoi-editor.web.app/#d=' + btoa(String.fromCharCode(...new TextEncoder().encode(JSON.stringify(raw)))).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
 };
-const open = async (ref) => {
-  cur = LIST.find((x) => x.ref === ref); $('dt').textContent = `${cur.title}, ${ref}`; $('opt').textContent = 'It could get its own settings: ' + cur.options[0].toLowerCase() + cur.options.slice(1) + '.'; $('note').value = picks[ref]?.note || ''; $('big').innerHTML = `<img src="pics/${ref}.svg" alt="" style="max-width:100%;max-height:60vh">`; paint(); $('dlg').showModal();
-  try { if (!eng) { const [a, b, j] = await Promise.all([import('./app/design.js'), import('./engine/index.js'), fetch('designs.json').then((r) => r.json())]); designs = j; eng = { ...b, ...a }; } if (cur.ref !== ref) return; d = eng.check(designs[ref]); $('gap').max = Math.max(3, +(d.w / 25).toFixed(1)); $('gap').value = d.gap; $('round').value = d.round; draw(); } catch (e) { console.error(e); }
+const open = async (ref, first = false) => {
+  old = first;   cur = LIST.find((x) => x.ref === ref); $('dt').textContent = `${cur.title}, ${ref}`; $('opt').textContent = 'It could get its own settings: ' + cur.options[0].toLowerCase() + cur.options.slice(1) + '.'; $('note').value = picks[ref]?.note || ''; $('big').innerHTML = `<img src="pics/${ref}${old ? '-1' : ''}.svg" alt="" style="max-width:100%;max-height:60vh">`; paint(); $('ver').hidden = $('dv').hidden = !cur.first; $('ver').setAttribute('aria-pressed', old); $('ver').textContent = old ? 'Show new' : 'Show first'; if (!$('dlg').open) $('dlg').showModal();
+  try { if (!eng) { const [a, b, j] = await Promise.all([import('./app/design.js'), import('./engine/index.js'), fetch('designs.json').then((r) => r.json())]); designs = j; eng = { ...b, ...a }; } if (cur.ref !== ref) return; d = eng.check(designs[ref + (old ? '-1' : '')]); $('gap').max = Math.max(3, +(d.w / 25).toFixed(1)); $('gap').value = d.gap; $('round').value = d.round; draw(); } catch (e) { console.error(e); }
 };
 addEventListener('click', (e) => {
   const b = e.target.closest('button'); if (!b) return;
-  if (b.dataset.open) open(b.dataset.open); else if (b.dataset.f) { show = b.dataset.f; paint(); } else if (b.dataset.l && d) { d = { ...d, look: b.dataset.l }; draw(); }
+  if (b.dataset.open) open(b.dataset.open, $(b.dataset.open).querySelector('.cmp')?.getAttribute('aria-pressed') === 'true'); else if (b.id === 'ver') open(cur.ref, !old); else if (b.dataset.cmp) { const on = b.getAttribute('aria-pressed') !== 'true'; b.setAttribute('aria-pressed', on); b.textContent = on ? 'Show new' : 'Show first'; $(b.dataset.cmp).querySelector('.pic img').src = `pics/${b.dataset.cmp}${on ? '-1' : ''}.svg`; } else if (b.dataset.f) { show = b.dataset.f; paint(); } else if (b.dataset.l && d) { d = { ...d, look: b.dataset.l }; draw(); }
   else if (b.dataset.v) vote(b.closest('article')?.id || cur.ref, b.dataset.v); else if (b.id === 'close') $('dlg').close();
 });
 for (const k of ['gap', 'round']) $(k).addEventListener('input', () => { if (d) { d = { ...d, [k]: +$(k).value }; draw(); } });
 let noteT; $('note').addEventListener('input', () => { const r = cur.ref, v = $('note').value; clearTimeout(noteT); noteT = setTimeout(() => set(r, { note: v }), 500); }); $('note').addEventListener('change', () => { clearTimeout(noteT); set(cur.ref, { note: $('note').value }); });
 $('dlg').addEventListener('click', (e) => { if (e.target === $('dlg')) $('dlg').close(); }); $('dlg').addEventListener('close', () => { cur = d = null; });
-$('copy').addEventListener('click', async () => { const line = (v) => LIST.filter((x) => (picks[x.ref]?.v || '') === v).map((x) => `${x.ref} ${x.title}${picks[x.ref]?.note ? ' (' + picks[x.ref].note + ')' : ''}`).join(', ') || 'none'; try { await navigator.clipboard.writeText(`Keep: ${line('keep')}\nDrop: ${line('drop')}\nUndecided: ${line('')}`); $('copy').textContent = 'Copied'; } catch { $('copy').textContent = 'The browser did not allow copying'; } });
+$('copy').addEventListener('click', async () => { const line = (v) => LIST.filter((x) => (picks[x.ref]?.v || '') === v).map((x) => `${x.ref} ${x.title}${picks[x.ref]?.note ? ' (' + picks[x.ref].note + ')' : ''}`).join(', ') || 'none'; try { await navigator.clipboard.writeText(`New: ${line('new')}\nFirst: ${line('first')}`); $('copy').textContent = 'Copied'; } catch { $('copy').textContent = 'The browser did not allow copying'; } });
 paint();
 db = await (window.claude?.use?.('db') ?? null);
-if (!db) say('Saved in this browser only'); else db.collection('picks').onSnapshot((s) => {
+if (!db) say('Saved in this browser only'); else db.collection('cells').onSnapshot((s) => {
   if (s.metadata?.fromCache) return; const seen = new Set();
-  for (const x of s.docs) { const v = x.data(); seen.add(x.id); if (!dirty.has(x.id) && !busy[x.id]) picks[x.id] = { v: ['keep', 'drop'].includes(v.v) ? v.v : '', note: String(v.note || '') }; }
+  for (const x of s.docs) { const v = x.data(); seen.add(x.id); if (!dirty.has(x.id) && !busy[x.id]) picks[x.id] = { v: ['new', 'first'].includes(v.v) ? v.v : '', note: String(v.note || '') }; }
   if (!ready) { ready = true; for (const r of dirty) push(r); for (const r in picks) if (!seen.has(r) && LIST.some((x) => x.ref === r) && (picks[r].v || picks[r].note)) push(r); }
   paint(); if (!$('saved').textContent) say('Choices are saved');
 }, () => say('Saved in this browser only'));

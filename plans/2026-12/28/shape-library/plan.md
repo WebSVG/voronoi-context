@@ -10,7 +10,32 @@ The owner wants a preselection first: which candidates stay and which go. **No e
 
 ![The 36 candidates](candidates.png)
 
-The page to choose is [Shape library preselection](https://claude.ai/artifact/Cm72qUqeQuDhAWQRcRngBZ), private to the owner. Its choices are in its database, collection `picks`, one entry for each reference: `v` is `keep` or `drop`, `note` is free text. Copy them here when the owner has chosen.
+The page to choose is [Shape library preselection](https://claude.ai/artifact/Cm72qUqeQuDhAWQRcRngBZ), private to the owner. Its database holds the first choices in `picks` (`keep` or `drop`) and the choice between two versions in `cells` (`new` or `first`), one entry for each reference with a free `note`. Copy them here when the owner has chosen.
+
+## What the owner chose
+
+On 28 December 2026 the owner kept 30 of 36.
+
+- **Dropped:** A07 Elephant, A10 Octopus, H10 Roadster, I04 Radiolarian, P02 Monstera leaf, P04 Feather.
+- **Why:** too edgy, or the Voronoi cells add nothing, as with small regular cells that are only placed.
+- **What impresses most:** cells that match the outline of the shape. The owner's way to get there: define the outer shape first, then try many more places for each cell and weigh them against constraints.
+
+## Cells that follow the outline
+
+![The second version](second-version.png)
+
+22 of the 30 have new cells. The other 8 keep their own order: sunflower, ginkgo, nautilus, bulge, vortex, dunes, giraffe coat, mandala. [source/follow.mjs](source/follow.mjs) does it:
+
+1. For each place it measures the distance to the edge and the thickness of the shape there. Holes are edges too.
+2. From both follow whole rows along the edge, small outside and larger inside, which fill the thickness exactly. A thin part gets one row.
+3. 9,000 places are scored: near the middle of a row, with room to the neighbours in proportion to the cell size. The best gets the next centre until nothing fits.
+4. Each centre then tries 360 small moves and keeps those that improve the score.
+
+The classic editor had the start of this: many samples for each seed, and a cost for being near the path or a neighbour. New are the thickness, the rows and the moves.
+
+What the figures say: walls between cells should meet the outline at a right angle. The mean difference from it, with first and second version, went from 10.2° to 6.0° for the dragonfly, 10.4° to 5.9° for the lamp and 16.0° to 8.7° for the panel, but got worse for some, such as the stag (8.4° to 16.9°) and the bauble (6.6° to 12.4°). So this figure alone doesn't show what the eye sees. The pictures decide. `node --no-warnings compare.mjs` shows both.
+
+It takes 1 to 12 seconds for a design. In the editor it has to be faster, for example with fewer places or outside the main thread.
 
 ## What impresses people, and why
 
@@ -38,7 +63,9 @@ Claude's own impression from drawing the candidates: **the arrangement of the ce
 
 | Question | Recommendation | State |
 | --- | --- | --- |
-| Which candidates | The owner chooses on the page | Open |
+| Which candidates | 30 of 36 | Decided by the owner on 28 December 2026 |
+| First or new cells, for 22 designs | New | Open, owner chooses on the page |
+| **Follow the outline** as a way to place cells for every shape, imported ones too | Yes, after it is fast enough. It would replace the idea of "Smaller cells at: outline" below | Proposed |
 | Where the button goes | Full width between Leaf and Import, with six small pictures and the number of designs | Proposed, mock-up on the page |
 | What a click loads | The whole design with outline, cells, gaps and colours. Undo goes back | Proposed |
 | Loading time | The designs are a file of their own, loaded when the window opens. 36 designs are 250 kB | Proposed |
@@ -48,7 +75,7 @@ Step 2 matters because today moving Evenness or pressing New pattern places the 
 
 ## Origin and licence
 
-35 candidates are drawn in [source/shapes.mjs](source/shapes.mjs) from points and formulas. Nothing was traced or downloaded. No brands, film or game characters. The butterfly is taken from the [project page](https://homesmartmesh.github.io/projects/voronoi/) of the owner. Where its outline came from is not written down, so check that before it goes into the editor.
+35 candidates are drawn in [source/shapes.mjs](source/shapes.mjs) from points and formulas. Nothing was traced or downloaded. No brands, film or game characters. The butterfly comes from the [home website project](https://homesmartmesh.github.io/projects/voronoi/). The owner confirmed on 28 December 2026 that both projects and the butterfly are the owner's.
 
 ## Paths that would change
 
@@ -58,6 +85,7 @@ In `../voronoi`: a new data file and window in `app/`, `app/sections.js`, `app/m
 
 - [x] At least 20 candidates with reference, title, story, use and picture.
 - [x] Every candidate opens in the engine and exports SVG and DXF.
-- [ ] The owner has chosen, and the choices are written here.
+- [x] The owner has chosen, and the choices are written here.
+- [ ] The owner has chosen between first and new cells.
 - [ ] The owner has decided about the button and the steps.
 - [ ] The library works in both modes, both themes and on a phone.
