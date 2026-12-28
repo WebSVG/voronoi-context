@@ -201,3 +201,7 @@ On the three open questions, with a picture of Search Console. 1 is the indexing
 > 1 is this indexing enough ? I still see old icon on google search
 > 2 yes
 > 3 yes please, go ahead answer and link the new app and evidence of implementation of the asked relaxation, maybe also a screenshot
+
+On the Google indexing, and on putting the larger icon file and the licence file on Firebase:
+
+> quota already exceeded again, will try tomorrow, so you can do any needed update

@@ -12,7 +12,7 @@ Outcome: people who find the editor in Google see what it is, with a picture whe
 
 ## Next action, by the owner
 
-In [Search Console](https://search.google.com/search-console), choose voronoi-editor.web.app, paste each address into the top field and click **Request indexing**. The daily quota was used up on 27 December 2026.
+In [Search Console](https://search.google.com/search-console), choose voronoi-editor.web.app, paste each address into the top field and click **Request indexing**. The daily quota was used up on 27 and 28 December 2026. Next try: 29 December.
 
 - `https://voronoi-editor.web.app/`
 - `https://voronoi-editor.web.app/app/guide.html`
@@ -22,5 +22,5 @@ In [Search Console](https://search.google.com/search-console), choose voronoi-ed
 - [x] Title, description, picture and main address are on both pages.
 - [ ] Indexing is requested for both addresses.
 - [x] `favicon.ico` holds a picture larger than 48 pixels.
-- [ ] That icon file is on Firebase, after the owner's OK.
+- [x] That icon file is on Firebase.
 - [ ] Google shows the new title and icon. It can take days or weeks.
