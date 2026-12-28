@@ -37,6 +37,20 @@ What the figures say: walls between cells should meet the outline at a right ang
 
 It takes 1 to 12 seconds for a design. In the editor it has to be faster, for example with fewer places or outside the main thread.
 
+## The classic options and the sampling
+
+The owner asked on 28 December 2026 if the classic options next to Import can improve something, and if sampling belongs in More. The owner is not a fan of these options, and finds the sampling complicated and able to break the app.
+
+| Classic option | What it does | Proposal |
+| --- | --- | --- |
+| Seeds: `avoid_path` | Centres inside and outside, away from the path, so walls run roughly along it | Keep the idea. "Follow the outline" goes further with it |
+| Seeds: `inside`, `ignore` | Centres only inside, or placed without looking at the path | Leave out |
+| Cells: `in_cells`, `all` | Whole cells, which can cross the outline | Leave out. The new editor always ends cells at the outline |
+| Cells: `cut_off` | A sharp cut with `clipPath`, which Fusion 360 can't read | Leave out. The new editor rounds the cut corners |
+| Number of samples | A free number without a limit. More follows the path better, but takes longer | No number, not in More either. A fixed safe amount inside |
+
+What the user would see is one choice in Cells, **Follow the outline**, on or off. It stays out of More because it gives the most impressive result. State: proposed.
+
 ## What impresses people, and why
 
 | Finding | What follows for the library | Source |

@@ -18,15 +18,15 @@ button:hover,.btn:hover{border-color:var(--ink)}:focus-visible{outline:3px solid
 #bar>div{max-width:1320px;margin:auto;padding:8px max(16px,3vw);display:flex;gap:8px;align-items:center;overflow-x:auto}
 #bar button{flex:none;white-space:nowrap}#bar [aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
 #saved{margin-left:auto;font-size:14px;color:var(--soft);white-space:nowrap;padding-left:12px}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,290px),1fr));gap:36px 24px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,290px),1fr));gap:36px 24px}.grid.pairs{grid-template-columns:repeat(auto-fill,minmax(min(100%,520px),1fr));gap:44px 32px}.pair{display:grid;grid-template-columns:1fr 1fr;gap:8px}.pair .pic{padding:12px}.pair button[data-v]{width:100%}.pair .on{outline:3px solid var(--keep);outline-offset:-3px}.grid+.grid{margin-top:36px}
 article{scroll-margin-top:72px;display:flex;flex-direction:column;gap:8px}
 .pic{background:var(--paper);border:0;border-radius:10px;padding:18px;height:290px;width:100%;position:relative}
 .pic img{width:100%;height:100%;object-fit:contain;display:block}
 article .t{display:flex;gap:10px;align-items:baseline;margin-top:4px}.ref{font-weight:500;color:var(--soft);font-variant-numeric:tabular-nums}
 article p{margin:0;font-size:15.5px}article .use{font-weight:500}.how{color:var(--soft)}
 .vote{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:auto;padding-top:6px}
-.vote [aria-pressed=true][data-v=new]{background:var(--keep);border-color:var(--keep);color:var(--on)}.vote [aria-pressed=true][data-v=first]{background:var(--ink);border-color:var(--ink);color:var(--bg)}
-.cmp{align-self:start}.cmp[aria-pressed=true]{background:var(--ink);color:var(--bg)}.same{color:var(--soft);margin-top:auto!important}.mynote{border-left:0;font-style:italic}
+[data-v][aria-pressed=true]{background:var(--keep);border-color:var(--keep);color:var(--on)}
+.same{color:var(--soft);margin-top:auto!important}.mynote{border-left:0;font-style:italic}
 [hidden]{display:none!important}
 dialog{border:0;padding:0;width:min(1040px,100vw);max-width:100vw;max-height:100dvh;background:var(--bg);color:var(--ink);border-radius:12px}dialog::backdrop{background:#000a}
 #in{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr)}#big{background:var(--paper);padding:20px;display:grid;place-items:center}#big svg{width:100%;height:min(66vh,560px);display:block}
@@ -39,10 +39,10 @@ label{display:grid;gap:4px;font-weight:500}input[type=range]{width:100%;height:3
 #mock b{display:block;margin-bottom:10px}.lib{border:2px solid light-dark(#1b5e8c,#79b8e6);border-radius:10px;padding:12px;background:light-dark(#fff,#12191e);margin-block:12px}.lib div{display:grid;grid-template-columns:repeat(6,1fr);gap:6px}.lib div span{background:#eef0ea;border-radius:6px;padding:4px;height:50px}.lib img{width:100%;height:100%;object-fit:contain}.lib p{margin:10px 0 0;font-weight:700}
 .shapes{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}.shapes i{font-style:normal;border:1px solid light-dark(#a9b6bb,#4b5a63);border-radius:6px;text-align:center;padding:10px 2px;font-size:14px}.imp{border-style:dashed!important}
 footer{padding-block:20px 60px}
-@media(max-width:760px){#in{grid-template-columns:minmax(0,1fr)}#big svg{height:42vh}dialog{border-radius:0;height:100dvh}.pic{height:260px}}
+@media(max-width:760px){#in{grid-template-columns:minmax(0,1fr)}#big svg{height:42vh}dialog{border-radius:0;height:100dvh}.pic{height:260px}.pair .pic{height:200px;padding:8px}}
 </style></head><body>
 <header><h1>The cells now follow the outline</h1>
-<p>These are the 30 designs you kept. 22 of them have new cells: tap “Show first” to compare. Choose New or First under each. The 8 others live from their own order, such as the spiral of the sunflower, and stay as they were.</p></header>
+<p>These are the 30 designs you kept. 22 of them have new cells: the first version is on the left, the new one on the right. Tap a picture to see it large, and choose the better one with the button under it. The 8 others live from their own order, such as the spiral of the sunflower, and stay as they were.</p></header>
 <nav id="bar" aria-label="Show"><div><span id="filters" style="display:contents"></span><span id="saved" role="status"></span></div></nav>
 <main id="wall"></main>
 <main>
@@ -58,20 +58,22 @@ footer{padding-block:20px 60px}
 <div><p>One wide button between the simple shapes and Import, with six small pictures that change from visit to visit. It opens a window like the wall above.</p><p>A click loads the whole design: outline, cells, gaps and colours. Undo brings the old one back.</p><p>The new way to place cells should also be there for every shape, imported ones included, as “Follow the outline”. It takes 1 to 12 seconds for a design today, so it must become faster first.</p></div></div>
 </main>
 <footer><button id="copy">Copy my choices as text</button></footer>
-<dialog id="dlg" aria-labelledby="dt"><div id="in"><div id="big"></div><div id="side"><div class="top"><h3 id="dt"></h3><button id="close">Close</button></div><button id="ver" aria-pressed="false">Show first</button><div class="seg" id="look" role="group" aria-label="Look"><button data-l="pieces">Pieces</button><button data-l="frame">Frame</button><button data-l="lines">Lines</button></div><label for="gap">Gap <input type="range" id="gap" min="0.3" max="8" step="0.1"></label><label for="round">Roundness <input type="range" id="round" min="0" max="100"></label><p id="opt"></p><a class="btn" id="open" target="_blank" rel="noopener">Open in the editor</a><div class="vote" id="dv"><button data-v="new">New</button><button data-v="first">First</button></div><label for="note">Note, such as “bigger eyes”<textarea id="note" maxlength="600"></textarea></label></div></div></dialog>
+<dialog id="dlg" aria-labelledby="dt"><div id="in"><div id="big"></div><div id="side"><div class="top"><h3 id="dt"></h3><button id="close">Close</button></div><button id="ver" aria-pressed="false">Show first</button><div class="seg" id="look" role="group" aria-label="Look"><button data-l="pieces">Pieces</button><button data-l="frame">Frame</button><button data-l="lines">Lines</button></div><label for="gap">Gap <input type="range" id="gap" min="0.3" max="8" step="0.1"></label><label for="round">Roundness <input type="range" id="round" min="0" max="100"></label><p id="opt"></p><a class="btn" id="open" target="_blank" rel="noopener">Open in the editor</a><div class="vote" id="dv"><button data-v="first">Choose first</button><button data-v="new">Choose new</button></div><label for="note">Note, such as “bigger eyes”<textarea id="note" maxlength="600"></textarea></label></div></div></dialog>
 <script type="module">
 import { GROUPS, LIST } from './list.js';
 const $ = (i) => document.getElementById(i), picks = {}, KEY = 'library-cells';
 let show = 'all', cur = null, old = false, designs = null, eng = null, d = null, db = null, ready = false;
 try { Object.assign(picks, JSON.parse(localStorage.getItem(KEY) || '{}')); } catch {}
-$('wall').innerHTML = GROUPS.map((g, i) => `<section><h2>${g}</h2><div class="grid">${LIST.filter((x) => x.group === i).map((x) => `<article id="${x.ref}"><button class="pic" data-open="${x.ref}" aria-label="Show ${x.title} large"><img loading="lazy" src="pics/${x.ref}.svg" alt="${x.title} filled with cells"></button>${x.first ? `<button class="cmp" data-cmp="${x.ref}" aria-pressed="false">Show first</button>` : ""}<div class="t"><h3>${x.title}</h3><span class="ref">${x.ref}</span></div><p class="use">${x.use}</p><p>${x.story}</p><p class="how">${x.trick} ${x.cells} cells, ${x.w} × ${x.h} mm.</p><p class="mynote" hidden></p>${x.first ? `<div class="vote"><button data-v="new">New</button><button data-v="first">First</button></div>` : `<p class="same">Not changed</p>`}</article>`).join('')}</div></section>`).join('');
+const pic = (x, v) => `<button class="pic" data-open="${x.ref}" data-ver="${v}" aria-label="Show ${x.title} large${x.first ? ', ' + (v === 'first' ? 'first' : 'new') + ' version' : ''}"><img loading="lazy" src="pics/${x.ref}${v === 'first' ? '-1' : ''}.svg" alt="${x.title} filled with cells"></button>`;
+const card = (x) => `<article id="${x.ref}">${x.first ? `<div class="pair">${pic(x, 'first')}${pic(x, 'new')}<button data-v="first">First</button><button data-v="new">New</button></div>` : pic(x, 'new')}<div class="t"><h3>${x.title}</h3><span class="ref">${x.ref}</span></div><p class="use">${x.use}</p><p>${x.story}</p><p class="how">${x.trick} ${x.cells} cells, ${x.w} × ${x.h} mm.</p><p class="mynote" hidden></p>${x.first ? '' : '<p class="same">Not changed</p>'}</article>`;
+$('wall').innerHTML = GROUPS.map((g, i) => { const l = LIST.filter((x) => x.group === i), two = l.filter((x) => x.first), one = l.filter((x) => !x.first); return `<section><h2>${g}</h2>${two.length ? `<div class="grid pairs">${two.map(card).join('')}</div>` : ''}${one.length ? `<div class="grid">${one.map(card).join('')}</div>` : ''}</section>`; }).join('');
 $('minis').innerHTML = ['A01', 'P01', 'A03', 'I02', 'H08', 'H02'].map((r) => `<span><img src="pics/${r}.svg" alt=""></span>`).join(''); $('n').textContent = LIST.length;
 const FIL = [['all', 'All'], ['open', 'Undecided'], ['new', 'New'], ['first', 'First'], ['same', 'Not changed']];
 const paint = () => {
   const c = { all: LIST.length, open: 0, new: 0, first: 0, same: 0 };
   for (const x of LIST) {
     const p = picks[x.ref] || {}, el = $(x.ref), v = p.v || '', st = x.first ? v || 'open' : 'same'; c[st]++; el.hidden = show !== 'all' && st !== show;
-    el.querySelectorAll('[data-v]').forEach((b) => b.setAttribute('aria-pressed', b.dataset.v === v)); const n = el.querySelector('.mynote'); n.hidden = !p.note; n.textContent = p.note ? 'Your note: ' + p.note : '';
+    el.querySelectorAll('[data-v]').forEach((b) => b.setAttribute('aria-pressed', b.dataset.v === v)); el.querySelectorAll('.pair .pic').forEach((b) => b.classList.toggle('on', b.dataset.ver === v)); const n = el.querySelector('.mynote'); n.hidden = !p.note; n.textContent = p.note ? 'Your note: ' + p.note : '';
   }
   document.querySelectorAll('#wall section').forEach((s) => { s.hidden = !s.querySelector('article:not([hidden])'); });
   if (!$('filters').children.length) $('filters').innerHTML = FIL.map(([k]) => `<button data-f="${k}" id="f-${k}"></button>`).join('');
@@ -94,13 +96,13 @@ const draw = () => {
   $('open').href = 'https://voronoi-editor.web.app/#d=' + btoa(String.fromCharCode(...new TextEncoder().encode(JSON.stringify(raw)))).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
 };
 const open = async (ref, first = false) => {
-  old = first;   cur = LIST.find((x) => x.ref === ref); $('dt').textContent = `${cur.title}, ${ref}`; $('opt').textContent = 'It could get its own settings: ' + cur.options[0].toLowerCase() + cur.options.slice(1) + '.'; $('note').value = picks[ref]?.note || ''; $('big').innerHTML = `<img src="pics/${ref}${old ? '-1' : ''}.svg" alt="" style="max-width:100%;max-height:60vh">`; paint(); $('ver').hidden = $('dv').hidden = !cur.first; $('ver').setAttribute('aria-pressed', old); $('ver').textContent = old ? 'Show new' : 'Show first'; if (!$('dlg').open) $('dlg').showModal();
+  old = first;   cur = LIST.find((x) => x.ref === ref); $('dt').textContent = `${cur.title}, ${ref}${cur.first ? (old ? ', first version' : ', new version') : ''}`; $('opt').textContent = 'It could get its own settings: ' + cur.options[0].toLowerCase() + cur.options.slice(1) + '.'; $('note').value = picks[ref]?.note || ''; $('big').innerHTML = `<img src="pics/${ref}${old ? '-1' : ''}.svg" alt="" style="max-width:100%;max-height:60vh">`; paint(); $('ver').hidden = $('dv').hidden = !cur.first; $('ver').setAttribute('aria-pressed', old); $('ver').textContent = old ? 'Show new' : 'Show first'; if (!$('dlg').open) $('dlg').showModal();
   try { if (!eng) { const [a, b, j] = await Promise.all([import('./app/design.js'), import('./engine/index.js'), fetch('designs.json').then((r) => r.json())]); designs = j; eng = { ...b, ...a }; } if (cur.ref !== ref) return; d = eng.check(designs[ref + (old ? '-1' : '')]); $('gap').max = Math.max(3, +(d.w / 25).toFixed(1)); $('gap').value = d.gap; $('round').value = d.round; draw(); } catch (e) { console.error(e); }
 };
 addEventListener('click', (e) => {
   const b = e.target.closest('button'); if (!b) return;
-  if (b.dataset.open) open(b.dataset.open, $(b.dataset.open).querySelector('.cmp')?.getAttribute('aria-pressed') === 'true'); else if (b.id === 'ver') open(cur.ref, !old); else if (b.dataset.cmp) { const on = b.getAttribute('aria-pressed') !== 'true'; b.setAttribute('aria-pressed', on); b.textContent = on ? 'Show new' : 'Show first'; $(b.dataset.cmp).querySelector('.pic img').src = `pics/${b.dataset.cmp}${on ? '-1' : ''}.svg`; } else if (b.dataset.f) { show = b.dataset.f; paint(); } else if (b.dataset.l && d) { d = { ...d, look: b.dataset.l }; draw(); }
-  else if (b.dataset.v) vote(b.closest('article')?.id || cur.ref, b.dataset.v); else if (b.id === 'close') $('dlg').close();
+  if (b.dataset.open) open(b.dataset.open, b.dataset.ver === 'first'); else if (b.id === 'ver') open(cur.ref, !old); else if (b.dataset.f) { show = b.dataset.f; paint(); } else if (b.dataset.l && d) { d = { ...d, look: b.dataset.l }; draw(); }
+  else if (b.dataset.v) { const art = b.closest('article'); vote(art?.id || cur.ref, b.dataset.v); if (!art && old !== (b.dataset.v === 'first')) open(cur.ref, !old); } else if (b.id === 'close') $('dlg').close();
 });
 for (const k of ['gap', 'round']) $(k).addEventListener('input', () => { if (d) { d = { ...d, [k]: +$(k).value }; draw(); } });
 let noteT; $('note').addEventListener('input', () => { const r = cur.ref, v = $('note').value; clearTimeout(noteT); noteT = setTimeout(() => set(r, { note: v }), 500); }); $('note').addEventListener('change', () => { clearTimeout(noteT); set(cur.ref, { note: $('note').value }); });

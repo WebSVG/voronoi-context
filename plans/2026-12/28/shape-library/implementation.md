@@ -15,6 +15,13 @@ Later the same day, after the owner's choices:
 - Wrote `follow.mjs` and gave 22 designs new cells. All 52 versions pass `check()`, survive a link and export SVG and DXF.
 - The page shows the 30 kept designs, with both versions where there are two. Looked at it on 1300 × 900 and 375 × 812. Still no editor code.
 
+After the owner saw no difference between first and new:
+
+- Cause: the buttons New and First only saved a choice and never changed the picture. Only a separate button, Show first, did.
+- Now both pictures stand side by side with the choice under each. In the large view, choosing also shows that version.
+- Checked: the two pictures differ in all 22 pairs, the large view changes, no sideways scroll on 1300 × 900 and 375 × 812, no errors in the console.
+- The three choices saved before this (H04, H08, H11, all new) may have been tries. The owner should check them.
+
 ## Make the page again
 
 Run in `source/`, with `voronoi` next to this repository. The first line is only needed after a change to the second versions, and takes about 2 minutes:

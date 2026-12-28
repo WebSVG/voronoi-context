@@ -221,3 +221,7 @@ After choosing among the 36 designs, 28 December 2026:
 
 > Excellent work really, I clicked on keep and drop, dropped only stuff that is too edgy or has no value how voronoi comes into play, e.g. shapes with too small regular cells and just placement make it what it is, it is most impressive when the voronoi cells match the outline of the shape, that is something that can be obtained by increasing the sampling to select a cell position that better sattisfies the constraints, not sure if you could take advantage of that, if not please make sure you can define the outline outer shape then use higher seeding rate and cosntraints evaluation, if you see what I mean. Other than that really perfect, we're going in the right direction.
 > The butterfly is ours coming from the home website project both owned by me https://homesmartmesh.github.io/projects/voronoi/
+
+On the page with first and new cells, with a picture of the classic editor, 28 December 2026:
+
+> I'm not seeing any difference between new and first, maybe something did not work, in the classic app, I had next to the import shape options for avoid_path, inside, ignore, and also display in_cells, cut_off all, not fan of that to be honest, but is that something we can leverage to improve something ? also the sampling, dangerous as complicated and hard to understand, can break the app if too high for nothing, does it make sense to pack stuff like that in More ?
