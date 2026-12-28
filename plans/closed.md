@@ -2,6 +2,7 @@
 
 | Plan | Result |
 | --- | --- |
+| [A library of shapes](2026-12/28/shape-library/plan.md) | 36 designs and "Follow the outline", online on both sites as `91fcb6f` |
 | [A licence file for the editor](2026-12/28/licence-file/plan.md) | MIT, shown by GitHub, `653c092` |
 | [Plans in their own folders](2026-12/28/plans-workflow/plan.md) | This structure, taken from the owner's other repositories |
 | [Icon, dark theme and two colours](2026-12/27/dark-theme-and-colours/plan.md) | Online on both sites as `6c7baf3` |

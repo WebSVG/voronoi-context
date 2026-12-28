@@ -230,3 +230,8 @@ On the page with both versions side by side, 28 December 2026:
 
 > this is so good that for some, I suggest to keep both side by side : dragonfly, owl, lamp shade, hand fan, moon, church window.
 > excellent work, please proceed
+
+After testing the GitHub copy with the shape library, with two pictures of the giraffe coat, 28 December 2026. It answers the questions if any first version is preferred, and if this can go on voronoi-editor.web.app:
+
+> the giraf shortcut image has an issue not matching the original, which is luckily the correct one
+> other than that, all good, well placed

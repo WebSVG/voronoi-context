@@ -1,4 +1,4 @@
-Status: Open
+Status: Closed
 
 # State
 
@@ -30,6 +30,12 @@ Built in the evening of 28 December 2026, after "please proceed", on `next` and 
 - Cell centres are hidden when a library design opens, because hundreds of dots hide the pattern. Claude's choice.
 - Checked: 31 automatic tests pass. In Chromium at 1300 × 900 side and below, 700 × 900, 390 × 844 and 568 × 320, partly light and partly dark: opening designs, undo, a copied link, an imported SVG with a hole, the guide.
 - Not tested: a real phone, Safari, Firefox, real cutting.
+
+Online on both sites as `91fcb6f` on 28 December 2026, after the owner tested the GitHub copy.
+
+- The owner saw that the small picture of the giraffe coat did not match the design. Cause: a shortcut rounded every corner of the small pictures, whatever the design's own roundness. Now `source/export.mjs` draws them from the real cells, and stops when the area of a picture is more than 1% off.
+- All 36 pictures were compared with the designs in the browser: at most 0.17% of the pixels differ. The old giraffe differed in 4.09%.
+- The live site has the same 111 files as the repository, and the library was opened there.
 
 ## Make the page again
 

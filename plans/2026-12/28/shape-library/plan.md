@@ -78,7 +78,7 @@ Claude's own impression from drawing the candidates: **the arrangement of the ce
 | Question | Recommendation | State |
 | --- | --- | --- |
 | Which candidates | 30 of 36 | Decided by the owner on 28 December 2026 |
-| First or new cells, for 22 designs | New | Both for dragonfly, owl, lamp shade, hand fan, moon and church window, decided by the owner on 28 December 2026. New for wall clock and skull, chosen on the page. New for the other 14 by Claude, until the owner says otherwise |
+| First or new cells, for 22 designs | New | Both for dragonfly, owl, lamp shade, hand fan, moon and church window, decided by the owner on 28 December 2026. New for wall clock and skull, chosen on the page. New for the other 14. The owner was asked about them and answered "all good" |
 | **Follow the outline** as a way to place cells for every shape, imported ones too | Yes, after it is fast enough. It would replace the idea of "Smaller cells at: outline" below | Approved by the owner on 28 December 2026 ("please proceed"), built |
 | Where the button goes | Full width between Leaf and Import, with six small pictures and the number of designs | Approved the same day, built |
 | What a click loads | The whole design with outline, cells, gaps and colours. Undo goes back | Approved, built |
@@ -103,4 +103,4 @@ In `../voronoi`: a new data file and window in `app/`, `app/sections.js`, `app/m
 - [x] The owner has chosen between first and new cells.
 - [x] The owner has decided about the button and the first step.
 - [x] The library works in both modes, both themes and on a simulated phone.
-- [ ] The owner has tested it on the GitHub copy and said yes to Firebase.
+- [x] The owner has tested it on the GitHub copy and said yes to Firebase.

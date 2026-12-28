@@ -1,8 +1,8 @@
 // node --no-warnings export.mjs: writes the library of the editor to ../voronoi/app/library: one design and one small picture for each entry, and the list with the texts.
 import { writeFileSync, mkdirSync, readFileSync } from 'node:fs';
 import TEXTS, { GROUPS } from './texts.mjs';
-import { check, region, colour, frameColour } from '../../../../../../voronoi/app/design.js';
-import { voronoi, clipToRegion, inset, area } from '../../../../../../voronoi/engine/index.js';
+import { check, work, colour, frameColour } from '../../../../../../voronoi/app/design.js';
+import { toPoints, area } from '../../../../../../voronoi/engine/index.js';
 const out = new URL('../../../../../../voronoi/app/library/', import.meta.url), J = JSON.parse(readFileSync(new URL('../page/designs.json', import.meta.url))); mkdirSync(out, { recursive: true });
 const BOTH = { A02: 'fine tips', A04: 'feathers', H01: 'fine top', H03: 'ribs', H05: 'craters', H08: 'rose window' }; // the owner wants both versions of these
 // the page for choosing spoke to the owner, the editor speaks to everybody
@@ -17,14 +17,18 @@ const STORY = {
   H09: 'A hard drive rack is one of the best known objects made with this editor. Start your own with this side, which has four 4.4 mm holes for M4 screws.'
 };
 const r1 = (v) => Math.round(v * 10) / 10;
-const picture = (raw) => { // small and light: cells with simple round corners, 160 units on the long side
-  const d = check(raw), k = 160 / Math.max(d.w, d.h), reg = region(d), pts = d.pts.map(([u, v]) => [u * d.w, v * d.h]);
-  const thin = (r, m) => { const o = []; for (const p of r) { const q = [p[0] * k, p[1] * k]; if (!o.length || Math.hypot(q[0] - o[o.length - 1][0], q[1] - o[o.length - 1][1]) > m) o.push(q); } return o; };
-  const line = (r) => { const o = thin(r, 0.5); return o.length > 2 ? 'M' + o.map((p) => p.map(r1).join(' ')).join('L') + 'Z' : ''; };
-  const soft = (r) => { const o = thin(r, 0.8); if (o.length < 3) return ''; if (d.round < 20) return line(r); const mid = (i) => { const a = o[i], b = o[(i + 1) % o.length]; return `${r1((a[0] + b[0]) / 2)} ${r1((a[1] + b[1]) / 2)}`; }; return `M${mid(o.length - 1)}` + o.map((p, i) => `Q${r1(p[0])} ${r1(p[1])} ${mid(i)}`).join('') + 'Z'; };
-  const by = new Map(), inner = inset(reg, d.rim);
-  voronoi(pts, d.w, d.h, d.gap).forEach((c, i) => { if (c.length < 3) return; const p = clipToRegion(c, inner).filter((r) => Math.abs(area(r)) * k * k > 0.6).map(soft).join(''), f = d.look === 'frame' && !d.frame && !d.colours ? d.tint : colour(d)(i); if (p) by.set(f, (by.get(f) || '') + p); });
-  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="-1 -1 ${r1(d.w * k + 2)} ${r1(d.h * k + 2)}"><path fill="${frameColour(d)}" fill-rule="evenodd" d="${reg.map(line).join('')}"/>${[...by].map(([f, p]) => `<path fill="${f}" fill-rule="evenodd" d="${p}"/>`).join('')}</svg>\n`;
+const flat = (o, tol) => { // leave out points that lie closer than tol to the line between their neighbours
+  if (o.length < 5) return o; const keep = new Set([0, o.length >> 1]);
+  const go = (i, j) => { const p = o[i], q = o[j % o.length], x = q[0] - p[0], y = q[1] - p[1], l = Math.hypot(x, y) || 1; let w = -1, m = tol; for (let k = i + 1; k < j; k++) { const e = l > 1e-9 ? Math.abs((o[k][0] - p[0]) * y - (o[k][1] - p[1]) * x) / l : 0; if (e > m) { m = e; w = k; } } if (w > 0) { keep.add(w); go(i, w); go(w, j); } };
+  go(0, o.length >> 1); go(o.length >> 1, o.length); return o.filter((_, i) => keep.has(i));
+};
+const picture = (raw, ref) => { // the real cells of the design, 160 units on the long side
+  const d = check(raw), k = 160 / Math.max(d.w, d.h), w = work(d), r2 = (v) => Math.round(v * 100) / 100, by = new Map(); let real = 0, drawn = 0;
+  const line = (r) => { const o = flat(r.map((p) => [p[0] * k, p[1] * k]), 0.06); real += Math.abs(area(r)) * k * k; drawn += Math.abs(area(o)); return 'M' + o.map((p) => p.map(r1).join(' ')).join('L') + 'Z'; };
+  const edge = w.region.map(line).join('');
+  for (const c of w.cells) { const f = colour(d)(c.i); by.set(f, (by.get(f) || '') + c.paths.map((p) => line(toPoints(p))).join('')); }
+  if (Math.abs(drawn / real - 1) > 0.01) throw new Error(ref + ' differs: ' + r2(drawn / real)); // the picture has to show what a click loads
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="-1 -1 ${r1(d.w * k + 2)} ${r1(d.h * k + 2)}"><path fill="${frameColour(d)}" fill-rule="evenodd" d="${edge}"/>${[...by].map(([f, p]) => `<path fill="${f}" fill-rule="evenodd" d="${p}"/>`).join('')}</svg>\n`;
 };
 const list = []; let bytes = 0;
 for (const t of TEXTS) {
@@ -32,7 +36,7 @@ for (const t of TEXTS) {
   for (const old of BOTH[t.ref] ? [false, true] : [false]) {
     const ref = t.ref + (old ? 'b' : ''), raw = { ...J[t.ref + (old ? '-1' : '')] }; if (!old && t.first) raw.follow = true;
     const title = t.title + (old ? ', ' + BOTH[t.ref] : ''); raw.custom = { ...raw.custom, name: title };
-    const a = JSON.stringify(raw) + '\n', b = picture(raw); bytes += a.length + b.length; writeFileSync(new URL(ref + '.json', out), a); writeFileSync(new URL(ref + '.svg', out), b);
+    const a = JSON.stringify(raw) + '\n', b = picture(raw, ref); bytes += a.length + b.length; writeFileSync(new URL(ref + '.json', out), a); writeFileSync(new URL(ref + '.svg', out), b);
     list.push({ ref, title, group: t.group, use: t.use, story: STORY[t.ref] || t.story });
   }
 }

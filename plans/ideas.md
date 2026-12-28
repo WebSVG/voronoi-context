@@ -12,6 +12,7 @@ Not started, in no fixed order. The owner decides what comes next. An idea that 
 | Curved puzzle edges | [SVG edge editor](https://github.com/WebSVG/svg-edge-editor) | A new cell edge style in `engine/` |
 | Cutting cells sharply at the outline, and "walls stick" | Classic editor | `engine/` and `app/sections.js` |
 | An anonymous count of exports, stated openly on the page | [Growth](../research/growth.md) | `app/main.js`. Needs a place to count, so the owner must accept that |
+| Arrangements for every shape (spiral, rings, rows), and own settings of a library design, such as the number of petals | [Shape library](2026-12/28/shape-library/plan.md), steps 2 and 3 | `engine/`, `app/sections.js`, `app/library.js` |
 
 ## Deferred by the owner
 
