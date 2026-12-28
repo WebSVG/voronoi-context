@@ -21,5 +21,6 @@ In [Search Console](https://search.google.com/search-console), choose voronoi-ed
 
 - [x] Title, description, picture and main address are on both pages.
 - [ ] Indexing is requested for both addresses.
-- [ ] `favicon.ico` holds a picture larger than 48 pixels, if the owner agrees.
+- [x] `favicon.ico` holds a picture larger than 48 pixels.
+- [ ] That icon file is on Firebase, after the owner's OK.
 - [ ] Google shows the new title and icon. It can take days or weeks.
