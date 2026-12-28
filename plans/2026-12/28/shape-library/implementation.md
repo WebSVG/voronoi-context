@@ -22,6 +22,15 @@ After the owner saw no difference between first and new:
 - Checked: the two pictures differ in all 22 pairs, the large view changes, no sideways scroll on 1300 × 900 and 375 × 812, no errors in the console.
 - The three choices saved before this (H04, H08, H11, all new) may have been tries. The owner should check them.
 
+Built in the evening of 28 December 2026, after "please proceed", on `next` and on the GitHub copy. Firebase waits for the owner.
+
+- `engine/follow.js` is a new, faster version of `source/follow.mjs`. Distances and thickness come from a grid of 200 places, so it takes about 0.05 to 0.4 seconds for up to 300 cells and 1.5 seconds for 1,000, plus 0.1 to 0.4 seconds once for each new outline. It gives exactly the number asked for, and mirrors the cells when the outline is the same left and right. The library keeps the cells the owner saw.
+- `app/library.js` is the window, `app/library/` holds the designs. `source/export.mjs` writes that folder from `page/designs.json` and `source/texts.mjs`, with texts for the public.
+- Copy link works for all library designs: the link names the reference and the settings, at most 1,200 characters. Links use the references, so never change or reuse one.
+- Cell centres are hidden when a library design opens, because hundreds of dots hide the pattern. Claude's choice.
+- Checked: 31 automatic tests pass. In Chromium at 1300 × 900 side and below, 700 × 900, 390 × 844 and 568 × 320, partly light and partly dark: opening designs, undo, a copied link, an imported SVG with a hole, the guide.
+- Not tested: a real phone, Safari, Firefox, real cutting.
+
 ## Make the page again
 
 Run in `source/`, with `voronoi` next to this repository. The first line is only needed after a change to the second versions, and takes about 2 minutes:

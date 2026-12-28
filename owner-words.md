@@ -225,3 +225,8 @@ After choosing among the 36 designs, 28 December 2026:
 On the page with first and new cells, with a picture of the classic editor, 28 December 2026:
 
 > I'm not seeing any difference between new and first, maybe something did not work, in the classic app, I had next to the import shape options for avoid_path, inside, ignore, and also display in_cells, cut_off all, not fan of that to be honest, but is that something we can leverage to improve something ? also the sampling, dangerous as complicated and hard to understand, can break the app if too high for nothing, does it make sense to pack stuff like that in More ?
+
+On the page with both versions side by side, 28 December 2026:
+
+> this is so good that for some, I suggest to keep both side by side : dragonfly, owl, lamp shade, hand fan, moon, church window.
+> excellent work, please proceed

@@ -49,7 +49,7 @@ The owner asked on 28 December 2026 if the classic options next to Import can im
 | Cells: `cut_off` | A sharp cut with `clipPath`, which Fusion 360 can't read | Leave out. The new editor rounds the cut corners |
 | Number of samples | A free number without a limit. More follows the path better, but takes longer | No number, not in More either. A fixed safe amount inside |
 
-What the user would see is one choice in Cells, **Follow the outline**, on or off. It stays out of More because it gives the most impressive result. State: proposed.
+What the user would see is one choice in Cells, **Follow the outline**, on or off. It stays out of More because it gives the most impressive result. State: approved and built.
 
 ## What impresses people, and why
 
@@ -78,11 +78,11 @@ Claude's own impression from drawing the candidates: **the arrangement of the ce
 | Question | Recommendation | State |
 | --- | --- | --- |
 | Which candidates | 30 of 36 | Decided by the owner on 28 December 2026 |
-| First or new cells, for 22 designs | New | Open, owner chooses on the page |
-| **Follow the outline** as a way to place cells for every shape, imported ones too | Yes, after it is fast enough. It would replace the idea of "Smaller cells at: outline" below | Proposed |
-| Where the button goes | Full width between Leaf and Import, with six small pictures and the number of designs | Proposed, mock-up on the page |
-| What a click loads | The whole design with outline, cells, gaps and colours. Undo goes back | Proposed |
-| Loading time | The designs are a file of their own, loaded when the window opens. 36 designs are 250 kB | Proposed |
+| First or new cells, for 22 designs | New | Both for dragonfly, owl, lamp shade, hand fan, moon and church window, decided by the owner on 28 December 2026. New for wall clock and skull, chosen on the page. New for the other 14 by Claude, until the owner says otherwise |
+| **Follow the outline** as a way to place cells for every shape, imported ones too | Yes, after it is fast enough. It would replace the idea of "Smaller cells at: outline" below | Approved by the owner on 28 December 2026 ("please proceed"), built |
+| Where the button goes | Full width between Leaf and Import, with six small pictures and the number of designs | Approved the same day, built |
+| What a click loads | The whole design with outline, cells, gaps and colours. Undo goes back | Approved, built |
+| Loading time | The designs are a file of their own, loaded when the window opens. 36 designs are 250 kB | Changed: each design and picture is a file of its own, so a click loads about 6 kB |
 | Settings | Step 1: fixed designs. Step 2: **Arrangement** (random, mirrored, spiral, rings, rows) and **Smaller cells at: outline** for every shape. Step 3: options of single shapes, such as the number of petals | Proposed |
 
 Step 2 matters because today moving Evenness or pressing New pattern places the cells again at random, and the special arrangement is gone.
@@ -100,6 +100,7 @@ In `../voronoi`: a new data file and window in `app/`, `app/sections.js`, `app/m
 - [x] At least 20 candidates with reference, title, story, use and picture.
 - [x] Every candidate opens in the engine and exports SVG and DXF.
 - [x] The owner has chosen, and the choices are written here.
-- [ ] The owner has chosen between first and new cells.
-- [ ] The owner has decided about the button and the steps.
-- [ ] The library works in both modes, both themes and on a phone.
+- [x] The owner has chosen between first and new cells.
+- [x] The owner has decided about the button and the first step.
+- [x] The library works in both modes, both themes and on a simulated phone.
+- [ ] The owner has tested it on the GitHub copy and said yes to Firebase.

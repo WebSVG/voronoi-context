@@ -47,6 +47,15 @@ Working assumption, not confirmed: when a choice must favour one audience, maker
 - Evenness starts at 1. Older links and saved designs keep the evenness they were made with.
 - **Tool diameter** sits below Roundness. No corner gets tighter than the tool, cells it does not fit in are left out and counted, and 0 means no tool. A tool locks the lower part of Roundness. See [corners.md](corners.md).
 
+- **Follow the outline** is one checkbox, without a number for sampling. Small cells stand in rows along the edge and around holes, larger ones inside, and a mirrored outline gets a mirrored pattern. It is off at the start. Evenness, Smaller cells at and Relaxation are grey while it is on. The work has a fixed limit inside, because a setting for it is hard to understand and could block the app.
+
+## Outline and shape library
+
+- Order: the four simple outlines, the **Shape library**, then Import. The library button is wide and shows six small designs, others on each visit, so that people expect many.
+- It opens a window with all designs in four groups, each with a title, an idea for use and a short story. A click loads the whole design, and Undo brings the old one back.
+- Only designs where the cells add something: they match the outline or have an order of their own. No small regular cells that are only placed, and nothing too edgy. Six designs are there in two versions.
+- Each design has a reference that never changes, because links use it.
+
 ## Look
 
 - **Same look as the classic editor at the start,** so that its users feel at home: Pieces is the default, in the classic violet `#d3cfdd`. Links made before this change still open as a frame.
