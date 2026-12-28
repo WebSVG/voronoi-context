@@ -1,4 +1,8 @@
 Status: Open
 
 - `a91b26f` and `0a96347`, 27 December 2026: a clear title and description, a real picture (`app/share.png`, 1200 × 630), permission for large previews, a description as a web app, a plain link to the guide, and voronoi-editor.web.app as the main address. The guide has its own title and description.
-- Waits for the indexing request of the owner.
+- 28 December 2026, from the owner's Search Console: the main page is indexed, last read by Google on 27 December at 10:47. Google found no main address on it, but the new page declares one, so Google most likely still holds the classic page. That explains the old icon.
+- The icon: `favicon.ico` is reachable, and is linked on the page. Google's [icon rules](https://developers.google.com/search/docs/appearance/favicon-in-search) accept it from 8 pixels, but recommend more than 48. Ours holds 16 and 32, and SVG is not in Google's list. A new icon takes from several days to several weeks.
+- "Temporary processing error" at Sitemaps: we have no sitemap, and never had one in this repository. Google [says](https://developers.google.com/search/docs/crawling-indexing/sitemaps/overview) a small site with linked pages may not need one. Nothing to repair.
+- Proposed: add 48 and 96 pixels to `favicon.ico`. Needs the owner's OK for Firebase.
+- Waits for **Request indexing** by the owner, for both addresses.

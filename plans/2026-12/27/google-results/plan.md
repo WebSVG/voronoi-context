@@ -21,4 +21,5 @@ In [Search Console](https://search.google.com/search-console), choose voronoi-ed
 
 - [x] Title, description, picture and main address are on both pages.
 - [ ] Indexing is requested for both addresses.
-- [ ] Google shows the new title. It can take days or weeks.
+- [ ] `favicon.ico` holds a picture larger than 48 pixels, if the owner agrees.
+- [ ] Google shows the new title and icon. It can take days or weeks.

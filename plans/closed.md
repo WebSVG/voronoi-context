@@ -2,6 +2,7 @@
 
 | Plan | Result |
 | --- | --- |
+| [A licence file for the editor](2026-12/28/licence-file/plan.md) | MIT, shown by GitHub, `653c092` |
 | [Plans in their own folders](2026-12/28/plans-workflow/plan.md) | This structure, taken from the owner's other repositories |
 | [Icon, dark theme and two colours](2026-12/27/dark-theme-and-colours/plan.md) | Online on both sites as `6c7baf3` |
 | [Phones and small screens](2026-12/27/small-screens/plan.md) | Online on both sites, tested by the owner on a phone |

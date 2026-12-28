@@ -195,3 +195,9 @@ After the list. The numbers answer: 1 keep the first texts for this, 2 delete th
 On which workflow to follow for point 4:
 
 > I meant https://github.com/VectorMind/electro-context
+
+On the three open questions, with a picture of Search Console. 1 is the indexing, 2 the MIT licence file, 3 the reply to discussion 41:
+
+> 1 is this indexing enough ? I still see old icon on google search
+> 2 yes
+> 3 yes please, go ahead answer and link the new app and evidence of implementation of the asked relaxation, maybe also a screenshot

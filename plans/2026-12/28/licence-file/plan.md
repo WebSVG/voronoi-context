@@ -6,7 +6,7 @@ The README and `package.json` of [WebSVG/voronoi](https://github.com/WebSVG/voro
 
 ## Decision
 
-Open: the owner confirms MIT, and the name and year in the file.
+The owner confirmed MIT on 28 December 2026. The holder is "Web SVG", as in this repository, with the years 2020-2026, because the first commit is from 2020.
 
 ## Path
 
@@ -14,4 +14,4 @@ Open: the owner confirms MIT, and the name and year in the file.
 
 ## Exit checks
 
-- [ ] GitHub shows the MIT licence on the repository page.
+- [x] GitHub shows the MIT licence on the repository page.

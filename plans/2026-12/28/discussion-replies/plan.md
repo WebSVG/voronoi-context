@@ -2,7 +2,7 @@
 
 Opened 28 December 2026. [State](implementation.md)
 
-Two people asked for something in spring 2026 and have no reply. On 26 December 2026 the owner wanted to wait until the features are developed.
+Two people asked for something in spring 2026. On 26 December 2026 the owner wanted to wait until the features are developed.
 
 | Discussion | Wish | Today |
 | --- | --- | --- |
@@ -11,5 +11,5 @@ Two people asked for something in spring 2026 and have no reply. On 26 December 
 
 ## Exit checks
 
-- [ ] The owner approves a text for 41, and it is posted.
+- [x] 41 is answered. The owner asked for the reply on 28 December 2026.
 - [ ] The owner decides what to say on 42.
