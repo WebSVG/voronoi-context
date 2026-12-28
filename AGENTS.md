@@ -4,8 +4,8 @@ Read [README.md](README.md) for the map and [plan.md](plan.md) for the wishes, d
 
 ## Limits set by the owner
 
-- **Editor code goes on the branch `next` first.** The owner approved the start on 26 December 2026. Code lives in `engine/`, `app/` and the root `index.html`. Tested work then goes to `master`, which GitHub Pages puts online.
-- **The classic editor stays as it is,** in `classic/`. The owner approved the switch on GitHub Pages on 27 December 2026. The Firebase site followed the same day. Later uploads there still need the owner's approval.
+- **Editor code goes on the branch `next` first.** The owner approved the start on 26 December 2026. Code lives in `engine/`, `app/` and the root `index.html`. See [Putting a version online](#putting-a-version-online).
+- **The classic editor stays as it is,** in `classic/`. The owner approved the switch on GitHub Pages on 27 December 2026. The Firebase site followed the same day. **Every upload to Firebase needs a new approval,** after the owner tested the version on the GitHub copy.
 - **Editor first, plugins later.** Plugins are low priority. Other tools such as FreeCAD come before Fusion 360, which is pending.
 - **Simple web app.** It opens right away. Every function is reachable, but rare ones stay out of the standard flow. Frontend only. A backend or a login needs a reason the owner accepts.
 - **Free, no ads.**
@@ -20,9 +20,29 @@ Read [README.md](README.md) for the map and [plan.md](plan.md) for the wishes, d
    - A new wish goes under what the owner asked for.
    - A new user story or request goes to user-stories.md with its public link.
 4. Commit each finished step in this repository. Then push it. The repository is public.
-5. Files here are the source. The private pages linked in README.md are copies for reading. After a change to the plan, update the page or say that it is behind.
+5. Files here are the source. The private pages linked in README.md are old copies from December 2026 and aren't updated any more.
 6. Check prices, plugin rules and other tools' features on the web before relying on them. The plan's facts are from December 2026.
 7. Before publishing an export format, test the real size in Fusion 360 and Inkscape.
+
+## Putting a version online
+
+1. Run `node --test` in `../voronoi/engine`. All tests must pass.
+2. Raise the number in `?v=2` in `index.html` and `app/guide.html` when `style.css`, `main.js` or `theme.js` changed. Otherwise a browser may mix the new page with old files.
+3. Commit on `next`, then `git push origin next next:master`. GitHub Pages shows it at <https://websvg.github.io/voronoi/> after about a minute. Browsers may keep the old files for 10 minutes.
+4. Ask the owner to test it there, and wait for the OK for Firebase.
+5. After the OK, from a clean `next` that equals `master`: `npx firebase-tools deploy --only hosting --project voronoi-editor`. It can take over 2 minutes. Don't change files while it runs. A new computer needs `npx firebase-tools login` first, which the owner does.
+6. Check <https://voronoi-editor.web.app/>: `/.git/config` gives 404, `/classic/` and `/app/guide.html` give 200, and the files are the same as the local ones.
+
+`google55d183abe8d7d54b.html` in the root proves to Google that the site is the owner's. Keep it.
+
+## Testing in a browser
+
+- Look at every change in both modes (controls at the side and below), in the light and dark theme, on a simulated phone (390 × 844), in the guide inside the editor and on the guide page.
+- The top bar stays one row from 320 to 1280 pixels wide. Only 568 × 320 wraps.
+- A hidden browser window draws slowly or not at all. Set `window.requestAnimationFrame = f => setTimeout(f, 0)` in the test page.
+- The browser keeps modules. Fetch a changed file with `{cache: 'reload'}`, then reload the page.
+- The editor remembers the last design and the theme in the browser. **Start over** under **More** resets the design.
+- After a change to the engine, run `node make.mjs` in `../voronoi/app/guide` when the pictures of the guides should change too.
 
 ## Independent of machine and agent
 

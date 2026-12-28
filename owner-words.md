@@ -176,3 +176,7 @@ On the button beside the user guide, which showed all three icons at once:
 On putting the icon, the dark theme and the two colours online:
 
 > excellent, all good, deploy now
+
+On making the project ready to continue elsewhere, 28 December 2026:
+
+> Do we still have any attachment to mini pc local stuff git ignored ? And or do we have anything of relevant knowledge only in this project not reflected in the repo agentic workflow ? Like plans, ideas,todos,... ? If so, please cleanthem up and make this project ready to move elsewhere just from the github content, list me relevant repos and paths

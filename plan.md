@@ -1,12 +1,36 @@
 # Voronoi editor: next-level plan
 
-As of 27 December 2026. The new editor is online at its main address https://voronoi-editor.web.app/ and at https://websvg.github.io/voronoi/. The classic one is under `/classic/` on both.
+As of 28 December 2026. The new editor is online at its main address https://voronoi-editor.web.app/ and at https://websvg.github.io/voronoi/. The classic one is under `/classic/` on both.
 
 - Live doc of the plan: https://claude.ai/artifact/HfNSuWNb838XS9LxwifGpQ (behind this file since the decisions of 26 December, afternoon)
 - Current mock-up: [collapsible panels](mockups/a2-collapsible.html), or https://claude.ai/artifact/FgxKCycE6arfgjZQ7zirjA
 - First mock-ups: [A](mockups/a-one-panel.html), [B](mockups/b-on-the-drawing.html), [C](mockups/c-try-next.html), or https://claude.ai/artifact/Wif2hTw5ry22doWUaqgkYu
 - User stories: [user-stories.md](user-stories.md). Private material: [private/from-emails.md](private/from-emails.md), kept out of git, never to be published.
 - Code: https://github.com/WebSVG/voronoi and https://github.com/WebSVG/svg-edge-editor. Live at https://voronoi-editor.web.app/ and https://websvg.github.io/voronoi/
+
+## Next steps
+
+Nothing is half finished: `next`, `master` and both sites hold the same version, `6c7baf3`.
+
+**Waits for the owner**
+
+1. Request indexing in Search Console for https://voronoi-editor.web.app/ and https://voronoi-editor.web.app/app/guide.html. Possible again since 28 December 2026, because the daily quota was used up the day before. It needs the owner's sign-in.
+2. Discussions [41](https://github.com/WebSVG/voronoi/discussions/41) (relaxation) and [42](https://github.com/WebSVG/voronoi/discussions/42) (use as a chart) have no reply. The owner wanted to wait until the features exist. Relaxation exists now, so 41 could be answered. Use as a chart isn't built. Any reply needs the owner's approval.
+3. A LICENSE file for WebSVG/voronoi. The README and `package.json` say MIT, but the file is missing. Contributors and plugin stores look for it.
+
+**Ideas, not started and in no fixed order**
+
+- A short video on a page of its own, and pages for each use with photos. See [Growing while free](#growing-while-free-with-no-ads).
+- A gallery of real objects, with their makers' permission.
+- Seamless tiling, asked for in [discussion 38](https://github.com/WebSVG/voronoi/discussions/38).
+- An npm package of the engine for bulk use, asked for in [discussion 35](https://github.com/WebSVG/voronoi/discussions/35).
+- Curved puzzle edges from the [SVG edge editor](https://github.com/WebSVG/svg-edge-editor).
+- From the classic editor: cutting cells sharply at the outline, and the "walls stick" choice.
+- An anonymous count of exports, stated openly on the page.
+- Plugins, FreeCAD before the others and Fusion 360 last. See [Plugins, in order](#plugins-in-order).
+- Deferred by the owner: text in cells, [issue 29](https://github.com/WebSVG/voronoi/issues/29). Write nothing there.
+
+**Not tested yet:** Safari, dropping files on Linux with Wayland, and the last changes (dark theme, two colours) on a real phone.
 
 ## What Wassim asked for
 
@@ -77,19 +101,17 @@ On 26 December 2026 a first working version exists on the branch `next` of `../v
 
 - Works: size in mm, cm and inch, four outlines, SVG import with groups, transforms, several shapes and holes, cell number, evenness, density by direction or picture, bar width, rim, roundness, frame, pieces and lines, "Try next", undo, moving, adding and removing cells, zoom, SVG and DXF at real size, links, design files, seeds of the old editor, relaxation, picture mode for displacement and turbulence.
 - No build step was needed, so putting the site online stays as simple as today.
-- The owner says that the saved SVG and DXF files are fine (26 December 2026). The programs were not named. **Not tested yet:** use in Firefox and Safari.
+- The owner says that the saved SVG and DXF files are fine (26 December 2026). The programs were not named. The owner tested Firefox on 27 December 2026 and it works very well. **Not tested yet:** Safari.
 - Not carried over from the old editor: cutting cells sharply at the outline, and the "walls stick" choice. Not built yet: seamless tiling, text in cells, a gallery.
 
-- The user guide of the old editor is the README of `../voronoi`. Much of it doesn't apply to the new editor: seeds, cubic cells, minimum edge, cell cutting, and the unit ratio as a workaround. The new editor has its own page, `app/guide.html`. At the switch, the README needs a new guide section and the old text belongs with the classic version. Its link to the printed examples is dead.
+- The user guide of the old editor was the README of `../voronoi`. Much of it doesn't apply to the new editor: seeds, cubic cells, minimum edge, cell cutting, and the unit ratio as a workaround. The new editor has its own page, `app/guide.html`. Since the switch, the README describes the new editor, and the old text is in `classic/README.md`.
 - Printed examples are at https://homesmartmesh.github.io/3dprinting/voronoi/ for now. The page may move to a site of the electronics project. Then change the link in `app/guide.html`.
 
 ## Still open for Wassim
 
 The open GitHub issues are sorted in [issues.md](issues.md). Each solution is discussed on its own.
 
-0. To do on 28 December 2026: request indexing in Search Console for https://voronoi-editor.web.app/ and https://voronoi-editor.web.app/app/guide.html. On 27 December the daily quota was used up. It needs the owner's sign-in.
-1. Does the first version feel right, and what should change?
-2. (Answered on 26 December 2026: the saved SVG and DXF files are fine.)
+What waits for the owner is under [Next steps](#next-steps).
 
 Working assumption, not confirmed: when a choice must favour one audience, makers (laser, CNC, 3D printing) come before graphic designers.
 
@@ -97,9 +119,13 @@ Before any Fusion 360 plugin: find out what publishing costs, where it is publis
 
 ## First check of the exported files
 
-Test in Fusion 360 and Inkscape whether an SVG with a stated millimetre size, and coordinates correct at 96 dpi, opens at the right size. The result decides how export is written.
+Test in Fusion 360 and Inkscape whether an SVG with a stated millimetre size, and coordinates correct at 96 dpi, opens at the right size.
+
+Result: the export writes both. The owner was asked to open a new DXF in Fusion 360 on 27 December 2026 and answered "all good". No result is recorded for Inkscape or for SVG in Fusion 360.
 
 # The plan in detail
+
+Written on 26 December 2026, before the new editor was built. Phases 1 and 2 are done except the npm package and the gallery. Where this part differs from [Decided](#decided), the decision counts.
 
 The proposal: make the editor the free, precise pattern tool for people who cut, print or mill things. First build a new interface beside the old one, with real-world size and better SVG import. Then let it replace the old one in the same repository. Plugins wait until that is done. It stays MIT-licensed, with no ads, no account and no paid tier.
 
@@ -170,7 +196,7 @@ Everything stays in [WebSVG/voronoi](https://github.com/WebSVG/voronoi), so its 
 
 The Firebase site followed on 27 December 2026 with the owner's approval. https://voronoi-editor.web.app/ is the main address for search engines, because most visitors from Google land there. Both sites name it as the original (`rel=canonical`).
 
-GitHub Pages updates by itself after a push to `master`. The Firebase site needs an upload of its own, from a clean `master` in `../voronoi`: `npx firebase-tools deploy --only hosting --project voronoi-editor`. A new computer needs `npx firebase-tools login` first. After an upload, check that `/.git/config` gives 404: the first upload took the hidden folder with it for a few minutes. It held nothing that isn't public on GitHub, and `firebase.json` now leaves hidden folders out.
+GitHub Pages updates by itself after a push to `master`. The Firebase site needs an upload of its own, from a clean `master` in `../voronoi`: `npx firebase-tools deploy --only hosting --project voronoi-editor`. The steps are in [AGENTS.md](AGENTS.md#putting-a-version-online). After an upload, check that `/.git/config` gives 404: the first upload took the hidden folder with it for a few minutes. It held nothing that isn't public on GitHub, and `firebase.json` now leaves hidden folders out.
 
 ## No backend and no login
 
@@ -196,7 +222,7 @@ The core idea is strong: cells follow a shape’s outline instead of being cut b
 | Finds what is inside a shape by asking the browser what is drawn at a screen position | The engine needs a visible page, so it cannot run in a plugin or on the command line | Calculate it geometrically |
 | Places seeds with unseeded random numbers | The same settings never give the same pattern again unless the seeds are exported | A seed number, so a pattern can be repeated and shared as a link |
 
-The repository also has no LICENSE file, although the README says MIT. Contributors and plugin stores will look for one.
+The repository also has no LICENSE file (still true on 28 December 2026), although the README says MIT. Contributors and plugin stores will look for one.
 
 ### What users ask for
 
@@ -254,7 +280,7 @@ The growth loop is simple: someone makes a real object, shows it, and the next p
 - **Size in Fusion 360:** the README notes that Fusion ignores SVG scaling. [Forum users also report](https://forums.autodesk.com/t5/fusion-support-forum/fix-dimensions-of-imported-svg/m-p/12481033) that it assumes 96 dots per inch, even when the file says millimetres. The export should therefore use coordinates that are correct at 96 dpi and state the millimetre size too. Test this before building the export.
 - **Upkeep:** every plugin breaks when its host changes. Ship one, and start the next only when the first has users and is stable.
 - **Overlap in Fusion:** a second free add-in could split a small community, so a Fusion plugin only goes ahead if it is clearly more useful than the existing one.
-- **Browser support:** the README warns of a blank page in Firefox. This needs a fresh check.
+- **Browser support:** Firefox works, checked by the owner on 27 December 2026. Safari is not tested.
 - **Edge editor:** the [SVG edge editor](https://github.com/WebSVG/svg-edge-editor) could later become a cell-edge style in the main editor, for puzzle makers. That is the puzzle-style edges item in phase 4.
 
 The GitHub discussion pages could not be opened while writing this. Their requests are taken from the collected [user stories](user-stories.md).
