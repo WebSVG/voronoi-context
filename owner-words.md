@@ -191,3 +191,7 @@ After the list. The numbers answer: 1 keep the first texts for this, 2 delete th
 > 2 delete as long as we have what is important in gdrive associated folder
 > 3 yes update
 > 4 I want you to insprire from other workflows e.g. home-context console app,... to have voronoi-context as better managed agentic flow, e.g. plans folder many plans with path,...
+
+On which workflow to follow for point 4:
+
+> I meant https://github.com/VectorMind/electro-context
