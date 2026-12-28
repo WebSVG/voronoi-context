@@ -1,0 +1,37 @@
+# Way of working
+
+```text
+idea -> plan -> build on next -> test -> GitHub copy -> owner's OK -> Firebase -> close
+```
+
+1. **Pick.** Start from [plans/open.md](plans/open.md). A new wish goes to [plans/ideas.md](plans/ideas.md), unless the owner wants it now.
+2. **Plan.** Open a folder as [plans/README.md](plans/README.md) describes and list it in the open index. Write the outcome, the options with a recommendation, the paths that change in `../voronoi`, and exit checks that can be seen. Show something to look at, such as a mock-up, before a decision about the interface.
+3. **Decide.** What the owner decides goes into the plan with its state, and into [owner-words.md](owner-words.md) word for word. Continue with whatever doesn't depend on an open decision.
+4. **Build** in `../voronoi` on the branch `next`. If the accepted behaviour changes, change [specification/spec.md](specification/spec.md) too.
+5. **Verify.** Write what was tested, how and when into `implementation.md`. Say what was not tested.
+6. **Put it online,** first on the GitHub copy, then on Firebase after the owner's OK.
+7. **Close.** Set `Status: Closed`, move the line to [plans/closed.md](plans/closed.md) with the result, and check that lasting decisions are in the specification.
+
+A small fix that changes no accepted behaviour needs no plan.
+
+After each step run `node tools/check.mjs`, commit here and push. Threads and chats are not a record.
+
+## Putting a version online
+
+1. Run `node --test` in `../voronoi/engine`. All tests must pass.
+2. Raise the number in `?v=2` in `index.html` and `app/guide.html` when `style.css`, `main.js` or `theme.js` changed. Otherwise a browser may mix the new page with old files.
+3. Commit on `next`, then `git push origin next next:master`. GitHub Pages shows it at <https://websvg.github.io/voronoi/> after about a minute. Browsers may keep the old files for 10 minutes.
+4. Ask the owner to test it there, and wait for the OK for Firebase.
+5. After the OK, from a clean `next` that equals `master`: `npx firebase-tools deploy --only hosting --project voronoi-editor`. It can take over 2 minutes. Don't change files while it runs. A new computer needs `npx firebase-tools login` first, which the owner does.
+6. Check <https://voronoi-editor.web.app/>: `/.git/config` gives 404, `/classic/` and `/app/guide.html` give 200, and the files are the same as the local ones.
+
+`google55d183abe8d7d54b.html` in the root proves to Google that the site is the owner's. Keep it.
+
+## Testing in a browser
+
+- Look at every change in both modes (controls at the side and below), in the light and dark theme, on a simulated phone (390 × 844), in the guide inside the editor and on the guide page.
+- The top bar stays one row from 320 to 1280 pixels wide. Only 568 × 320 wraps.
+- A hidden browser window draws slowly or not at all. Set `window.requestAnimationFrame = f => setTimeout(f, 0)` in the test page.
+- The browser keeps modules. Fetch a changed file with `{cache: 'reload'}`, then reload the page.
+- The editor remembers the last design and the theme in the browser. **Start over** under **More** resets the design.
+- After a change to the engine, run `node make.mjs` in `../voronoi/app/guide` when the pictures of the guides should change too.

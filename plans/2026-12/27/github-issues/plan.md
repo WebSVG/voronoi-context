@@ -1,4 +1,6 @@
-# Open issues, sorted
+# The GitHub issues
+
+Opened 27 December 2026. [Implementation and checks](implementation.md)
 
 **Only issue 29 is still open, deferred.** The table shows the state before the work of 27 December 2026, and the decisions below show the result.
 
@@ -18,9 +20,9 @@ Answers and closing on GitHub need the owner's approval, as nothing is posted in
 
 ## Decisions of 27 December 2026
 
-- **33, 31, 14, 36:** answered and closed. The answers are in [issue-answers.md](issue-answers.md). The owner tested the new editor in a Firefox downloaded that day.
+- **33, 31, 14, 36:** answered and closed. The answers are in [answers.md](answers.md). The owner tested the new editor in a Firefox downloaded that day.
 - **36, the fix:** a drop without a file now shows a message. Online on both sites.
 - **22:** answered and closed. The preview is always on in Add mode, as the owner decided: the new cell shows in blue under the mouse, and a click adds exactly that. Nothing on touch screens. Online on both sites.
 - **29:** deferred, not excluded. It is more for other editors. Write nothing on the issue.
-- **27:** the tool diameter is online on both sites since 27 December 2026. The owner tested the locked Roundness, and the issue is answered and closed. It sits below Roundness. No corner gets tighter than the tool, cells it does not fit in are left out and counted, and 0 means no tool. The owner asked for exact calculations, see [corners.md](corners.md).
+- **27:** the tool diameter is online on both sites since 27 December 2026. The owner tested the locked Roundness, and the issue is answered and closed. It sits below Roundness. No corner gets tighter than the tool, cells it does not fit in are left out and counted, and 0 means no tool. The owner asked for exact calculations, see [corners.md](../../../../specification/corners.md).
 - **Also asked for, online on both sites:** in Remove mode the cell that will go is red, in Move mode the cell under the mouse is blue, and each mode has its own mouse pointer. Evenness starts at 1. Older links and saved designs keep the evenness they were made with.

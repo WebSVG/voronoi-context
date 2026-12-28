@@ -1,0 +1,24 @@
+# Better results in Google
+
+Opened 27 December 2026. [Implementation and checks](implementation.md)
+
+Outcome: people who find the editor in Google see what it is, with a picture where Google shows one.
+
+## Facts from Google's documentation
+
+- The choice of the small picture beside a result is automatic, but a page can suggest one with `og:image`.
+- A star or price line for an app needs real ratings shown on the page, so we don't have it and don't invent it.
+- Videos are only listed for pages whose main content is the video.
+
+## Next action, by the owner
+
+In [Search Console](https://search.google.com/search-console), choose voronoi-editor.web.app, paste each address into the top field and click **Request indexing**. The daily quota was used up on 27 December 2026.
+
+- `https://voronoi-editor.web.app/`
+- `https://voronoi-editor.web.app/app/guide.html`
+
+## Exit checks
+
+- [x] Title, description, picture and main address are on both pages.
+- [ ] Indexing is requested for both addresses.
+- [ ] Google shows the new title. It can take days or weeks.

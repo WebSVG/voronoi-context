@@ -1,6 +1,6 @@
 # The owner's request, word for word
 
-Written in chat on 26 December 2026, after reading the first version of the plan. Kept unedited, because the summary in [plan.md](plan.md) loses some of the tone.
+Written in chat on 26 December 2026, after reading the first version of the plan. Kept unedited, because the summary in the [goals](specification/spec.md#goals) loses some of the tone.
 
 > let's plan but before execution start I want full clarity on the transformation and where the code of the plugin will be stored. I think even the priority is to improve the voronoi editor itself, first without touching the old one, but then replacing the same repo that has the popularity, not sure how to. But let's put plugins aside and think first on refurbishing the UI, please think of it functionally how it works, and what it is used for. What has to stay is webapp simple, opens rightaway and shows every thing what can be done. What I struggled with are the following, adjusting area size, that could laso now get the real measures if the svg exports supports that (inch/cm), and then all the controls, I wanted all controls exposed so had to work on that grid to adjust them, but all felt arcuaic, if we can think of new modern concept, if you research what is best UX for such tools, and then suggest a mock of 2 or even 3 variants even not functional to understand how will the user will operate. Little by little we'll think on how to add a backend to help, ad fancy stuff for sharing and other nice features, but that has to be designed carefully, what I want to avoid unless justified, avoid backend, frontend only, avoid users login unless a very valuable feature need it.
 
@@ -180,3 +180,14 @@ On putting the icon, the dark theme and the two colours online:
 On making the project ready to continue elsewhere, 28 December 2026:
 
 > Do we still have any attachment to mini pc local stuff git ignored ? And or do we have anything of relevant knowledge only in this project not reflected in the repo agentic workflow ? Like plans, ideas,todos,... ? If so, please cleanthem up and make this project ready to move elsewhere just from the github content, list me relevant repos and paths
+
+Then, before anything else changes:
+
+> Can you list plans and relevant repo before changing anything
+
+After the list. The numbers answer: 1 keep the first texts for this, 2 delete the local copy of the private notes and the temporary folders, 3 point to this repository from `electro-context`.
+
+> 1 yes keep
+> 2 delete as long as we have what is important in gdrive associated folder
+> 3 yes update
+> 4 I want you to insprire from other workflows e.g. home-context console app,... to have voronoi-context as better managed agentic flow, e.g. plans folder many plans with path,...

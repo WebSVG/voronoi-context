@@ -1,0 +1,78 @@
+# What the editor does and must stay
+
+Accepted behaviour, with the reasons the owner gave. A change to it starts with a plan in [plans/](../plans/README.md), and this page is updated in the same change. How the code is built is in [architecture.md](architecture.md), and the exact corners are in [corners.md](corners.md).
+
+## Goals
+
+- Improve the editor itself first. Plugins are put aside until later.
+- Do not touch the old editor while building. Then replace it in the same repository, which has the popularity.
+- Full clarity on the change, and on where the code is stored, before any work starts.
+- Keep it a simple web app that opens right away and shows everything that can be done.
+- Fix what was a struggle: adjusting the area size, real measures (inch and cm) if SVG export allows it, and the grid of controls that felt archaic. All controls were meant to be exposed.
+- Think about it functionally: how it works and what it is used for. Look at 2 or 3 mock-ups before choosing.
+- Frontend only. No backend unless justified, and no login unless a very valuable feature needs it. Sharing and other extras come little by little, designed carefully.
+- Always free, with no ads. Grow like a startup, with plugins for official tools.
+
+Working assumption, not confirmed: when a choice must favour one audience, makers (laser, CNC, 3D printing) come before graphic designers. Most of the collected [stories](../research/user-stories.md) come from them.
+
+## Principles of the interface
+
+- **Not everything at once.** Every function stays reachable, but showing all of them together would overwhelm people. Rare functions, such as relaxation, are harder to find and never disturb the standard flow.
+- **What you see is what is saved.** Sizes are real sizes, and settings are named after what they change.
+- **Nothing moves on a click.** Controls that don't apply stay visible but grey.
+- On and off choices are checkboxes.
+- The strong side of this project is the exact geometry of shapes for vector work. Nothing approximate is delivered as exact.
+
+## Panel
+
+- Sections with shortcuts on the edge. They start open, because scrolling is easy, and people may close them. The shortcuts show which sections are on screen, and each one is tied to its section by a background shade. Two soft shades alternate.
+- "Try next" shows pictures of next patterns. "More" follows it with the rare functions.
+- **"Make"** is the section with Frame, Pieces and Lines, as plain buttons without pictures. "Fill" was considered. It means the colour inside a shape in drawing programs, so people would look for colours there. The Make icon shows separate pieces.
+- **Two modes and no more:** controls at the side, or below the drawing. Below it, the shortcuts are tabs and one section is open at a time over the full width.
+- **The window chooses the mode, a click wins:** narrower than 1.25 times its height means below, otherwise at the side. Only a choice against the window is stored, in the browser. A click on the mode that suits the window makes it automatic again, so no third setting is needed.
+- **Resize grips:** small grey bars at the right and at the bottom. There is no diagonal one.
+
+## Small screens
+
+- Upright phones and tablets give 54% of the height to the drawing, and one row of buttons, with icons on phones. Phones held sideways have narrow controls at the side.
+- A phone starts with 25 cells on 150 × 150 mm when upright, and with 30 cells on 200 × 120 mm sideways. The square was Claude's choice, because it uses the larger area. Tablets and computers start with 60 cells on 200 × 120 mm.
+- Cell centres are at most 5.5 pixels wide on phones instead of 8, and down to 3 where cells are small, on every screen.
+- Two fingers zoom and move the view. **Fit**, or zooming out, shows everything again.
+- Cells can be edited by touch. Move drags a cell. Add and Remove show the change while the finger is down and do it when it lifts. A second finger, or sliding off the pattern, cancels.
+
+## Cells
+
+- The cell centres are shown by default, as blue dots in a black ring. The switches "Cell centres" and "Cell borders" are the first line of the section Cells. They are not in Make, because they are a help on the screen and not part of the saved file. The borders stay off by default, because the dots are enough.
+- **Add** always shows the new cell in blue under the mouse, and a click adds exactly that. **Remove** shows the cell that will go in red, **Move** the cell under the mouse in blue. Each has its own mouse pointer.
+- Evenness starts at 1. Older links and saved designs keep the evenness they were made with.
+- **Tool diameter** sits below Roundness. No corner gets tighter than the tool, cells it does not fit in are left out and counted, and 0 means no tool. A tool locks the lower part of Roundness. See [corners.md](corners.md).
+
+## Look
+
+- **Same look as the classic editor at the start,** so that its users feel at home: Pieces is the default, in the classic violet `#d3cfdd`. Links made before this change still open as a frame.
+- **Blue theme.** The colours are in the first lines of `app/style.css`. The pictures of the guides get theirs from `app/guide/make.mjs`.
+- **Light, Dark or System,** with System at the start. One small button beside the user guide goes through the three and shows one icon, the current setting, dark on a light bar and light on a dark one. From System, the first click goes to the look opposite to the system's, the next to the other one, and the third back to System. The browser remembers the choice, and the guide page follows. The pattern keeps its colours in the dark theme.
+- **Two colours, cells and frame.** Pieces have one colour with a picker, or "Randomize colours". The frame colour is everything between and around the cells. It starts white for Pieces and, by Claude's choice, dark blue for Frame, until a colour is picked. Then both use it. Openings of a frame show the cells colour on the screen only. Lines have no colours.
+- **Icon:** white cells in a blue frame, readable on dark and light browser tabs. Also as `favicon.ico`, and as `app/icon-180.png` for the home screen of a phone.
+
+## Guides and links
+
+- **User guide** has a button with a book icon next to the title. It darkens the page and shows one function at a time, with pictures. It opens only on request and never by itself. The highlights fit both modes, and a step shows how to change the mode. The long guide is a page of its own, `app/guide.html`, linked from the last step.
+- Guides use moving pictures where a function changes something, drawn with the engine by `app/guide/make.mjs`. They stand still for people who switched off animations.
+- **Star on GitHub** opens the repository. The last step of the guide mentions it too. No automatic star and no reward for one, because [GitHub's rules](https://docs.github.com/en/site-policy/acceptable-use-policies/github-acceptable-use-policies) forbid both.
+- **Classic editor** stands beside it. Both are at the bottom left of the drawing when the controls are at the side, and beside the user guide when they are below.
+- Links open in a new page and show an arrow.
+- Printed examples are at https://homesmartmesh.github.io/3dprinting/voronoi/ for now. If that page moves, change the link in `app/guide.html`.
+
+## Files
+
+- SVG and DXF have the real size. An SVG states the size in mm and uses coordinates that are right at 96 dpi. DXF is in mm. Corners are true arcs in both.
+- An SVG of pieces keeps the colour of each cell. It gets the frame as one shape below them (`id="frame"`) only when a colour other than white was picked, so files for cutting stay as they were. An SVG of lines is always black. DXF has no colours.
+- SVG import reads groups, layers, transforms, basic shapes, several shapes and holes.
+- Links and design files keep a design. Seeds of the classic editor still open.
+- **Displacement and turbulence** are in a picture mode that switches CAD export off.
+- A drop without a file shows a message.
+
+## Compared with the classic editor
+
+The classic editor stays online for good under `/classic/`, unchanged. Not carried over: cutting cells sharply at the outline, and the "walls stick" choice. What became of each control is in the plan of the [new editor](../plans/2026-12/26/new-editor/plan.md#what-happens-to-each-old-control).

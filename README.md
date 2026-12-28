@@ -10,14 +10,13 @@ Turn the [Voronoi editor](https://voronoi-editor.web.app/) into the free, precis
 
 | File | What it holds |
 | --- | --- |
-| [AGENTS.md](AGENTS.md) | The rules and the way of working |
-| [plan.md](plan.md) | **The current state.** It starts with the [to-do list](plan.md#next-steps), then come wishes, decisions, the plan and its risks |
+| [AGENTS.md](AGENTS.md) | The limits set by the owner and the rules |
+| [WORKFLOW.md](WORKFLOW.md) | The steps from an idea to the live site |
+| [plans/open.md](plans/open.md) | **The current work,** with the next action of each plan |
+| [plans/ideas.md](plans/ideas.md), [plans/closed.md](plans/closed.md) | Wishes nobody started yet, and what was done |
+| [specification/](specification/spec.md) | What the editor does and why, [how it is built](specification/architecture.md) and [how corners are calculated](specification/corners.md) |
+| [research/](research/user-stories.md) | Who uses the editor and what they ask for, from public sources, and [how it can grow](research/growth.md) |
 | [owner-words.md](owner-words.md) | What the owner asked for and answered, word for word |
-| [issues.md](issues.md), [issue-answers.md](issue-answers.md) | The GitHub issues, sorted, and the answers that were posted |
-| [corners.md](corners.md) | How round corners and the tool diameter are calculated |
-| [mockups/](mockups/README.md) | Clickable interface proposals. Version 2 of `a2-collapsible.html` was chosen |
-| [user-stories.md](user-stories.md) | Who uses the editor, for what, and what they ask for. Public sources only |
-| `private/from-emails.md` | Names, email links and visitor figures. Not in git, and not needed to continue the work. See [below](#not-on-github) |
 
 ## Where things are
 
@@ -34,9 +33,7 @@ Turn the [Voronoi editor](https://voronoi-editor.web.app/) into the free, precis
 
 ## The code today
 
-The new editor is plain JavaScript without a build step. Its files are described in [app/README.md](https://github.com/WebSVG/voronoi/blob/next/app/README.md) of `../voronoi`: the page in `app/` and `index.html`, the pattern maths and its tests in `engine/`. `firebase.json` publishes the repository's root folder.
-
-The classic editor is in `classic/` and stays as it is. `classic/index.html` loads `classic/src/main.js`. The pattern code is in `src/voronoi_diag.js`, `seeds.js` and `shape.js`, the page controls in `src/main.js` and `main_bs.js`, and the Voronoi library in `libs/rhill-voronoi-core.js`.
+Plain JavaScript without a build step, described in [architecture.md](specification/architecture.md).
 
 To try it locally, run `python -m http.server 8080 --bind 127.0.0.1` in `../voronoi` and open <http://localhost:8080>.
 
@@ -46,7 +43,7 @@ The work needs only these repositories. It doesn't need the chats, the Claude pr
 
 | Repository | Needed for |
 | --- | --- |
-| [WebSVG/voronoi-context](https://github.com/WebSVG/voronoi-context), branch `main` | Always. Rules, plan, decisions and to-dos |
+| [WebSVG/voronoi-context](https://github.com/WebSVG/voronoi-context), branch `main` | Always. Rules, plans, decisions and ideas |
 | [WebSVG/voronoi](https://github.com/WebSVG/voronoi), branch `next` | Always. The editor, its tests and both sites |
 | [WebSVG/svg-edge-editor](https://github.com/WebSVG/svg-edge-editor), branch `main` | Only for the idea of puzzle edges |
 
@@ -64,7 +61,7 @@ The repositories sit next to each other in one folder. Its name and place are fr
    ```
 
 3. Create `CLAUDE.md` in that folder with the one line `@voronoi-context/AGENTS.md`. Point any other agent to the same file.
-4. Check the copy: `node --test` in `voronoi/engine` passes all tests, and the editor opens as described [above](#the-code-today).
+4. Check the copy: `node --test` in `voronoi/engine` passes all tests, `node tools/check.mjs` in `voronoi-context` finds no problem, and the editor opens as described [above](#the-code-today).
 
 Git and the tests need nothing else to be installed. There are no dependencies and no build step.
 
@@ -72,14 +69,14 @@ Git and the tests need nothing else to be installed. There are no dependencies a
 
 Give it access to the folder or the repositories above, and this text as its instructions:
 
-> This project improves the WebSVG Voronoi editor, a free and simple web app without ads. Read voronoi-context/README.md first and follow voronoi-context/AGENTS.md. The current state and the to-dos are in voronoi-context/plan.md. Save every decision, wish and result in voronoi-context in the same turn, commit it and push it. Never publish anything from voronoi-context/private. Post nothing in my name without my approval.
+> This project improves the WebSVG Voronoi editor, a free and simple web app without ads. Read voronoi-context/README.md first and follow voronoi-context/AGENTS.md. The current work is in voronoi-context/plans/open.md. Save every decision, wish and result in voronoi-context in the same turn, commit it and push it. Never publish anything from voronoi-context/private. Post nothing in my name without my approval.
 
 ### Not on GitHub
 
 | What | Where | Needed? |
 | --- | --- | --- |
 | Private notes from emails | `PRIVATE-from-emails.md` in the owner's private Google Drive folder `Projects/voronoi` | Only for thanking people or visitor figures. Copy it to `private/from-emails.md` |
-| Sign-in to Firebase | The owner's Google account | For uploads to voronoi-editor.web.app. Sign in again on each computer, see [AGENTS.md](AGENTS.md#putting-a-version-online) |
+| Sign-in to Firebase | The owner's Google account | For uploads to voronoi-editor.web.app. Sign in again on each computer, see [AGENTS.md](WORKFLOW.md#putting-a-version-online) |
 | Sign-in to Search Console | The owner's Google account | For asking Google to index pages |
 | Sign-in to GitHub | The owner's GitHub account | For pushing, and for answers the owner approved |
 | Photos of printed examples | The owner's [3D printing page](https://homesmartmesh.github.io/3dprinting/voronoi/) | Belongs to the website project |

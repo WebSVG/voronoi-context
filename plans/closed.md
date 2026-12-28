@@ -1,0 +1,12 @@
+# Closed plans
+
+| Plan | Result |
+| --- | --- |
+| [Plans in their own folders](2026-12/28/plans-workflow/plan.md) | This structure, taken from the owner's other repositories |
+| [Icon, dark theme and two colours](2026-12/27/dark-theme-and-colours/plan.md) | Online on both sites as `6c7baf3` |
+| [Phones and small screens](2026-12/27/small-screens/plan.md) | Online on both sites, tested by the owner on a phone |
+| [Exact round corners and a tool diameter](2026-12/27/exact-corners/plan.md) | Online on both sites, proven by tests |
+| [The GitHub issues](2026-12/27/github-issues/plan.md) | 33, 31, 14, 36, 22 and 27 answered and closed. 29 deferred |
+| [Controls at the side or below the drawing](2026-12/27/two-modes/plan.md) | Two modes, chosen by the window |
+| [The new editor replaces the old one](2026-12/26/replace-classic/plan.md) | Both sites switched, the classic editor under `/classic/` |
+| [A new editor beside the old one](2026-12/26/new-editor/plan.md) | Built in one day after three mock-ups |
