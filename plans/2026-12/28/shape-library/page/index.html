@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Shape library preselection</title>
+<meta name="claude:search" content="A picture wall of candidate designs for the shape library of a Voronoi pattern editor. Each has a reference, a title, a short story and an idea for use, with Keep and Drop buttons, a note field, and a large view to try gap and roundness. Also known as a design shortlist or voting page.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@400;500;700&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#15181b);--ink:light-dark(#17201f,#eef1ee);--soft:light-dark(#56625f,#a9b4b0);--line:light-dark(#d9dedb,#343b3f);--paper:light-dark(#eef0ea,#dfe3dc);--keep:light-dark(#0b6b57,#4fd0ae);--drop:light-dark(#b3341f,#ff8f78);--on:light-dark(#fff,#10211c)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Familjen Grotesk",system-ui,sans-serif;overflow-x:clip}
+main,header,footer{max-width:1320px;margin:auto;padding-inline:max(16px,3vw)}
+h1{font-size:clamp(32px,5vw,50px);line-height:1.05;margin:32px 0 10px;letter-spacing:-.02em;text-wrap:balance}
+h2{font-size:28px;line-height:1.1;margin:44px 0 16px}h3{font-size:20px;line-height:1.2;margin:0}
+p{margin:0 0 10px;max-width:68ch}a{color:inherit;text-underline-offset:3px}
+button,.btn{font:500 16px/1 inherit;font-family:inherit;min-height:44px;padding:0 16px;border:1.5px solid var(--line);border-radius:8px;background:none;color:var(--ink);cursor:pointer;display:inline-flex;align-items:center;justify-content:center;text-decoration:none}
+button:hover,.btn:hover{border-color:var(--ink)}:focus-visible{outline:3px solid var(--keep);outline-offset:2px}
+#bar{position:sticky;top:0;z-index:2;background:var(--bg);border-bottom:1px solid var(--line)}
+#bar>div{max-width:1320px;margin:auto;padding:8px max(16px,3vw);display:flex;gap:8px;align-items:center;overflow-x:auto}
+#bar button{flex:none;white-space:nowrap}#bar [aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+#saved{margin-left:auto;font-size:14px;color:var(--soft);white-space:nowrap;padding-left:12px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,290px),1fr));gap:36px 24px}
+article{scroll-margin-top:72px;display:flex;flex-direction:column;gap:8px}
+.pic{background:var(--paper);border:0;border-radius:10px;padding:18px;height:290px;width:100%;position:relative}
+.pic img{width:100%;height:100%;object-fit:contain;display:block}
+article .t{display:flex;gap:10px;align-items:baseline;margin-top:4px}.ref{font-weight:500;color:var(--soft);font-variant-numeric:tabular-nums}
+article p{margin:0;font-size:15.5px}article .use{font-weight:500}.how{color:var(--soft)}
+.vote{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:auto;padding-top:6px}
+.vote [aria-pressed=true][data-v=keep]{background:var(--keep);border-color:var(--keep);color:var(--on)}.vote [aria-pressed=true][data-v=drop]{background:var(--drop);border-color:var(--drop);color:var(--on)}
+article[data-v=drop] .pic img{opacity:.28}.mynote{border-left:0;font-style:italic}
+[hidden]{display:none!important}
+dialog{border:0;padding:0;width:min(1040px,100vw);max-width:100vw;max-height:100dvh;background:var(--bg);color:var(--ink);border-radius:12px}dialog::backdrop{background:#000a}
+#in{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr)}#big{background:var(--paper);padding:20px;display:grid;place-items:center}#big svg{width:100%;height:min(66vh,560px);display:block}
+#side{padding:20px;display:grid;gap:14px;align-content:start}#side p{margin:0}
+.seg{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}.seg [aria-pressed=true]{background:var(--ink);color:var(--bg)}
+label{display:grid;gap:4px;font-weight:500}input[type=range]{width:100%;height:32px;accent-color:var(--keep)}textarea{font:16px/1.4 inherit;font-family:inherit;width:100%;border:1.5px solid var(--line);border-radius:8px;background:none;color:var(--ink);padding:10px;min-height:72px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:20px 36px}.two h3{margin-bottom:6px}
+#mock{background:light-dark(#e8eef3,#1d2830);border-radius:12px;padding:22px;max-width:430px;color:light-dark(#17242b,#e5edf1)}
+#mock b{display:block;margin-bottom:10px}.lib{border:2px solid light-dark(#1b5e8c,#79b8e6);border-radius:10px;padding:12px;background:light-dark(#fff,#12191e);margin-block:12px}.lib div{display:grid;grid-template-columns:repeat(6,1fr);gap:6px}.lib div span{background:#eef0ea;border-radius:6px;padding:4px;height:50px}.lib img{width:100%;height:100%;object-fit:contain}.lib p{margin:10px 0 0;font-weight:700}
+.shapes{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}.shapes i{font-style:normal;border:1px solid light-dark(#a9b6bb,#4b5a63);border-radius:6px;text-align:center;padding:10px 2px;font-size:14px}.imp{border-style:dashed!important}
+footer{padding-block:20px 60px}
+@media(max-width:760px){#in{grid-template-columns:minmax(0,1fr)}#big svg{height:42vh}dialog{border-radius:0;height:100dvh}.pic{height:260px}}
+</style></head><body>
+<header><h1>Which shapes go into the library?</h1>
+<p>Here are 36 candidates: the butterfly from your project page and 35 new drawings, none of them copied. Choose Keep or Drop under each. Tap a picture to see it large, change its look, open it in the editor or leave a note.</p></header>
+<nav id="bar" aria-label="Show"><div><span id="filters" style="display:contents"></span><span id="saved" role="status"></span></div></nav>
+<main id="wall"></main>
+<main>
+<h2>What impresses people, and why</h2>
+<div class="two">
+<div><h3>Soft curves</h3><p>In <a href="https://www.ncbi.nlm.nih.gov/pmc/articles/PMC4975689/">four experiments with abstract shapes</a>, people were drawn to curved ones for their own sake. So round cells are the better start than sharp ones.</p></div>
+<div><h3>Mirror symmetry</h3><p>A <a href="https://peerj.com/articles/7078">study of shapes, faces, flowers and landscapes</a> found that people prefer symmetry in shapes and faces, but not in landscapes. So the animals seen from the front are mirrored, and the free patterns are not.</p></div>
+<div><h3>Rich, but not too rich</h3><p>In <a href="https://www.sussex.ac.uk/research/full-news-list?id=71802">tests with fractal patterns</a>, people looked longest at the most complex ones but liked the middle best. Most designs here have 100 to 300 cells.</p></div>
+<div><h3>A pattern that belongs there</h3><p>The cells of a <a href="https://seas.harvard.edu/news/lord-wings">dragonfly wing</a>, a turtle shell or a sunflower are part of the thing itself. That is my own strongest impression from drawing these.</p></div>
+<div><h3>Light, use and gifts</h3><p>On <a href="https://makerworld.com/en/more-models/Voronoi-3d-print-model-download">MakerWorld</a>, animals, cars, vases, lamps and a hand fan stand out. The highest counters belong to film and game characters. Those are protected, so they are not here.</p></div>
+<div><h3>The settings that matter most</h3><p>Small cells along the outline and large ones inside, a thin gap of about 1% of the width, round corners, and one strong colour on a dark frame.</p></div>
+</div>
+<h2>How it could look in the editor</h2>
+<div class="two"><div id="mock"><b>Outline</b><div class="shapes"><i>Box</i><i>Round</i><i>Arch</i><i>Leaf</i></div><div class="lib"><div id="minis"></div><p>Shape library, <span id="n">36</span> designs</p></div><div class="shapes" style="grid-template-columns:1fr"><i class="imp">Import</i></div></div>
+<div><p>One wide button between the simple shapes and Import, with six small pictures that change from visit to visit. It opens a window like the wall above.</p><p>A click loads the whole design: outline, cells, gaps and colours. Undo brings the old one back.</p><p>One thing needs work in the editor. The spiral, the rings and the rows are lost today when someone moves Evenness or asks for a new pattern. They should become a choice of their own, called Arrangement.</p></div></div>
+</main>
+<footer><button id="copy">Copy my choices as text</button></footer>
+<dialog id="dlg" aria-labelledby="dt"><div id="in"><div id="big"></div><div id="side"><div class="top"><h3 id="dt"></h3><button id="close">Close</button></div><div class="seg" id="look" role="group" aria-label="Look"><button data-l="pieces">Pieces</button><button data-l="frame">Frame</button><button data-l="lines">Lines</button></div><label for="gap">Gap <input type="range" id="gap" min="0.3" max="8" step="0.1"></label><label for="round">Roundness <input type="range" id="round" min="0" max="100"></label><p id="opt"></p><a class="btn" id="open" target="_blank" rel="noopener">Open in the editor</a><div class="vote" id="dv"><button data-v="keep">Keep</button><button data-v="drop">Drop</button></div><label for="note">Note, such as “bigger eyes”<textarea id="note" maxlength="600"></textarea></label></div></div></dialog>
+<script type="module">
+import { GROUPS, LIST } from './list.js';
+const $ = (i) => document.getElementById(i), picks = {}, KEY = 'library-picks';
+let show = 'all', cur = null, designs = null, eng = null, d = null, db = null, ready = false;
+try { Object.assign(picks, JSON.parse(localStorage.getItem(KEY) || '{}')); } catch {}
+$('wall').innerHTML = GROUPS.map((g, i) => `<section><h2>${g}</h2><div class="grid">${LIST.filter((x) => x.group === i).map((x) => `<article id="${x.ref}"><button class="pic" data-open="${x.ref}" aria-label="Show ${x.title} large"><img loading="lazy" src="pics/${x.ref}.svg" alt="${x.title} filled with cells"></button><div class="t"><h3>${x.title}</h3><span class="ref">${x.ref}</span></div><p class="use">${x.use}</p><p>${x.story}</p><p class="how">${x.trick} ${x.cells} cells, ${x.w} × ${x.h} mm.</p><p class="mynote" hidden></p><div class="vote"><button data-v="keep">Keep</button><button data-v="drop">Drop</button></div></article>`).join('')}</div></section>`).join('');
+$('minis').innerHTML = ['A01', 'P01', 'A03', 'I02', 'H08', 'A10'].map((r) => `<span><img src="pics/${r}.svg" alt=""></span>`).join(''); $('n').textContent = LIST.length;
+const FIL = [['all', 'All'], ['open', 'Undecided'], ['keep', 'Keep'], ['drop', 'Drop']];
+const paint = () => {
+  const c = { all: LIST.length, open: 0, keep: 0, drop: 0 };
+  for (const x of LIST) {
+    const p = picks[x.ref] || {}, el = $(x.ref), v = p.v || ''; c[v || 'open']++; el.dataset.v = v; el.hidden = show !== 'all' && (v || 'open') !== show;
+    el.querySelectorAll('[data-v]').forEach((b) => b.setAttribute('aria-pressed', b.dataset.v === v)); const n = el.querySelector('.mynote'); n.hidden = !p.note; n.textContent = p.note ? 'Your note: ' + p.note : '';
+  }
+  document.querySelectorAll('#wall section').forEach((s) => { s.hidden = !s.querySelector('article:not([hidden])'); });
+  if (!$('filters').children.length) $('filters').innerHTML = FIL.map(([k]) => `<button data-f="${k}" id="f-${k}"></button>`).join('');
+  for (const [k, t] of FIL) { $('f-' + k).textContent = `${t} ${c[k]}`; $('f-' + k).setAttribute('aria-pressed', show === k); }
+  if (cur) $('dv').querySelectorAll('button').forEach((b) => b.setAttribute('aria-pressed', b.dataset.v === (picks[cur.ref]?.v || '')));
+};
+const say = (t) => { $('saved').textContent = t; }, busy = {}, dirty = new Set();
+const push = async (ref) => { // one write at a time for each design; the last state wins
+  if (!db || !ready) { dirty.add(ref); return; } if (busy[ref]) { dirty.add(ref); return; } busy[ref] = true; dirty.delete(ref);
+  try { const p = picks[ref] || {}; await db.doc('picks/' + ref).set({ v: p.v || '', note: p.note || '', title: LIST.find((x) => x.ref === ref).title }); say('Saved'); } catch { dirty.add(ref); say('Not saved, only in this browser'); busy[ref] = false; return; }
+  busy[ref] = false; if (dirty.has(ref)) push(ref);
+};
+const set = (ref, patch) => { picks[ref] = { ...picks[ref], ...patch }; try { localStorage.setItem(KEY, JSON.stringify(picks)); } catch {} paint(); push(ref); };
+const vote = (ref, v) => set(ref, { v: picks[ref]?.v === v ? '' : v });
+const draw = () => {
+  const o = eng.work(d), f = o.region.map((r) => eng.ringPath(r)).join(''), P = (x) => x.paths.map((p) => eng.toPath(p)).join('');
+  $('big').innerHTML = `<svg viewBox="-2 -2 ${d.w + 4} ${d.h + 4}" role="img" aria-label="${cur.title}">` + (d.look === 'lines' ? `<path fill="none" stroke="#17201f" stroke-width="${d.w / 350}" d="${f}${o.lines.map(([a, b]) => `M${a}L${b}`).join('')}"/>` : `<path fill="${eng.frameColour(d)}" fill-rule="evenodd" d="${f}${d.look === 'frame' ? o.cells.map(P).join('') : ''}"/>` + (d.look === 'frame' ? '' : o.cells.map((c) => `<path fill="${eng.colour(d)(c.i)}" fill-rule="evenodd" d="${P(c)}"/>`).join(''))) + '</svg>';
+  $('look').querySelectorAll('button').forEach((b) => b.setAttribute('aria-pressed', b.dataset.l === d.look));
+  const raw = { ...designs[cur.ref], look: d.look, gap: d.gap, round: d.round };
+  $('open').href = 'https://voronoi-editor.web.app/#d=' + btoa(String.fromCharCode(...new TextEncoder().encode(JSON.stringify(raw)))).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+};
+const open = async (ref) => {
+  cur = LIST.find((x) => x.ref === ref); $('dt').textContent = `${cur.title}, ${ref}`; $('opt').textContent = 'It could get its own settings: ' + cur.options[0].toLowerCase() + cur.options.slice(1) + '.'; $('note').value = picks[ref]?.note || ''; $('big').innerHTML = `<img src="pics/${ref}.svg" alt="" style="max-width:100%;max-height:60vh">`; paint(); $('dlg').showModal();
+  try { if (!eng) { const [a, b, j] = await Promise.all([import('./app/design.js'), import('./engine/index.js'), fetch('designs.json').then((r) => r.json())]); designs = j; eng = { ...b, ...a }; } if (cur.ref !== ref) return; d = eng.check(designs[ref]); $('gap').max = Math.max(3, +(d.w / 25).toFixed(1)); $('gap').value = d.gap; $('round').value = d.round; draw(); } catch (e) { console.error(e); }
+};
+addEventListener('click', (e) => {
+  const b = e.target.closest('button'); if (!b) return;
+  if (b.dataset.open) open(b.dataset.open); else if (b.dataset.f) { show = b.dataset.f; paint(); } else if (b.dataset.l && d) { d = { ...d, look: b.dataset.l }; draw(); }
+  else if (b.dataset.v) vote(b.closest('article')?.id || cur.ref, b.dataset.v); else if (b.id === 'close') $('dlg').close();
+});
+for (const k of ['gap', 'round']) $(k).addEventListener('input', () => { if (d) { d = { ...d, [k]: +$(k).value }; draw(); } });
+let noteT; $('note').addEventListener('input', () => { const r = cur.ref, v = $('note').value; clearTimeout(noteT); noteT = setTimeout(() => set(r, { note: v }), 500); }); $('note').addEventListener('change', () => { clearTimeout(noteT); set(cur.ref, { note: $('note').value }); });
+$('dlg').addEventListener('click', (e) => { if (e.target === $('dlg')) $('dlg').close(); }); $('dlg').addEventListener('close', () => { cur = d = null; });
+$('copy').addEventListener('click', async () => { const line = (v) => LIST.filter((x) => (picks[x.ref]?.v || '') === v).map((x) => `${x.ref} ${x.title}${picks[x.ref]?.note ? ' (' + picks[x.ref].note + ')' : ''}`).join(', ') || 'none'; try { await navigator.clipboard.writeText(`Keep: ${line('keep')}\nDrop: ${line('drop')}\nUndecided: ${line('')}`); $('copy').textContent = 'Copied'; } catch { $('copy').textContent = 'The browser did not allow copying'; } });
+paint();
+db = await (window.claude?.use?.('db') ?? null);
+if (!db) say('Saved in this browser only'); else db.collection('picks').onSnapshot((s) => {
+  if (s.metadata?.fromCache) return; const seen = new Set();
+  for (const x of s.docs) { const v = x.data(); seen.add(x.id); if (!dirty.has(x.id) && !busy[x.id]) picks[x.id] = { v: ['keep', 'drop'].includes(v.v) ? v.v : '', note: String(v.note || '') }; }
+  if (!ready) { ready = true; for (const r of dirty) push(r); for (const r in picks) if (!seen.has(r) && LIST.some((x) => x.ref === r) && (picks[r].v || picks[r].note)) push(r); }
+  paint(); if (!$('saved').textContent) say('Choices are saved');
+}, () => say('Saved in this browser only'));
+</script></body></html>

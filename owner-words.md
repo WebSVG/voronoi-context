@@ -209,3 +209,10 @@ On the Google indexing, and on putting the larger icon file and the licence file
 On the plan for cell colours in links, on 28 December 2026:
 
 > compression is ok, good idea, but it still competes with future server storage and key value links. Colors is good, but it's a rabbit hole, picking single color of each cell is tedious and I need to think of smarter color management, now its just randomize.
+
+On a library of shapes, 28 December 2026:
+
+> I have an idea, see what we did here https://homesmartmesh.github.io/projects/voronoi/
+> What do you think if in the Outline and before import, we offer a library of marvelous different shapes and options, like the batterfly and many others. For that pelase scroll the internet and make a deep thought about what impresses people in modern design, what do people do and why ? and which shapes, and then which parametrization can be most impressive.
+> The library should be something quite visible, e.g. show icons that explain that people will expect many designs, and when clicking on it, it could ope na popup with a screen full of designs and we can scroll and select, like at least 20 to start with.
+> I also would like to go through a preselection of what is to keep or what is to drop, so if they could have a reference or title each to ease management ? What do you think, please take time and tokens to invest in this to have a small story behind each deisgn, we could even have title a sentence description, e.g. of iedas what one can do with it
