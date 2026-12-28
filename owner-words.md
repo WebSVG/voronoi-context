@@ -205,3 +205,7 @@ On the three open questions, with a picture of Search Console. 1 is the indexing
 On the Google indexing, and on putting the larger icon file and the licence file on Firebase:
 
 > quota already exceeded again, will try tomorrow, so you can do any needed update
+
+On the plan for cell colours in links, on 28 December 2026:
+
+> compression is ok, good idea, but it still competes with future server storage and key value links. Colors is good, but it's a rabbit hole, picking single color of each cell is tedious and I need to think of smarter color management, now its just randomize.
