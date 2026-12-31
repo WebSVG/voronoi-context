@@ -2,6 +2,7 @@
 
 | Plan | Result |
 | --- | --- |
+| [The project page shows 3D and a gallery](2026-12/31/project-page/plan.md) | [Online](https://homesmartmesh.github.io/projects/voronoi/) since 31 December 2026: a slider into 3D, three concept sketches and 30 examples. New ones are one entry each |
 | [Where the gallery lives](2026-12/31/gallery-place/plan.md) | "Choose by picture", the first section with three full pages, online on both sites as `d479131` |
 | [Patterns for the cells, and frame against pieces](2026-12/31/cell-patterns/plan.md) | 13 patterns, "Both", only what is in the file on the drawing, new cells for a new outline, online on both sites |
 | [One button to reset everything](2026-12/31/reset-all/plan.md) | **Reset all** under Outline, online on both sites |

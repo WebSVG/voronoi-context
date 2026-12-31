@@ -17,16 +17,16 @@ Asked by the owner on 31 December 2026, see [owner-words.md](../../../../owner-w
 
 | Decision | State |
 | --- | --- |
-| Preview first, then the public page | Told to the owner, waits for the OK |
+| Preview first, then the public page | Done. The owner agreed on 31 December 2026 |
 | Drawn pictures say so, photos carry a mark | Claude's choice, because nothing from the new editor was printed yet |
 | 3D links go to the GitHub copy | Necessary until voronoi-editor.web.app has 3D. Then the links change |
 
 ## Where the work is
 
-Repository HomeSmartMesh/homesmartmesh.github.io, branch `voronoi-3d-page`. How to add an example is in its `docs/gallery.md`.
+Repository HomeSmartMesh/homesmartmesh.github.io, branch `main`. How to add an example is in its `docs/gallery.md`.
 
 ## Exit checks
 
 - [x] The owner has a preview for the phone.
-- [ ] The owner agrees, and the branch is in `main`.
-- [ ] The public page was checked after that.
+- [x] The owner agrees, and the branch is in `main`.
+- [x] The public page was checked after that.

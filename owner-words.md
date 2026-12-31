@@ -383,3 +383,7 @@ On the project page of the website, 31 December 2026:
 After the preview of the project page, 31 December 2026:
 
 > in the page preview, the gallery is not showing right proportions, long vertical pictures show only the top
+
+On putting the project page online, 31 December 2026:
+
+> it can go public if the slideshow full pictures is fixed

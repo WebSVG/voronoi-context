@@ -2,7 +2,6 @@
 
 | Plan | Waits for | Next action |
 | --- | --- | --- |
-| [The project page shows 3D and a gallery](2026-12/31/project-page/plan.md) | Owner | Look at the [preview](https://claude.ai/artifact/KCfBG98BuTWHkRs9BoozWT) and say if it may go online. Photos of real pieces are welcome |
 | [Ready designs in more colours](2026-12/31/butterfly-colours/plan.md) | Owner | Test it on the GitHub copy |
 | [Ready designs in 3D, and free combinations](2026-12/31/ready-3d/plan.md) | Owner | Try all parts on the [GitHub copy](https://websvg.github.io/voronoi/3d/) |
 | [A clearer 2D and 3D button](2026-12/31/switch-2d-3d/plan.md) | Owner | A is built. Try it on the GitHub copy, then close this plan |
