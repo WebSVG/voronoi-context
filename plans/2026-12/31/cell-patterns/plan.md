@@ -61,14 +61,14 @@ By the owner on 31 December 2026, unless it says otherwise.
 | Frame and pieces | A clean surface without a shadow, that shows what you get. Only cells get colour, the frame stays in contrast to the background. Built as way 1, with **Both** |
 | A new outline | Places new cells instead of only cutting the old ones |
 | Library | Shapes, patterns and ready designs, without confusing people |
-| Menu | A section of its own for patterns, and choosing apart from the classic controls. The place is open in [its own plan](../gallery-place/plan.md) |
+| Menu | A section of its own for patterns, and choosing apart from the classic controls. The place is in [its own plan](../gallery-place/plan.md) |
 
 By Claude, open to change: up to six colours in a palette, a frame colour that follows the light or dark theme until one is picked, and cell centres hidden when a pattern is put on.
 
 ## Next
 
 1. The owner tests the GitHub copy and says if it can go on voronoi-editor.web.app.
-2. The colours sit in Make until the place of the gallery is chosen.
+2. The colours sit in Make for now.
 
 ## Exit checks
 

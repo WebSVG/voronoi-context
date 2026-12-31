@@ -14,7 +14,7 @@ The owner wants a new section at the top of the panel, before Size, with Pattern
 | --- | --- | --- | --- | --- |
 | 1 | Three rows | A wall of cards with all texts. One tap takes the card and closes | Fastest | No large picture before taking it |
 | 2 | Three tiles, lower | One large picture with its text and a button, small pictures beside or below | Best look at one item | Texts only one at a time, one more tap |
-| 3 (recommended) | Three rows, folded to one line after use | Your design stays in sight, cards with texts beside or below. Each tap changes it. Tabs to go on to the next kind, then Done or Cancel | Shape and pattern can be mixed in one visit, and it takes no space later | Two more buttons. The cards get less room on a phone |
+| 3 | Three rows, folded to one line after use | Your design stays in sight, cards with texts beside or below. Each tap changes it. Tabs to go on to the next kind, then Done or Cancel | Shape and pattern can be mixed in one visit, and it takes no space later | Two more buttons. The cards get less room on a phone |
 
 In all three:
 
@@ -38,16 +38,20 @@ Not chosen, but they led to the proposal above. [Gallery place concepts](https:/
 | --- | --- |
 | Gallery apart from the classic sections | Closed, by the owner on 31 December 2026 |
 | Place: a section at the top of the panel, with full-screen pages that adapt | Proposed by the owner on 31 December 2026 |
-| Which of the three versions | Open, on the page |
-| Where the colours of a pattern go | Open, after the version |
+| Page | Closed, by the owner: the wall of cards of idea 1. No side or larger preview, because it makes the examples smaller |
+| Small pictures in the section | Closed, by the owner: 3 or 4 for each. Patterns as plain squares, shapes without a pattern |
+| Small pictures of Ready designs | Real designs, as before. By Claude, open to change |
+| Only cells, only colours | Closed, by the owner: they stay |
+| Folding the section after use | Not asked for, so it folds only by a click on its title, as every section |
+| Where the colours of a pattern go | Open. They sit in Make |
 
 ## Next
 
-Build the chosen version in `../voronoi`: `app/library.js`, `app/sections.js`, `app/main.js`, `app/style.css`, `app/tour.js`, `app/guide.html`.
+The owner tests the GitHub copy and says if it can go on voronoi-editor.web.app.
 
 ## Exit checks
 
-- [ ] The owner has chosen.
-- [ ] Shapes, patterns and ready designs are no longer opened from a classic section, and the page fills the screen.
-- [ ] It works on phone and computer sizes, with controls at the side and below.
+- [x] The owner has chosen.
+- [x] Shapes, patterns and ready designs are no longer opened from a classic section, and the page fills the screen.
+- [x] It works on phone and computer sizes, with controls at the side and below.
 - [ ] The owner has tested it on the GitHub copy.

@@ -278,3 +278,8 @@ On a section of its own for patterns, 31 December 2026:
 After the page with three places for the gallery, 31 December 2026:
 
 > I get it, great work, it help me make my mind. shapes and designs should be shown full screen with descriptions of use cases, everything. How about a new section on top, like size, outline,.. but on too that has these 3 Pattern, shape, ready designs,... with one line teaser for each, clicking on it opens a full poup page to comfortably select, and it adapts to what you have, e.g. patterns all resamples cells on your current outline, and shape resamples seeds using your pattern... as these are transitional do not need to take space all the time, what do you think ? can mock 3 versions based on that proposal ?
+
+After trying the three versions of the section at the top, 31 December 2026:
+
+> definitely no side preview, that makes examples smaller who are supposed to reflect what we see, so no need for temporary bigger duplocate.
+> in the tools section, I like the previous designs where we tease with multiples, exactly what we showed before. I the patterns, we can allow in the small tools secfion not to replocate the shape but leave squred previews of 3 or 4 best patterns, shapes also 3 or 4 without pattern in them, then opening the full view shows result on our pattern, I like the color only, cells only, that is excellent

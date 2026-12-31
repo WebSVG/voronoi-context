@@ -51,11 +51,14 @@ Working assumption, not confirmed: when a choice must favour one audience, maker
 
 ## Outline and shape library
 
-- Order: the four simple outlines, the **Gallery**, then Import and **Reset all**. Reset all brings back the first outline and all first settings, only the unit stays. Undo brings the design back. The Gallery button is wide and shows six small designs, others on each visit, so that people expect many.
-- **Gallery** is one window with three tabs, and each says what it changes. Shapes change the outline, patterns the cells and their colours, ready designs everything. Its button under Outline is a temporary place, see [the plan](../plans/2026-12/31/gallery-place/plan.md).
+- **Choose by picture** is the first section, before Size, apart from the classic controls. It has three buttons: Pattern (cells and colours), Shape (the outline) and Ready designs (everything). Each has a teaser of one line and four small pictures, others on each visit, so that people expect many. Patterns are shown there as plain squares and shapes without a pattern. Narrow controls show three.
+- Each button opens a page over the whole screen: a wall of cards with a picture, a use and a description. **No side or larger preview,** because it makes the examples smaller. One click takes a card and closes the page.
+- The pictures show the result on the user's design: each pattern on the current outline, each shape with the current cells placed anew. Ready designs can't, because they bring their own, and the page says so.
+- A pattern can be taken as cells and colours, only cells, or only colours.
+- The section Outline has the four simple outlines, then Import and **Reset all**. Reset all brings back the first outline and all first settings, only the unit stays. Undo brings the design back. Import is on the page Shape too.
 - **A new outline gets new cells.** They are placed again and not only cut. A pattern stays on and is placed again too.
 - **Patterns** use real cell shapes and don't use cells as pixels. They never change outline or size. One thing places the cells at a time: a pattern, Follow the outline, or Smaller cells at.
-- The tab Ready designs shows all designs in four groups, each with a title, an idea for use and a short story. A click loads the whole design, and Undo brings the old one back.
+- The page Ready designs shows all designs in four groups, each with a title, an idea for use and a short story. A click loads the whole design, and Undo brings the old one back.
 - Only designs where the cells add something: they match the outline or have an order of their own. No small regular cells that are only placed, and nothing too edgy. Six designs are there in two versions.
 - Each design has a reference that never changes, because links use it.
 

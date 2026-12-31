@@ -2,10 +2,13 @@ Status: Open
 
 # State
 
-31 December 2026, by Claude: mock-ups only. The editor `a3ab78a` has the gallery window under Outline and was not changed.
+31 December 2026, by Claude: built as `992dcb8` and online on the GitHub copy. Firebase still has `c5c858b`.
 
-- `top/` holds the three versions of the section at the top. `node top/build.mjs <voronoi> <new folder>` makes a copy of the editor with them in it. Serve that folder to see it.
-- Tried in headless Chrome at 1366 × 820, 1000 × 900 (dark, controls below) and 390 × 844: every page draws all its pictures (13, 29, 36). Taking a pattern, a shape, mixing both in one visit and Undo work. No errors, no sideways scroll.
-- The private page was looked at in the Claude app on the computer, and loads. Data files there must be fetched relative to the page: `import.meta.url` left it empty.
-- Not tested: a real phone, Safari, Firefox. Saving the choice in the database was not tried. Saving files, the link and the guide are off in the mock-up.
-- `source/place.mjs` and `page/` are the first three places, as pictures.
+- First section **Choose by picture** and its three pages: `app/library.js`, with `app/icons.js`, `app/sections.js`, `app/main.js` and `app/style.css` in `../voronoi`. The Gallery button under Outline is gone. The guides are updated.
+- Headless Chrome at 1366 × 820, 980 × 700, 1000 × 1000 (dark, controls below), 390 × 844 and 844 × 390: all pictures on the three pages, taking a shape, a pattern, only its colours, only its cells, a ready design, Undo, Reset all and the guide. No errors, no sideways scroll. The 37 automatic tests pass.
+- Not tested: a real phone, Safari, Firefox, and choosing a file with Import on the page Shape.
+
+The mock-ups that led to it:
+
+- `top/` holds the three versions of the section. `node top/build.mjs <voronoi> <new folder>` makes a copy of the editor with them in it. It fits the editor `a3ab78a`. In a private page on claude.ai, data files must be fetched relative to the page, `import.meta.url` left it empty.
+- `source/place.mjs` and `page/` are the first three places, as pictures. They also fit `a3ab78a`.
