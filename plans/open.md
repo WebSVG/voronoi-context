@@ -3,7 +3,7 @@
 | Plan | Waits for | Next action |
 | --- | --- | --- |
 | [Going 3D: height, skin and foam](2026-12/31/going-3d/plan.md) | Owner | Choose on the page: which of the 20 ideas, where 3D lives, what comes first |
-| [Where the gallery lives](2026-12/31/gallery-place/plan.md) | Owner | Choose on the page: bar, switch between Choose and Adjust, or strip |
+| [Where the gallery lives](2026-12/31/gallery-place/plan.md) | Owner | Try the three working mock-ups of the section "Choose by picture" and pick one |
 | [Patterns for the cells, and frame against pieces](2026-12/31/cell-patterns/plan.md) | Owner | Test on the GitHub copy, then say if it can go on voronoi-editor.web.app |
 | [One button to reset everything](2026-12/31/reset-all/plan.md) | Owner | Test it on the GitHub copy, then say if it can go on voronoi-editor.web.app |
 | [Better results in Google](2026-12/27/google-results/plan.md) | Owner | Submit `sitemap.xml` under Sitemaps in Search Console, then request indexing for the guide |

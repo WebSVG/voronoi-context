@@ -274,3 +274,7 @@ After choosing patterns on the concepts page, 31 December 2026:
 On a section of its own for patterns, 31 December 2026:
 
 > yes new pattern section, thanks, but now we have to think on outlines, patterns, and ready designs, maybe somehow dissociated from classical controls, e.g. not in same sections
+
+After the page with three places for the gallery, 31 December 2026:
+
+> I get it, great work, it help me make my mind. shapes and designs should be shown full screen with descriptions of use cases, everything. How about a new section on top, like size, outline,.. but on too that has these 3 Pattern, shape, ready designs,... with one line teaser for each, clicking on it opens a full poup page to comfortably select, and it adapts to what you have, e.g. patterns all resamples cells on your current outline, and shape resamples seeds using your pattern... as these are transitional do not need to take space all the time, what do you think ? can mock 3 versions based on that proposal ?
