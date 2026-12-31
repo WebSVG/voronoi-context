@@ -19,7 +19,7 @@ Asked by the owner on 31 December 2026, see [owner-words.md](../../../../owner-w
 | --- | --- |
 | Preview first, then the public page | Done. The owner agreed on 31 December 2026 |
 | Drawn pictures say so, photos carry a mark | Claude's choice, because nothing from the new editor was printed yet |
-| 3D links go to the GitHub copy | Necessary until voronoi-editor.web.app has 3D. Then the links change |
+| 3D links go to voronoi-editor.web.app | Decided by the owner, once that site had 3D |
 
 ## Where the work is
 
