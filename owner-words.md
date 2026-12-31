@@ -345,3 +345,14 @@ On native Rust and WebAssembly, 31 December 2026:
 > let's stop efforts on variations native rust and server local wasm, I think rust wasm have very good safe transition, you can still test in native rust if you want, also rust and wasm not sure if more acceleration options are there like more workers or background worker, I think we can go with one size fits all for now until we feel the need to do otherwise
 
 > yeah one background worker makes total sense
+
+On the switch, the ready designs and combining, 31 December 2026:
+
+> - given the 2d 3d button on top, we do not need change dssign in 2d in sections
+> - the state vs target is difficult, how to desambiguate 2d state vs 2d target, to make it more explicite in the switch button toggle, can you make a mock with 4 different alternative what is show button, switch raised 3d icon, flat 2d any inspiration that can make this more intuitive
+> - awesome, amazing, all 3d ready designs are incredible, please go ahead.
+> now let's think how can we make this combinatoriel, like shape+pattern can be combined that 3d objects can also get the rest reworked with the tool, maybe already yhe case, but that should not be just happening but well thought by design
+
+On the public site, 31 December 2026:
+
+> no hurries with the web.app let's work on the github copy and deploy by end of session, I'll tell you or you can remind me when we progress on 3d, no hurroes to deploy on web app

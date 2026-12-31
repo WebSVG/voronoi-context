@@ -1,0 +1,46 @@
+<style>
+.o{margin:0 0 22px}.o h3{font-size:16px;font-weight:500;margin:0 0 2px;color:var(--text-primary)}.o p{font-size:14px;line-height:1.45;margin:0 0 8px;color:var(--text-secondary)}
+.app{border:1px solid var(--border-stronger);border-radius:8px;overflow:hidden;background:var(--surface-1)}
+.top{display:flex;align-items:center;gap:8px;padding:8px 10px;border-bottom:1px solid var(--border-stronger);flex-wrap:wrap}
+.app button,.fake{font:inherit;font-size:14px;line-height:1;height:36px;padding:0 10px;margin:0;display:inline-flex;align-items:center;gap:6px;border:1px solid var(--border-stronger);border-radius:6px;background:transparent;color:var(--text-primary);cursor:pointer}
+.fake{color:var(--text-muted);cursor:default}.app button:focus-visible{outline:2px solid var(--text-accent);outline-offset:2px}.app svg{display:block;flex:none}
+.pair{display:inline-flex}.pair button:first-child{border-radius:6px 0 0 6px}.pair button:last-child{border-radius:0 6px 6px 0;margin-left:-1px}
+.app button.on{background:var(--text-accent);border-color:var(--text-accent);color:var(--surface-1);font-weight:500}
+.track{width:40px;height:22px;border-radius:11px;border:1px solid var(--border-stronger);position:relative;background:transparent}.track i{position:absolute;top:2px;left:2px;width:16px;height:16px;border-radius:50%;background:var(--text-secondary);transition:left .15s}
+.is3 .track{background:var(--text-accent);border-color:var(--text-accent)}.is3 .track i{left:20px;background:var(--surface-1)}
+.app button.go{border-color:var(--text-accent);color:var(--text-accent);font-weight:500}
+.app .pics{display:inline-flex;gap:6px}.app .pics button{height:44px;padding:0 6px;border-color:transparent}.app .pics button.on{background:transparent;color:var(--text-primary);border:2px solid var(--text-accent)}
+.scene{display:block;width:100%;height:120px}.wall polygon{filter:brightness(.72)}
+</style>
+<h2 class="sr-only" style="position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)">Four working alternatives for the switch between 2D and 3D. Press each one to try it.</h2>
+<div id="list"></div>
+<script>
+{
+const flat = '<svg width="20" height="14" viewBox="0 0 20 14" aria-hidden="true"><path d="M6 1.5H19L14 12.5H1Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>';
+const block = '<svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M6 1.5H19L14 8.5H1Z" fill="currentColor" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M1 8.5V18.5H14V8.5M14 18.5L19 11.5V1.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>';
+const noise = (i, j, k) => { const v = Math.sin(i * 12.9 + j * 78.2 + k * 37.7) * 43758.5; return v - Math.floor(v); };
+const cells = []; const S = 21;
+for (let r = -2; r < 2; r++) for (let q = -4; q < 4; q++) {
+  const cx = (q + (r & 1 ? 0.5 : 0) + 0.5) * S * 1.75, cy = (r + 0.5) * S * 1.5, p = [];
+  for (let k = 0; k < 6; k++) { const a = Math.PI / 3 * k + Math.PI / 6, x = cx + S * Math.cos(a), y = cy + S * Math.sin(a), i = Math.round(x), j = Math.round(y), u = x + (noise(i, j, 1) - 0.5) * 14, v = y + (noise(i, j, 2) - 0.5) * 14; p.push([cx + (u - cx) * 0.88, cy + (v - cy) * 0.88]); }
+  cells.push({ p, h: 6 + 24 * noise(q, r, 3), c: ['c-teal', 'c-blue', 'c-amber'][Math.floor(noise(q, r, 5) * 3)] });
+}
+const pts = (a) => a.map((v) => v.map((n) => n.toFixed(1)).join()).join(' ');
+const scene = (d3) => {
+  if (!d3) return cells.map((c) => `<polygon class="${c.c}" points="${pts(c.p)}"/>`).join('');
+  const to = ([x, y], z) => [x * 0.95 - y * 0.55, y * 0.62 + x * 0.16 - z + 10];
+  return cells.map((c) => ({ ...c, at: Math.max(...c.p.map((v) => to(v, 0)[1])) })).sort((a, b) => a.at - b.at).map((c) => '<g class="wall">' + c.p.map((v, k) => { const w = c.p[(k + 1) % 6]; return `<polygon class="${c.c}" points="${pts([to(v, 0), to(w, 0), to(w, c.h), to(v, c.h)])}"/>`; }).join('') + `</g><polygon class="${c.c}" points="${pts(c.p.map((v) => to(v, c.h)))}"/>`).join('');
+};
+const OPT = [
+  ['A. Two halves, recommended', 'Both are always there, and the filled half is where you are. Works like Turn and Move.', (d) => `<span class="pair" role="group" aria-label="View"><button data-to="0" class="${d ? '' : 'on'}" aria-pressed="${!d}">${flat}2D</button><button data-to="1" class="${d ? 'on' : ''}" aria-pressed="${d}">${block}3D</button></span>`],
+  ['B. 3D on or off', 'One light switch. Off is the flat drawing.', (d) => `<button data-to="x" role="switch" aria-checked="${d}">${d ? block : flat}3D<span class="track"><i></i></span></button>`],
+  ['C. A word for what happens', 'Only the target, but said as an action, with an arrow.', (d) => `<button data-to="x" class="go">${d ? '← ' + flat + 'Back to flat' : block + 'Raise to 3D →'}</button>`],
+  ['D. Two small pictures', 'The same cells, lying flat and raised. A frame marks where you are.', (d) => { const s = (k, b) => `<svg width="50" height="32" viewBox="${b}" aria-hidden="true">${scene(k)}</svg>`; return `<span class="pics" role="group" aria-label="View"><button data-to="0" class="${d ? '' : 'on'}" aria-pressed="${!d}" aria-label="2D">${s(0, '-60 -36 120 74')}</button><button data-to="1" class="${d ? 'on' : ''}" aria-pressed="${d}" aria-label="3D">${s(1, '-62 -44 124 80')}</button></span>`; }]
+];
+const list = document.getElementById('list'), now = [false, true, false, true];
+list.innerHTML = OPT.map(([t, say], i) => `<div class="o"><h3>${t}</h3><p>${say}</p><div class="app" id="app${i}"></div></div>`).join('');
+const draw = (i) => { const d = now[i], e = document.getElementById('app' + i); e.className = 'app' + (d ? ' is3' : ''); e.innerHTML = `<div class="top"><span class="fake">User guide</span>${OPT[i][2](d)}<span class="fake" aria-hidden="true">◐</span></div><svg class="scene" viewBox="-190 -60 380 120" role="img" aria-label="${d ? 'The design in 3D' : 'The design in 2D'}">${scene(d)}</svg>`; };
+now.forEach((_, i) => draw(i));
+list.addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return; const i = +b.closest('.app').id.slice(3), to = b.dataset.to; now[i] = to === 'x' ? !now[i] : to === '1'; draw(i); const all = document.querySelectorAll(`#app${i} button`); (all[to === '1' ? 1 : 0] || all[0]).focus(); });
+}
+</script>

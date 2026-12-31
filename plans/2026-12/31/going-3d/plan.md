@@ -40,7 +40,7 @@ Chosen by the owner: **B, a 3D page beside the editor** at `/3d/`, with a switch
 
 - **Height** takes everything: the same outline, cells, bars and colours. Skin and foam have no outline, so they take only the style.
 - The cells of a height can be changed in 3D as well. The outline is changed in 2D, one click away.
-- Proposed: 3D works on a copy, so the 2D design stays as it was.
+- First built as a copy. Now 2D and 3D are one design, see [how the parts combine](../ready-3d/plan.md#how-the-parts-combine).
 - Both pages have the same address, so the design can be handed over in the browser, without a server.
 
 | 2D editor with the teaser | The same design in 3D |

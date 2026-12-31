@@ -92,15 +92,17 @@ Working assumption, not confirmed: when a choice must favour one audience, maker
 
 ## 3D page, only on the GitHub copy so far
 
-- It takes the design from 2D and works on a copy. The 2D design never changes from there.
-- Raised, skyline, pebbles and facets. Bars are at least 0.6 mm wide, so that every solid is closed.
+- **2D and 3D are two views of one design.** A change in one shows in the other, and undo goes on across both. The design file and the link hold the 3D settings too.
+- **A design is made of parts that combine freely:** shape, pattern, relief, highest place, form, colours. Each is swapped alone and the others stay. The [table of what combines](../plans/2026-12/31/ready-3d/plan.md#how-the-parts-combine) is the rule.
+- Reliefs: raised, blocks, pebbles, facets, hollows. Forms: flat, bowl, dome, arch, fold, wave. Bars are at least 0.6 mm wide, so that every solid is closed.
+- Choosing by picture works as in 2D. Pictures of shapes and patterns are the user's own design in 3D. 20 ready designs, taken whole or only their relief and form.
 - STL in mm, without colours. The page says so, and says when a shape is not closed.
-- **Lift all cells** puts every cell on a straight foot of its own outline, so the solid stays closed. Not for Raised, where the floor does this.
+- **Lift all cells** puts every cell on a straight foot of its own outline, so the solid stays closed. Not for Raised and Hollows.
 - Buttons on the picture: dragging turns or moves the shape, zoom out and in. The mouse wheel and two fingers always zoom. Reset brings the shape back.
 - The 2D editor has a **3D** link beside the user guide. It saves the design first, so 3D always starts from the latest one.
 - All 3D calculation is in Rust and runs as WebAssembly in one background worker. No server, and the same version for everyone.
 - The top bar is that of the 2D editor: every shared button has the same place and size. Front, Side and Top stand where 2D has Move, Add and Remove.
-- Undo and redo, one step for each pull of a slider. A guide in six steps. The controls are beside or below, and 2D and 3D share that choice.
+- Undo and redo, one step for each pull of a slider. A guide in eight steps. The controls are beside or below, and 2D and 3D share that choice.
 
 ## Compared with the classic editor
 
