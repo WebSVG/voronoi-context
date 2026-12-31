@@ -2,6 +2,9 @@
 
 | Plan | Result |
 | --- | --- |
+| [Where the gallery lives](2026-12/31/gallery-place/plan.md) | "Choose by picture", the first section with three full pages, online on both sites as `d479131` |
+| [Patterns for the cells, and frame against pieces](2026-12/31/cell-patterns/plan.md) | 13 patterns, "Both", only what is in the file on the drawing, new cells for a new outline, online on both sites |
+| [One button to reset everything](2026-12/31/reset-all/plan.md) | **Reset all** under Outline, online on both sites |
 | [A library of shapes](2026-12/28/shape-library/plan.md) | 36 designs and "Follow the outline", online on both sites as `91fcb6f` |
 | [A licence file for the editor](2026-12/28/licence-file/plan.md) | MIT, shown by GitHub, `653c092` |
 | [Plans in their own folders](2026-12/28/plans-workflow/plan.md) | This structure, taken from the owner's other repositories |

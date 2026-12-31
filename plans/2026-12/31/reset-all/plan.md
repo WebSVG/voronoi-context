@@ -18,5 +18,5 @@ Paths in `../voronoi`: `app/sections.js`, `app/main.js`, `app/style.css`, `app/t
 
 - [x] After a library design with other settings, one click gives the same design as a first visit.
 - [x] Undo brings the design back.
-- [ ] The owner has tested it on the GitHub copy.
-- [ ] Online on voronoi-editor.web.app, after the owner's OK.
+- [x] The owner has tested it on the GitHub copy.
+- [x] Online on voronoi-editor.web.app, after the owner's OK.

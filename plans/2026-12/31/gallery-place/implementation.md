@@ -1,11 +1,12 @@
-Status: Open
+Status: Closed
 
 # State
 
-31 December 2026, by Claude: built as `992dcb8` and online on the GitHub copy. Firebase still has `c5c858b`.
+31 December 2026, by Claude: built as `992dcb8`. Online on both sites as `d479131`, after the owner's OK.
 
 - First section **Choose by picture** and its three pages: `app/library.js`, with `app/icons.js`, `app/sections.js`, `app/main.js` and `app/style.css` in `../voronoi`. The Gallery button under Outline is gone. The guides are updated.
 - Headless Chrome at 1366 × 820, 980 × 700, 1000 × 1000 (dark, controls below), 390 × 844 and 844 × 390: all pictures on the three pages, taking a shape, a pattern, only its colours, only its cells, a ready design, Undo, Reset all and the guide. No errors, no sideways scroll. The 37 automatic tests pass.
+- After the upload to voronoi-editor.web.app the same checks passed there. 149 files are the same as the local ones, `/.git/config` gives 404.
 - Not tested: a real phone, Safari, Firefox, and choosing a file with Import on the page Shape.
 
 The mock-ups that led to it:

@@ -51,7 +51,7 @@ Working assumption, not confirmed: when a choice must favour one audience, maker
 
 ## Outline and shape library
 
-- **Choose by picture** is the first section, before Size, apart from the classic controls. It has three buttons: Pattern (cells and colours), Shape (the outline) and Ready designs (everything). Each has a teaser of one line and four small pictures, others on each visit, so that people expect many. Patterns are shown there as plain squares and shapes without a pattern. Narrow controls show three.
+- **Choose by picture** is the first section, before Size, apart from the classic controls. It has three buttons: Pattern (cells and colours), Shape (the outline) and Ready designs (everything). Each has a teaser of one line and four small pictures. Patterns and ready designs change on each visit, so that people expect many. Shape always shows butterfly, cat, owl and heart. Patterns are shown there as plain squares and shapes without a pattern. Narrow controls show three.
 - Each button opens a page over the whole screen: a wall of cards with a picture, a use and a description. **No side or larger preview,** because it makes the examples smaller. One click takes a card and closes the page.
 - The pictures show the result on the user's design: each pattern on the current outline, each shape with the current cells placed anew. Ready designs can't, because they bring their own, and the page says so.
 - A pattern can be taken as cells and colours, only cells, or only colours.

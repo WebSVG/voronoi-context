@@ -283,3 +283,7 @@ After trying the three versions of the section at the top, 31 December 2026:
 
 > definitely no side preview, that makes examples smaller who are supposed to reflect what we see, so no need for temporary bigger duplocate.
 > in the tools section, I like the previous designs where we tease with multiples, exactly what we showed before. I the patterns, we can allow in the small tools secfion not to replocate the shape but leave squred previews of 3 or 4 best patterns, shapes also 3 or 4 without pattern in them, then opening the full view shows result on our pattern, I like the color only, cells only, that is excellent
+
+After testing "Choose by picture" on the GitHub copy, on voronoi-editor.web.app too, 31 December 2026. By the sense of it, "own" means owl:
+
+> excellent, on shapes menu please rather put : butterfy, cat, own, heart. then deploy yes

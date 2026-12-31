@@ -39,7 +39,7 @@ Not chosen, but they led to the proposal above. [Gallery place concepts](https:/
 | Gallery apart from the classic sections | Closed, by the owner on 31 December 2026 |
 | Place: a section at the top of the panel, with full-screen pages that adapt | Proposed by the owner on 31 December 2026 |
 | Page | Closed, by the owner: the wall of cards of idea 1. No side or larger preview, because it makes the examples smaller |
-| Small pictures in the section | Closed, by the owner: 3 or 4 for each. Patterns as plain squares, shapes without a pattern |
+| Small pictures in the section | Closed, by the owner: 3 or 4 for each. Patterns as plain squares, shapes without a pattern. Shape always shows butterfly, cat, owl and heart |
 | Small pictures of Ready designs | Real designs, as before. By Claude, open to change |
 | Only cells, only colours | Closed, by the owner: they stay |
 | Folding the section after use | Not asked for, so it folds only by a click on its title, as every section |
@@ -47,11 +47,11 @@ Not chosen, but they led to the proposal above. [Gallery place concepts](https:/
 
 ## Next
 
-The owner tests the GitHub copy and says if it can go on voronoi-editor.web.app.
+Nothing.
 
 ## Exit checks
 
 - [x] The owner has chosen.
 - [x] Shapes, patterns and ready designs are no longer opened from a classic section, and the page fills the screen.
 - [x] It works on phone and computer sizes, with controls at the side and below.
-- [ ] The owner has tested it on the GitHub copy.
+- [x] The owner has tested it on the GitHub copy.

@@ -67,8 +67,7 @@ By Claude, open to change: up to six colours in a palette, a frame colour that f
 
 ## Next
 
-1. The owner tests the GitHub copy and says if it can go on voronoi-editor.web.app.
-2. The colours sit in Make for now.
+Nothing. The colours sit in Make.
 
 ## Exit checks
 
@@ -76,4 +75,4 @@ By Claude, open to change: up to six colours in a palette, a frame colour that f
 - [x] A pattern leaves outline and size as they were.
 - [x] Frame, pieces and both look different.
 - [x] Old links of pieces with a frame colour open as Both.
-- [ ] The owner has tested it.
+- [x] The owner has tested it.

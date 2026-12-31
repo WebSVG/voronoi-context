@@ -1,8 +1,8 @@
-Status: Open
+Status: Closed
 
 # State
 
-31 December 2026, by Claude: built as `a3ab78a` and online on the GitHub copy. Firebase still has `c5c858b`.
+31 December 2026, by Claude: built as `a3ab78a`. Online on both sites as `d479131`, after the owner's OK.
 
 - 13 patterns in `engine/skins.js`, "Both", palettes, new cells for a new outline, and one window **Gallery** with 25 shapes, 13 patterns and 36 ready designs. Since then it became [a section of its own](../gallery-place/implementation.md).
 - The 37 automatic tests pass.
