@@ -24,6 +24,8 @@ Online at <https://websvg.github.io/voronoi/3d/>, commit `50fde34`. Not on the F
 | `page-test.mjs` | Tries the page and takes pictures |
 | `speed-3d.mjs` | Writes the numbers of `speed.md` |
 
+Second round, commit `0426f7f`: lift, Turn, Move and zoom, the 3D link in 2D. Lifted solids are closed and larger by exactly the lift in all 44 designs. The top bar of 2D was measured from 320 to 1400 pixels with `source/bar-test.mjs`.
+
 ## Files of the brainstorm
 
 | File | What it holds |

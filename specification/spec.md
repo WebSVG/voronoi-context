@@ -94,7 +94,9 @@ Working assumption, not confirmed: when a choice must favour one audience, maker
 - It takes the design from 2D and works on a copy. The 2D design never changes from there.
 - Raised, skyline, pebbles and facets. Bars are at least 0.6 mm wide, so that every solid is closed.
 - STL in mm, without colours. The page says so, and says when a shape is not closed.
-- Dragging turns the shape. Zoom and shifting are an option.
+- **Lift all cells** puts every cell on a straight foot of its own outline, so the solid stays closed. Not for Raised, where the floor does this.
+- Buttons on the picture: dragging turns or moves the shape, zoom out and in. The mouse wheel and two fingers always zoom. Reset brings the shape back.
+- The 2D editor has a **3D** link beside the user guide. It saves the design first, so 3D always starts from the latest one.
 - All 3D calculation is in Rust and runs as WebAssembly in the background. No server.
 
 ## Compared with the classic editor

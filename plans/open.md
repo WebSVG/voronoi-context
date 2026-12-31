@@ -10,4 +10,4 @@
 | [Smarter cell colours](2026-12/28/colour-management/plan.md) | Owner, thinking | Think about how colours should be chosen. Options are listed |
 | [Plugins for other tools](2026-12/26/plugins/plan.md) | Owner, on hold | Low priority. Research FreeCAD first |
 
-No code is half finished: `next` equals `master`. The GitHub copy holds `50fde34` with the 3D page, Firebase `d479131`.
+No code is half finished: `next` equals `master`. The GitHub copy holds `0426f7f` with the 3D page, Firebase `d479131`.

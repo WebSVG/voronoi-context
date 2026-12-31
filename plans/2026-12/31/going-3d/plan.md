@@ -68,7 +68,9 @@ Recommended start: the 3D page with Height. It uses the exact engine, needs no h
 | Height in the 3D page, with a teaser in 2D | Asked by the owner, agreed by Claude. To be confirmed on the new pictures |
 | Ideas for Height | All six stay: skyline, pebbles, facets, raised frame, bowl, picture |
 | Ideas for Skin and Foam | Open, on the page |
-| Turning only at first, freer movement perhaps later as an option | Decided |
+| Turning only at first, freer movement perhaps later as an option | Changed after the owner's test: the option **Move freely** showed no effect, so there are now visible Turn, Move and zoom buttons |
+| A slider that lifts all cells off the plate | Asked by the owner, who is not sure it is worth it. Built to try. To be confirmed |
+| A visible 3D link in 2D, beside the user guide | Decided by the owner, built |
 | Always show progress when it takes time | Decided |
 | Viewer: three.js behind our own layer | Decided by the owner. Reasons in [viewer.md](viewer.md) |
 | Rust, delivered as WebAssembly only | Decided. The app never depends on a server. Reasons in [processing.md](processing.md) |
@@ -84,7 +86,7 @@ Recommended start: the 3D page with Height. It uses the exact engine, needs no h
 
 The page is in `3d/`, the Rust core in `core/`. Both are described in [3d/README.md](https://github.com/WebSVG/voronoi/blob/next/3d/README.md).
 
-Step 1 is on the GitHub copy with raised frame, skyline, pebbles and facets. Still to do in it: bowl and height from a picture, 3MF with colours, the teaser in `app/sections.js` with the link from 2D, sitemap and guide. The page has `noindex` until then.
+Step 1 is on the GitHub copy with raised frame, skyline, pebbles and facets. Still to do in it: bowl and height from a picture, 3MF with colours, the teaser in `app/sections.js`, sitemap and guide. The page has `noindex` until then.
 
 ## Exit checks
 

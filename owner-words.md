@@ -312,3 +312,9 @@ On speed and testing, 31 December 2026:
 On native Rust in Windows, after turning off Smart App Control, 31 December 2026:
 
 > it's off, as wsl is more for strategic linux future devs, now if we have networkmissues it is good to have Rust dev on windows possible
+
+After trying the 3D page, 31 December 2026:
+
+> In height, maybe another slider can offset them all together off the plate, not sure if worth it.
+> Move freely changes nothing.
+> If we can add the 3d link in 2d, or is it not implemented yet, that'd be good, place it strategically visible e.g. next user guide or so

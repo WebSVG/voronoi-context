@@ -35,7 +35,7 @@ In `../voronoi/core`: `cargo run --bin dev`, then open <http://localhost:8080/3d
 ## Testing in a browser
 
 - Look at every change in both modes (controls at the side and below), in the light and dark theme, on a simulated phone (390 × 844), in the guide inside the editor and on the guide page.
-- The top bar stays one row from 320 to 1280 pixels wide. Only 568 × 320 wraps.
+- The top bar stays one row from 320 to 1280 pixels wide. Only low windows of about 560 to 610 pixels wrap. `plans/2026-12/31/going-3d/source/bar-test.mjs` measures it.
 - A hidden browser window draws slowly or not at all. Set `window.requestAnimationFrame = f => setTimeout(f, 0)` in the test page.
 - The browser keeps modules. Fetch a changed file with `{cache: 'reload'}`, then reload the page.
 - The editor remembers the last design and the theme in the browser. **Reset all** under **Outline** resets the design.
