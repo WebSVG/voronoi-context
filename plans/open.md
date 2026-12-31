@@ -2,7 +2,7 @@
 
 | Plan | Waits for | Next action |
 | --- | --- | --- |
-| [Going 3D: height, skin and foam](2026-12/31/going-3d/plan.md) | Owner | Claude builds the 3D page with Height on the GitHub copy. Owner: choose the Skin and Foam ideas on the page |
+| [Going 3D: height, skin and foam](2026-12/31/going-3d/plan.md) | Owner | Try Height on the [GitHub copy](https://websvg.github.io/voronoi/3d/), also on the phone. Then choose the Skin and Foam ideas |
 | [Better results in Google](2026-12/27/google-results/plan.md) | Owner | Submit `sitemap.xml` under Sitemaps in Search Console, then request indexing for the guide |
 | [Replies to discussions 41 and 42](2026-12/28/discussion-replies/plan.md) | Owner | 41 is answered. Decide what to say on 42, use as a chart |
 | [Checks that are still missing](2026-12/28/remaining-checks/plan.md) | Anyone with the device | Safari, a real phone, Linux with Wayland, Inkscape |
@@ -10,4 +10,4 @@
 | [Smarter cell colours](2026-12/28/colour-management/plan.md) | Owner, thinking | Think about how colours should be chosen. Options are listed |
 | [Plugins for other tools](2026-12/26/plugins/plan.md) | Owner, on hold | Low priority. Research FreeCAD first |
 
-No code is half finished: `next` equals `master`. Both sites hold `d479131`.
+No code is half finished: `next` equals `master`. The GitHub copy holds `50fde34` with the 3D page, Firebase `d479131`.

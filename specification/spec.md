@@ -89,6 +89,14 @@ Working assumption, not confirmed: when a choice must favour one audience, maker
 - **Displacement and turbulence** are in a picture mode that switches CAD export off.
 - A drop without a file shows a message.
 
+## 3D page, only on the GitHub copy so far
+
+- It takes the design from 2D and works on a copy. The 2D design never changes from there.
+- Raised, skyline, pebbles and facets. Bars are at least 0.6 mm wide, so that every solid is closed.
+- STL in mm, without colours. The page says so, and says when a shape is not closed.
+- Dragging turns the shape. Zoom and shifting are an option.
+- All 3D calculation is in Rust and runs as WebAssembly in the background. No server.
+
 ## Compared with the classic editor
 
 The classic editor stays online for good under `/classic/`, unchanged. Not carried over: cutting cells sharply at the outline, and the "walls stick" choice. What became of each control is in the plan of the [new editor](../plans/2026-12/26/new-editor/plan.md#what-happens-to-each-old-control).

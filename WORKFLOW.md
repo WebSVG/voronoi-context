@@ -20,12 +20,17 @@ After each step run `node tools/check.mjs`, commit here and push. Threads and ch
 
 1. Run `node --test` in `../voronoi/engine`. All tests must pass.
 2. Raise the number in `?v=2` in `index.html` and `app/guide.html` when `style.css`, `main.js` or `theme.js` changed. Otherwise a browser may mix the new page with old files.
+   After a change in `core/`, run `node core/build.mjs` and `node --test core/tests/shapes.test.mjs`, and commit `3d/core.wasm` with it.
 3. Commit on `next`, then `git push origin next next:master`. GitHub Pages shows it at <https://websvg.github.io/voronoi/> after about a minute. Browsers may keep the old files for 10 minutes.
 4. Ask the owner to test it there, and wait for the OK for Firebase.
 5. After the OK, from a clean `next` that equals `master`: `npx firebase-tools deploy --only hosting --project voronoi-editor`. It can take over 2 minutes. Don't change files while it runs. A new computer needs `npx firebase-tools login` first, which the owner does.
 6. Check <https://voronoi-editor.web.app/>: `/.git/config` gives 404, `/classic/` and `/app/guide.html` give 200, and the files are the same as the local ones.
 
 `google55d183abe8d7d54b.html` in the root proves to Google that the site is the owner's. Keep it.
+
+## Debugging 3D with native Rust
+
+In `../voronoi/core`: `cargo run --bin dev`, then open <http://localhost:8080/3d/>. Under **View** the page switches between native and WebAssembly and compares them. `cargo run --bin dev -- lan` also answers a phone in the home network, at the address of the computer. Windows Firewall has to allow the program `dev` for that, and the owner does this.
 
 ## Testing in a browser
 

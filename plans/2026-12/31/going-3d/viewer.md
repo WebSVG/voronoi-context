@@ -65,4 +65,6 @@ Start with turning, zoom, and four buttons: front, top, side, reset. three.js br
 
 ## To test before it is final
 
-three.js wasn't run with our shapes yet. A small trial would show the lamp, the foam and the raised frame at 250,000 triangles, on the owner's phone too, beside the viewer of the mock-ups. If three.js isn't clearly nicer or is slow on the phone, the choice is open again.
+Tried on 31 December 2026 with `viewer-test/`, in headless Chrome on omni: three.js needs 2.6 to 3.1 ms for one picture of about 250,000 triangles, the viewer of the mock-ups 2.7 to 3.5 ms. three.js looks better, with real soft shadows. So it is in use. Still open: the owner's phone.
+
+Three.js picks flat shading for good when a mesh is first drawn without normals. So the mesh stays hidden until it has a shape.

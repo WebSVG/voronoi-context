@@ -303,3 +303,12 @@ On the viewer, Rust and a server, 31 December 2026:
 > yeah, I do not intend to become depending on a server, but I want a clean native env on pc host as dev reference for what goes in wasm. Basically I should be able to debug anytime  the webapp served from server running native Rust, then deployment is wasm only.
 > Rust is very good, go ahead, also Three.js
 > Let's simply start on the github copy, given that the 3d is a separate page it won't disturb the existing one anyhow
+
+On speed and testing, 31 December 2026:
+
+> for heavy calculations and wasm, 2d does not need any of that, starts with 3d and every acceleration is justified. 3d processing engine should be unified in Rust not to toggle js wasm, then further accelerations only if we notice slowness and see potential, we have to emulate a throttled pc as omni is quite good, to target an average internet machine, and accelerate accordingly. acceleration need to be based on measures and made strategic with clear tables as you started.
+> I'm on same network as omni so I can easily test debug versio s too before we package them in wasm
+
+On native Rust in Windows, after turning off Smart App Control, 31 December 2026:
+
+> it's off, as wsl is more for strategic linux future devs, now if we have networkmissues it is good to have Rust dev on windows possible

@@ -75,14 +75,21 @@ Recommended start: the 3D page with Height. It uses the exact engine, needs no h
 | The same Rust runs natively on the PC behind a local server, as the reference for WebAssembly, so the web app can be debugged against it at any time | Decided |
 | Build the 3D page directly on the GitHub copy. It is a page of its own, so the editor is not disturbed | Decided |
 | What comes first | Height with the viewer, chosen by Claude: smallest step, and Skin and Foam need the same base |
+| All 3D processing in Rust, 2D stays as it is without WebAssembly. More speed only where a measurement on a slowed-down computer shows the need | Decided by the owner. Numbers in [speed.md](speed.md) |
+| Native Rust runs in Windows on omni. WSL is for possible Linux work later | Decided by the owner, who turned Smart App Control off for it |
 | Exact polygons for way 1, a field on a grid for ways 2 and 3 | Proposed, technical |
 | 3MF first, STL beside it | Proposed |
 
-## Paths in `../voronoi`, if it goes on
+## Paths in `../voronoi`
 
-Step 1: a new file in `engine/` for heights and one for STL and 3MF, a folder `3d/` with its own page and the viewer, and the teaser in `app/sections.js`. Steps 2 to 4: in `3d/`. The sitemap and the guide follow.
+The page is in `3d/`, the Rust core in `core/`. Both are described in [3d/README.md](https://github.com/WebSVG/voronoi/blob/next/3d/README.md).
+
+Step 1 is on the GitHub copy with raised frame, skyline, pebbles and facets. Still to do in it: bowl and height from a picture, 3MF with colours, the teaser in `app/sections.js` with the link from 2D, sitemap and guide. The page has `noindex` until then.
 
 ## Exit checks
 
+- [x] Height is on the GitHub copy, and every design of the library gives a closed solid.
+- [ ] The owner tried it, also on the phone.
+- [ ] An STL was opened in a slicer and printed.
 - [ ] The owner has chosen, and the choices are written here. Still missing: ideas for Skin and Foam.
 - [ ] Each chosen step has a plan of its own, or this one ends with "not now".
