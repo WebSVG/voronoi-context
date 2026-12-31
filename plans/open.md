@@ -2,6 +2,7 @@
 
 | Plan | Waits for | Next action |
 | --- | --- | --- |
+| [Going 3D: height, skin and foam](2026-12/31/going-3d/plan.md) | Owner | Choose on the page: which of the 20 ideas, where 3D lives, what comes first |
 | [Patterns for the cells, and frame against pieces](2026-12/31/cell-patterns/plan.md) | Owner | Choose on the page: which patterns, way 1 or 2 for frame and pieces, menu A or B |
 | [One button to reset everything](2026-12/31/reset-all/plan.md) | Owner | Test it on the GitHub copy, then say if it can go on voronoi-editor.web.app |
 | [Better results in Google](2026-12/27/google-results/plan.md) | Owner | Submit `sitemap.xml` under Sitemaps in Search Console, then request indexing for the guide |

@@ -1,0 +1,6 @@
+<!DOCTYPE html><meta charset="utf-8"><body style="margin:0;background:#35263b"><canvas id="c" width="640" height="560"></canvas><script type="module">
+import { IDEAS, build } from '../page/kit.js'; import { viewer } from '../page/view.js';
+const c = document.getElementById('c'), v = viewer(c);
+window.still = (id, res = IDEAS.find((x) => x.id === id).way === 1 ? 210 : 170, p = {}, az, el) => { const i = IDEAS.find((x) => x.id === id); v.V.az = az ?? i.az ?? -0.95; v.V.el = el ?? (i.way === 1 ? 0.72 : 0.42); v.V.glow = i.glow || 0; v.V.zoom = i.way === 1 ? 1.15 : 1.12; v.show(build(i, p, res)); const o = document.createElement('canvas'); o.width = 640; o.height = 560; const x = o.getContext('2d'); x.fillStyle = '#35263b'; x.fillRect(0, 0, 640, 560); x.drawImage(c, 0, 0); return o.toDataURL('image/jpeg', 0.86); };
+window.ids = IDEAS.map((i) => i.id); window.ready = 1;
+</script>
