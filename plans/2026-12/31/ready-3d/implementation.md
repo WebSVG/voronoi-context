@@ -22,6 +22,12 @@ Second round, commit `f12ee97`, after the owner tried it:
 - Gradients did nothing on a level piece, such as the giraffe tray. Now they go from the edge to the middle. `source/gradient-test.mjs` tries gradients on all 20 designs. Whirl bowl, mask and cat have open cells, so there the colours of the cells rest. In the pen holder the coloured cells are at the bottom, seen from the top.
 - The pictures of shapes come faster, see [speed](../going-3d/speed.md#pictures-for-choosing-a-shape).
 
+Third round, commit `7f0dbd8`:
+
+- The bar jumped when 2D opened, because the page learned only from `main.js` where the controls are. Now `app/theme.js` works this out, and both pages call it before they are drawn. `../switch-2d-3d/flash.mjs` writes down every change of the bar while a page opens, for six window sizes and both places of the controls. All 24 cases stand still.
+- The Ready designs button in 3D always shows soap dish, honeycomb skyline, lotus and cat, chosen by the owner.
+- The owner finds the speed with three workers good and justified.
+
 The first proposals, before the page had these settings:
 
 31 December 2026, by Claude: 20 designs, the page, and a trial of the new settings in Rust. 

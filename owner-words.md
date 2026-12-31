@@ -365,6 +365,13 @@ On colours and speed in 3D, 31 December 2026:
 
 > i selected the giraffe tray, went to colors, from high to low, then chose gradient but colors in the viewer did not change
 
+On the switch and the small pictures, 31 December 2026:
+
+> when I switch to 2D, I always see a flash of text voronoi editor before the userguide that shifts everuthing briefly
+> other than that rest is great, speed with 3 workers is good and justified
+
+> in the 3d ready designs menu, if you can show icons of : pebbles soap, skyline, lotus, cat
+
 On the public site, 31 December 2026:
 
 > no hurries with the web.app let's work on the github copy and deploy by end of session, I'll tell you or you can remind me when we progress on 3d, no hurroes to deploy on web app
