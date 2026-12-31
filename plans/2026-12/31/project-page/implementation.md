@@ -8,3 +8,4 @@ Status: Open
 - Four links from the gallery were opened on the GitHub copy and showed the right design, three of them also in 3D.
 - Not tested: a real phone, Safari and Firefox.
 - The pictures come from the editor at `61ca289`. When a ready design changes, `scripts/make-gallery.mjs` there makes its picture and link again.
+- The owner saw on the phone that tall pictures in the gallery showed only their top. Fixed in the slideshow and in the preview the same day. All 28 drawn pictures now lie fully inside their frame at 390, 360, 844 and 1280 pixels wide.
