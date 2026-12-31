@@ -13,4 +13,4 @@
 | [Smarter cell colours](2026-12/28/colour-management/plan.md) | Owner, thinking | Think about how colours should be chosen. Options are listed |
 | [Plugins for other tools](2026-12/26/plugins/plan.md) | Owner, on hold | Low priority. Research FreeCAD first |
 
-No code is half finished: `next` equals `master`. The GitHub copy and Firebase both hold `7f0dbd8`, uploaded on 31 December 2026 with the owner's OK. The next upload needs a new one. The 3D page still tells search engines not to list it (`noindex`), and it is not in `sitemap.xml`. Whether to change that is the owner's choice.
+No code is half finished: `next` equals `master`. The GitHub copy and Firebase both hold `672259c`, uploaded on 31 December 2026 with the owner's OK. The next upload needs a new one. Search engines may list the 3D page since then, as the owner decided. It is in `sitemap.xml`.

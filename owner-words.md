@@ -376,6 +376,10 @@ On putting 3D on the public site, 31 December 2026, in the evening:
 
 > please deploy on web.app all perfect thenks
 
+Asked whether Google may list the 3D page, and whether the 3D links on the project page should lead to the public site:
+
+> Yes for both
+
 On the public site, 31 December 2026:
 
 > no hurries with the web.app let's work on the github copy and deploy by end of session, I'll tell you or you can remind me when we progress on 3d, no hurroes to deploy on web app
