@@ -247,3 +247,8 @@ On putting the sitemap and robots.txt on voronoi-editor.web.app, 31 December 202
 On the computer for this work, 31 December 2026:
 
 > No that mini pc is no longer in use, please use omni, it is online now, clone the repo under dev, right orga and so on, it has git ssh and gh
+
+On the project instructions, which named a folder of the old computer, 31 December 2026. By the sense of it, "be be" means "not be":
+
+> Project instructions should be be host specific, although now we can drop mini pc and focus on omni, ryzen.
+> Login done

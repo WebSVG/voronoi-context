@@ -17,12 +17,12 @@ In [Search Console](https://search.google.com/search-console), choose voronoi-ed
 - `https://voronoi-editor.web.app/`
 - `https://voronoi-editor.web.app/app/guide.html`
 
-When `sitemap.xml` is online, open **Sitemaps** there, enter `sitemap.xml` and click **Submit**. Google may take days or weeks, and a sitemap is no guarantee.
+`sitemap.xml` is online since 31 December 2026. Open **Sitemaps** there, enter `sitemap.xml` and click **Submit**. Google may take days or weeks, and a sitemap is no guarantee.
 
 ## Exit checks
 
 - [x] Title, description, picture and main address are on both pages.
-- [ ] `sitemap.xml` and `robots.txt` are on Firebase.
+- [x] `sitemap.xml` and `robots.txt` are on Firebase.
 - [ ] The sitemap is submitted in Search Console, by the owner.
 - [ ] Indexing is requested for both addresses.
 - [x] `favicon.ico` holds a picture larger than 48 pixels.
