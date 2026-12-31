@@ -1,7 +1,7 @@
 // Tries ../voronoi/3d/ in headless Chrome: node page-test.mjs <folder for pictures> [address of a running server]
 // Without an address it serves the files itself, as the published site does: no native core.
 import http from 'node:http'; import fs from 'node:fs'; import path from 'node:path'; import { fileURLToPath } from 'node:url'; import { browser } from '../../cell-patterns/source/chrome.mjs';
-const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../../../../../../voronoi'), out = path.resolve(process.argv[2] || '.'); fs.mkdirSync(out, { recursive: true });
+const root = process.env.SITE || path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../../../../../../voronoi'), out = path.resolve(process.argv[2] || '.'); fs.mkdirSync(out, { recursive: true });
 const T = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.svg': 'image/svg+xml', '.json': 'application/json', '.wasm': 'application/wasm' };
 const srv = http.createServer((q, r) => { let f = path.join(root, decodeURIComponent(new URL(q.url, 'http://x').pathname)); if (f.endsWith(path.sep)) f += 'index.html'; try { const b = fs.readFileSync(f); r.setHeader('content-type', T[path.extname(f)] || 'application/octet-stream'); r.end(b); } catch { r.statusCode = 404; r.end(); } }); await new Promise((ok) => srv.listen(0, '127.0.0.1', ok));
 const url = process.argv[3] || `http://127.0.0.1:${srv.address().port}/`, b = await browser(9300 + process.pid % 500);

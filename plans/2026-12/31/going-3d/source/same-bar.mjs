@@ -1,0 +1,12 @@
+// The top bar has to look the same in 2D and 3D: node same-bar.mjs <folder for pictures>. Prints what is not in the same place.
+import http from 'node:http'; import fs from 'node:fs'; import path from 'node:path'; import { fileURLToPath } from 'node:url'; import { browser } from '../../cell-patterns/source/chrome.mjs';
+const root = process.env.SITE || path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../../../../../../voronoi'), out = path.resolve(process.argv[2] || '.'); fs.mkdirSync(out, { recursive: true });
+const T = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.svg': 'image/svg+xml', '.json': 'application/json', '.wasm': 'application/wasm' };
+const srv = http.createServer((q, r) => { let f = path.join(root, decodeURIComponent(new URL(q.url, 'http://x').pathname)); if (f.endsWith(path.sep)) f += 'index.html'; try { const b = fs.readFileSync(f); r.setHeader('content-type', T[path.extname(f)] || 'x/y'); r.end(b); } catch { r.statusCode = 404; r.end(); } }); await new Promise((ok) => srv.listen(0, '127.0.0.1', ok));
+const b = await browser(9300 + process.pid % 500), where = `JSON.stringify(Object.fromEntries([['bar','.bar'],['title','.bar h1'],['guide','[data-do=guide]'],['2D/3D','.to3d'],['theme','#look'],['star','#star'],['undo','[data-do=undo]'],['redo','[data-do=redo]'],['modes','.modes'],['panel','aside'],['rail','#rail'],['save','#save']].map(([n,q])=>{const r=document.querySelector(q).getBoundingClientRect();return[n,[r.x,r.y,r.width,r.height].map(Math.round)]})))`;
+for (const [n, w, h, o] of [['wide', 1600, 900, {}], ['laptop', 1280, 800, {}], ['dark', 1100, 800, { dark: true }], ['under', 900, 1000, {}], ['tablet', 768, 1024, {}], ['phone', 390, 844, { mobile: true }], ['small', 320, 640, { mobile: true }], ['flat', 844, 390, { mobile: true }]]) {
+  const t = await b.open(`http://127.0.0.1:${srv.address().port}/`, w, h, { wait: 1200, ...o }), two = JSON.parse(await t.js(where)); await t.shot(`${out}/${n}-2d.png`);
+  await t.js(`document.querySelector('.to3d').click()`); await new Promise((ok) => setTimeout(ok, 2000)); const three = JSON.parse(await t.js(where)); await t.shot(`${out}/${n}-3d.png`);
+  const bad = Object.keys(two).filter((k) => two[k].join() !== three[k].join()); console.log(n, bad.length ? bad.map((k) => `${k} ${two[k]} -> ${three[k]}`).join('; ') : 'the same', t.errors.join(' ')); await t.close();
+}
+b.close(); srv.close(); process.exit();

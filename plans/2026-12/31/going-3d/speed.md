@@ -47,7 +47,11 @@ The owner waited many seconds for each change on the phone with native Rust, whi
 
 Now the shape is about a quarter of the size and the connection stays open. The debug page shows the time in Rust, for sending, and on the device, and the server writes it down. Sending can still be felt with many cells. It could be halved again by packing (measured with gzip), which only the debug version would need.
 
+Measured after that on the owner's phone: 0.4 MB still took 7 to 11 s, while the calculation took 6 to 9 ms. The WiFi link to the phone lost 4 % of the packets, the one to omni none. So the way over WiFi was the cause, not Rust. The page uses only WebAssembly now, which sends nothing.
+
 ## What follows
+
+The owner decided to stop here: one version for all, until someone feels the need for more. The table is a list for that day.
 
 | Step | State |
 | --- | --- |

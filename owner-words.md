@@ -334,3 +334,14 @@ On the butterfly of the website, and on more colours, 31 December 2026:
 > if you can the  update the butterfly in the repo of this page https://homesmartmesh.github.io/projects/voronoi/
 
 > can we add cell colors where applicable on other animals and other designs, not many but reasonable where it really has a good improvement impression, e.g. dragonfly
+
+On the 3D page, from the same message as the colours of the butterfly, 31 December 2026:
+
+> - same as chose by picture in 2d, if you can make something similar in 3d for ready designs that have also all params well tuned for the best design, if you can deelpy think what could make sense as ready product and finished artistic design and then reverse how does it fit in our model ok to increase parametric features if needed
+> - the transition 2d/3d should keep more consistency in the top panel where user guide light dark toggle and others to avoid shifts and give the impression it's the same top app bar, of course move add remove will go.
+
+On native Rust and WebAssembly, 31 December 2026:
+
+> let's stop efforts on variations native rust and server local wasm, I think rust wasm have very good safe transition, you can still test in native rust if you want, also rust and wasm not sure if more acceleration options are there like more workers or background worker, I think we can go with one size fits all for now until we feel the need to do otherwise
+
+> yeah one background worker makes total sense

@@ -1,0 +1,202 @@
+{
+ "causeway": {
+  "size": [
+   170,
+   130,
+   46
+  ],
+  "triangles": 12456,
+  "open": 0,
+  "mb": 0.6
+ },
+ "sunflower": {
+  "size": [
+   160,
+   159,
+   21
+  ],
+  "triangles": 299580,
+  "open": 0,
+  "mb": 15
+ },
+ "butterfly": {
+  "size": [
+   200,
+   143,
+   45
+  ],
+  "triangles": 195306,
+  "open": 0,
+  "mb": 9.8
+ },
+ "lotus": {
+  "size": [
+   180,
+   180,
+   44
+  ],
+  "triangles": 168948,
+  "open": 0,
+  "mb": 8.4
+ },
+ "bowl": {
+  "size": [
+   180,
+   180,
+   59
+  ],
+  "triangles": 276852,
+  "open": 0,
+  "mb": 13.8
+ },
+ "moon": {
+  "size": [
+   150,
+   171,
+   9
+  ],
+  "triangles": 137020,
+  "open": 0,
+  "mb": 6.9
+ },
+ "palette": {
+  "size": [
+   220,
+   160,
+   17
+  ],
+  "triangles": 18050,
+  "open": 0,
+  "mb": 0.9
+ },
+ "window": {
+  "size": [
+   120,
+   8,
+   214
+  ],
+  "triangles": 12312,
+  "open": 0,
+  "mb": 0.6
+ },
+ "nautilus": {
+  "size": [
+   150,
+   115,
+   24
+  ],
+  "triangles": 40700,
+  "open": 0,
+  "mb": 2
+ },
+ "tray": {
+  "size": [
+   240,
+   150,
+   19
+  ],
+  "triangles": 31204,
+  "open": 0,
+  "mb": 1.6
+ },
+ "fish": {
+  "size": [
+   180,
+   113,
+   12
+  ],
+  "triangles": 32392,
+  "open": 0,
+  "mb": 1.6
+ },
+ "turtle": {
+  "size": [
+   150,
+   115,
+   17
+  ],
+  "triangles": 115458,
+  "open": 0,
+  "mb": 5.8
+ },
+ "pens": {
+  "size": [
+   96,
+   96,
+   109
+  ],
+  "triangles": 126732,
+  "open": 0,
+  "mb": 6.3
+ },
+ "cat": {
+  "size": [
+   110,
+   14,
+   153
+  ],
+  "triangles": 27384,
+  "open": 0,
+  "mb": 1.4
+ },
+ "mask": {
+  "size": [
+   120,
+   42,
+   150
+  ],
+  "triangles": 310494,
+  "open": 0,
+  "mb": 15.5
+ },
+ "sweep": {
+  "size": [
+   300,
+   300,
+   39
+  ],
+  "triangles": 69416,
+  "open": 0,
+  "mb": 3.5
+ },
+ "dunes": {
+  "size": [
+   240,
+   120,
+   27
+  ],
+  "triangles": 239022,
+  "open": 0,
+  "mb": 12
+ },
+ "heart": {
+  "size": [
+   140,
+   127,
+   20
+  ],
+  "triangles": 127090,
+  "open": 0,
+  "mb": 6.4
+ },
+ "sound": {
+  "size": [
+   200,
+   200,
+   54
+  ],
+  "triangles": 9308,
+  "open": 0,
+  "mb": 0.5
+ },
+ "soap": {
+  "size": [
+   135,
+   92,
+   27
+  ],
+  "triangles": 116388,
+  "open": 0,
+  "mb": 5.8
+ }
+}

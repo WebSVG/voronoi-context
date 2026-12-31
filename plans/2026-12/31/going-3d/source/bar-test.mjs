@@ -1,6 +1,6 @@
 // The top bar of the 2D editor has to stay one row: node bar-test.mjs. Prints the widths where it does not.
 import http from 'node:http'; import fs from 'node:fs'; import path from 'node:path'; import { fileURLToPath } from 'node:url';
-const here = path.dirname(fileURLToPath(import.meta.url)), root = path.resolve(here, '../../../../../../voronoi'), src = fs.readFileSync(path.resolve(here, '../../cell-patterns/source/chrome.mjs'), 'utf8').replace('return{js,', 'return{send,js,'), { browser } = await import('data:text/javascript;base64,' + Buffer.from(src).toString('base64'));
+const here = path.dirname(fileURLToPath(import.meta.url)), root = process.env.SITE || path.resolve(here, '../../../../../../voronoi'), src = fs.readFileSync(path.resolve(here, '../../cell-patterns/source/chrome.mjs'), 'utf8').replace('return{js,', 'return{send,js,'), { browser } = await import('data:text/javascript;base64,' + Buffer.from(src).toString('base64'));
 const T = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.svg': 'image/svg+xml', '.json': 'application/json' };
 const srv = http.createServer((q, r) => { let f = path.join(root, decodeURIComponent(new URL(q.url, 'http://x').pathname)); if (f.endsWith(path.sep)) f += 'index.html'; try { const b = fs.readFileSync(f); r.setHeader('content-type', T[path.extname(f)] || 'x/y'); r.end(b); } catch { r.statusCode = 404; r.end(); } }); await new Promise((ok) => srv.listen(0, '127.0.0.1', ok));
 const b = await browser(9300 + process.pid % 500);

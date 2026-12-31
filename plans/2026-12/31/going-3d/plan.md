@@ -74,7 +74,9 @@ Recommended start: the 3D page with Height. It uses the exact engine, needs no h
 | Always show progress when it takes time | Decided |
 | Viewer: three.js behind our own layer | Decided by the owner. Reasons in [viewer.md](viewer.md) |
 | Rust, delivered as WebAssembly only | Decided. The app never depends on a server. Reasons in [processing.md](processing.md) |
-| The same Rust runs natively on the PC behind a local server, as the reference for WebAssembly, so the web app can be debugged against it at any time | Decided |
+| One WebAssembly version for everyone, in one background worker. No switch to native Rust on the page, no more work on variants or acceleration until someone feels the need. Native Rust stays for Claude's own tests | Decided by the owner. Replaces the native debug version that could be used at any time |
+| 2D and 3D share one top bar. Only Move, Add and Remove go in 3D | Decided by the owner, built |
+| Ready designs in 3D | Asked by the owner, [plan of its own](../ready-3d/plan.md) |
 | Build the 3D page directly on the GitHub copy. It is a page of its own, so the editor is not disturbed | Decided |
 | What comes first | Height with the viewer, chosen by Claude: smallest step, and Skin and Foam need the same base |
 | All 3D processing in Rust, 2D stays as it is without WebAssembly. More speed only where a measurement on a slowed-down computer shows the need | Decided by the owner. Numbers in [speed.md](speed.md) |

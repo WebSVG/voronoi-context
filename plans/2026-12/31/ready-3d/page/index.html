@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ready designs in 3D</title>
+<meta name="claude:search" content="Gallery of proposed ready-made 3D designs for a Voronoi pattern editor: a bowl, a pen holder, a tray, a butterfly with lifted wings, a lotus, basalt columns and more. A person turns each object, reads its story and use, and presses Keep or Drop. Light ground, large pictures, a turning object at the top. Also known as a shortlist or voting page.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;700&display=swap">
+<style>
+:root{color-scheme:light;--bg:#f3f4ef;--ink:#1f2a2c;--soft:#566163;--line:#c9cdc4;--go:#b3202e;--sea:#17677a}
+*{box-sizing:border-box;min-width:0}html{scroll-padding-top:8px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Schibsted Grotesk",system-ui,sans-serif;overflow-x:clip}
+.in{max-width:1320px;margin:auto;padding-inline:max(16px,3vw)}
+h1{font-size:clamp(32px,4.6vw,50px);line-height:1.05;margin:0 0 12px;text-wrap:balance}h2{font-size:clamp(28px,3.6vw,40px);line-height:1.08;margin:0 0 8px}h3{font-size:22px;line-height:1.2;margin:0}
+p{margin:0 0 12px;max-width:62ch}section{padding-top:clamp(44px,5vw,72px)}
+button{font:500 16px/1.15 "Schibsted Grotesk",system-ui,sans-serif;min-height:44px;padding:6px 16px;border:1.5px solid var(--line);border-radius:8px;background:none;color:inherit;cursor:pointer}
+button:hover{border-color:currentColor}:focus-visible{outline:3px solid var(--sea);outline-offset:2px}
+#stage{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.7fr);gap:8px 40px;align-items:center;padding-top:12px}
+#hold{position:relative}canvas{display:block;width:100%;height:min(66vh,600px);background:no-repeat center/contain;cursor:grab;touch-action:pan-y}canvas:active{cursor:grabbing}
+#hint{color:var(--soft);font-size:15px;margin:0;min-height:1.5em}
+#now{border-top:3px solid var(--ink);padding-top:14px;margin-top:22px}#now p{margin:6px 0 12px}.row{display:flex;flex-wrap:wrap;gap:8px}
+.wall{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:44px 28px;margin-top:22px}
+article{display:flex;flex-direction:column;gap:8px}article p{margin:0;color:var(--soft)}article .use{color:var(--ink)}article .new{font-size:15px}
+.pic{padding:0;border:0;border-radius:0;position:relative}.pic img{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover}.pic:hover img{outline:2px solid var(--line)}
+.pick{color:var(--go);font-weight:700;font-size:15px}
+.vote{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:auto;padding-top:4px}
+[data-v=keep][aria-pressed=true]{background:var(--go);border-color:var(--go);color:#fff}[data-v=drop][aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:#fff}
+.new-band{background:var(--sea);color:#fff;margin-top:clamp(44px,5vw,72px);padding-block:clamp(36px,4vw,56px)}.new-band section{padding-block:0}
+dl{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:26px 28px;margin:22px 0 0}dt{font-weight:700;font-size:18px;line-height:1.25}dd{margin:4px 0 0}
+textarea{display:block;margin-top:6px;font:16px/1.4 "Schibsted Grotesk",system-ui,sans-serif;width:100%;max-width:680px;min-height:96px;border:1.5px solid var(--line);border-radius:8px;background:#fff;color:var(--ink);padding:10px}
+#saved{color:var(--soft);min-height:1.5em;margin-top:8px}footer{padding-block:48px 64px}
+@media(max-width:1000px){.wall,dl{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:760px){#stage{grid-template-columns:minmax(0,1fr)}#hold{order:-1}canvas{height:46vh}#now{margin-top:8px}}
+@media(max-width:560px){.wall{grid-template-columns:minmax(0,1fr)}dl{grid-template-columns:minmax(0,1fr);gap:16px}}
+</style></head><body>
+<header class="in" id="stage"><div><h1>20 ready designs in 3D</h1><p>Thought from the finished object back to the settings. Turn one, then keep or drop it below. Ten carry my pick for a first set.</p><div id="now"><h3 id="name"></h3><p id="facts"></p><div class="row"><button id="back">Previous</button><button id="next">Next design</button></div></div></div>
+<div id="hold"><canvas id="view" aria-label="The chosen design. Drag to turn it."></canvas><p id="hint" role="status"></p></div></header>
+<main>
+<section class="in"><h2>To use every day</h2><p>Objects with a job. The pattern is what makes them worth showing.</p><div class="wall" data-g="0"></div></section>
+<section class="in"><h2>For the wall and the window</h2><p>Light from the side, or from behind, does half of the work.</p><div class="wall" data-g="1"></div></section>
+<section class="in"><h2>For a shelf, or as a gift</h2><p>Small sculptures. Seven of them come from designs you already kept in 2D.</p><div class="wall" data-g="2"></div></section>
+<div class="new-band"><section class="in"><h2>What the editor needs for them</h2><p>Eight additions to Height. Each is one choice or one slider, and works with every outline. I tried all of them, and every design here comes out as a closed solid. None is in the editor yet, and none has been printed.</p><dl id="new"></dl></section></div>
+<section class="in"><h2>Later: these need Skin or Foam</h2><p>They can’t be made from a flat drawing. The pictures are from the first round of ideas. Keep one, and I know which way to build next.</p><div class="wall" data-g="3"></div></section>
+</main>
+<footer class="in"><label for="note">Which object is missing, or what should change?<textarea id="note" maxlength="1500"></textarea></label><p id="saved" role="status"></p></footer>
+<script type="importmap">{"imports":{"three":"./kit/3d/three/three.module.min.js","./kit/3d/three/three.core.js":"./kit/3d/three/three.core.min.js"}}</script>
+<script type="module">
+import { DESIGNS } from './designs.js'; import { TEXTS, NEW } from './texts.js'; import { FACTS } from './facts.js';
+const $ = (i) => document.getElementById(i), all = (q) => document.querySelectorAll(q), still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const size = (id) => FACTS[id] ? FACTS[id].size.join(' × ') + ' mm' : '';
+for (const w of all('[data-g]')) w.innerHTML = Object.entries(TEXTS).filter(([, x]) => x.group === +w.dataset.g).map(([id, x]) => `<article>${x.group < 3 ? `<button class="pic" data-p="${id}" aria-label="Turn ${x.t}">` : '<div class="pic">'}<img src="pic/${x.group < 3 ? '' : 'later-'}${id}.jpg" alt="${x.t}" loading="lazy" width="960" height="720">${x.group < 3 ? '</button>' : '</div>'}<h3>${x.t}</h3>${x.pick ? '<span class="pick">My pick</span>' : ''}<p>${x.story}</p><p class="use">${x.use}</p><p class="new">${x.group < 3 ? `${size(id)}. ${x.print}<br>New: ${x.needs.map((n) => NEW[n][0].toLowerCase()).join(', ')}` : `Needs ${x.needs}`}</p><div class="vote"><button data-v="keep" data-of="${id}">Keep</button><button data-v="drop" data-of="${id}">Drop</button></div></article>`).join('');
+$('new').innerHTML = Object.entries(NEW).map(([id, [t, say]]) => { const n = Object.values(TEXTS).filter((x) => x.group < 3 && x.needs.includes(id)).length; return `<div><dt>${t}</dt><dd>${say} Used by ${n}.</dd></div>`; }).join('');
+// ---- the turning object ----
+const order = Object.keys(TEXTS).filter((id) => TEXTS[id].group < 3), cv = $('view'); let cur = 'lotus', kit = null, no = 0;
+const pick = async (id) => {
+  cur = id; const k = ++no; $('name').textContent = TEXTS[id].t; $('facts').textContent = `${size(id)}. ${TEXTS[id].print}`;
+  if (!kit) { cv.style.backgroundImage = `url(pic/${id}.jpg)`; return; }
+  $('hint').textContent = 'Working it out'; await new Promise((r) => setTimeout(r, 30)); if (k !== no) return;
+  try { await kit.make(DESIGNS.find((x) => x.id === id), () => k === no); if (k === no) { cv.style.backgroundImage = ''; $('hint').textContent = 'Drag to turn'; } } catch (e) { console.warn(e); $('hint').textContent = 'This one could not be shown'; }
+};
+// ---- the choices ----
+const KEY = 'voronoi-ready-3d', got = {}, wait = {}, dirty = new Set(); let db = null, ready = false, noteT; const say = (t) => { $('saved').textContent = t; };
+try { Object.assign(got, JSON.parse(localStorage.getItem(KEY) || '{}')); } catch {}
+const show = () => { all('[data-v]').forEach((b) => b.setAttribute('aria-pressed', got[b.dataset.of]?.v === b.dataset.v)); if (document.activeElement !== $('note')) $('note').value = got.note?.v || ''; };
+const push = async (id) => { if (!db || !ready || wait[id]) { dirty.add(id); return; } wait[id] = true; dirty.delete(id); try { await db.doc('answers/' + id).set({ v: got[id]?.v || '' }); say('Saved'); } catch { dirty.add(id); wait[id] = false; say('Not saved, only in this browser'); return; } wait[id] = false; if (dirty.has(id)) push(id); };
+const set = (id, v) => { got[id] = { v }; try { localStorage.setItem(KEY, JSON.stringify(got)); } catch {} show(); push(id); };
+addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return; const x = b.dataset, step = (n) => pick(order[(order.indexOf(cur) + n + order.length) % order.length]);
+  if (x.p) { pick(x.p); $('stage').scrollIntoView({ behavior: still ? 'auto' : 'smooth' }); } else if (b.id === 'next') step(1); else if (b.id === 'back') step(-1); else if (x.v) set(x.of, got[x.of]?.v === x.v ? '' : x.v); });
+$('note').addEventListener('input', () => { clearTimeout(noteT); noteT = setTimeout(() => set('note', $('note').value), 600); }); $('note').addEventListener('change', () => { clearTimeout(noteT); set('note', $('note').value); });
+show(); pick(cur); $('hint').textContent = 'Loading the 3D view';
+import('./make.js').then(async ({ maker }) => { kit = await maker(cv); new ResizeObserver(() => kit.view.size()).observe(cv); pick(cur); }).catch((e) => { console.warn(e); $('hint').textContent = 'This browser shows the pictures only'; });
+db = await (window.claude?.use?.('db') ?? null);
+if (!db) say('Your choices stay in this browser only'); else db.collection('answers').onSnapshot((s) => {
+  if (s.metadata?.fromCache) return; const have = new Set();
+  for (const d of s.docs) { have.add(d.id); if (!dirty.has(d.id) && !wait[d.id]) got[d.id] = { v: String(d.data().v || '') }; }
+  if (!ready) { ready = true; for (const id of [...dirty]) push(id); for (const id in got) if (!have.has(id) && got[id].v) push(id); }
+  show(); if (!$('saved').textContent) say('Your choices are saved');
+}, () => say('Your choices stay in this browser only'));
+</script></body></html>

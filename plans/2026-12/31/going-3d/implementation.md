@@ -28,6 +28,8 @@ Second round, commit `0426f7f`: lift, Turn, Move and zoom, the 3D link in 2D. Li
 
 Third round, commit `3c8222d`: points are shared, native Rust is quicker on a phone, see [speed.md](speed.md). The owner keeps the lift slider.
 
+Fourth round, commits `79374ed` and `fb03b4f`: one top bar for 2D and 3D, undo and redo, a guide in six steps, controls beside or below as in 2D, and no switch to native Rust any more. `source/same-bar.mjs` compares the place of every shared button in both pages at eight sizes. All are the same, except the row of tabs when the controls are below (3D has one save button, 2D has more) and 16 pixels of height at 320 pixels wide. `source/undo-test.mjs` tries undo and the guide. All tests take another checkout with `SITE=<path>`.
+
 ## Files of the brainstorm
 
 | File | What it holds |

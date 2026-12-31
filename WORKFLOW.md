@@ -30,7 +30,7 @@ After each step run `node tools/check.mjs`, commit here and push. Threads and ch
 
 ## Debugging 3D with native Rust
 
-In `../voronoi/core`: `cargo run --bin dev`, then open <http://localhost:8080/3d/>. Under **View** the page switches between native and WebAssembly and compares them. `cargo run --bin dev -- lan` also answers a phone in the home network, at the address of the computer. Windows Firewall has to allow the program `dev` for that, and the owner does this.
+In `../voronoi/core`: `cargo run --bin dev`, then open <http://localhost:8080/3d/>. The page always runs WebAssembly. The native core answers at `/core`, and `node --test core/tests/native.test.mjs` compares the two while the server runs.
 
 ## Testing in a browser
 
