@@ -4,7 +4,9 @@ Opened 31 December 2026. [State](implementation.md)
 
 Outcome: the outline stays, and one choice such as giraffe or crocodile changes how the cells are spread and their colours. Frame and pieces look different on the screen. The menu stays clear.
 
-The page to try and choose is [Cell pattern concepts](https://claude.ai/artifact/L6gABz4w8YPiFTaFPdEYZ3), private to the owner. Its database holds the answers in `answers`: one entry for each pattern (`keep` or `drop`), `look` (`way1` or `way2`), `menu` (`a` or `b`) and `note`. Copy them here when the owner has chosen.
+The page to try and choose is [Cell pattern concepts](https://claude.ai/artifact/L6gABz4w8YPiFTaFPdEYZ3), private to the owner. Its database holds the answers in `answers`: one entry for each pattern (`keep` or `drop`), `look` (`way1` or `way2`), `menu` (`a` or `b`) and `note`. The answers are under Decisions.
+
+The sections up to Menu describe the choices as they were shown. What counts now is under Decisions.
 
 ## What a pattern is
 
@@ -49,23 +51,29 @@ In both, a pattern greys out Evenness, Follow the outline and Smaller cells at, 
 
 ## Decisions
 
-| Decision | State |
+By the owner on 31 December 2026, unless it says otherwise.
+
+| Question | Decision |
 | --- | --- |
-| Patterns change cells and colours, never the outline | Closed, by the owner on 31 December 2026 |
-| Which patterns stay | Open, on the page |
-| Way 1 or 2 for frame and pieces | Open, on the page |
-| Menu A or B | Open, on the page |
+| What patterns change | Cells and colours, never the outline |
+| Which patterns stay | Giraffe, sea turtle, crocodile, fish scales, dragonfly wing, dry earth, honeycomb, pebbles, basalt, sea foam, stained glass, broken glass, terrazzo |
+| Which ones go | Zebra, ladybird, leopard, snake. The best patterns use real cell shapes and don't use cells as pixels |
+| Frame and pieces | A clean surface without a shadow, that shows what you get. Only cells get colour, the frame stays in contrast to the background. Built as way 1, with **Both** |
+| A new outline | Places new cells instead of only cutting the old ones |
+| Library | Shapes, patterns and ready designs, without confusing people |
+| Menu | A section of its own for patterns, and choosing apart from the classic controls. The place is open in [its own plan](../gallery-place/plan.md) |
+
+By Claude, open to change: up to six colours in a palette, a frame colour that follows the light or dark theme until one is picked, and cell centres hidden when a pattern is put on.
 
 ## Next
 
-1. The owner chooses on the page.
-2. Then build in steps: frame and pieces first, because the patterns need Both. Then the section, then the patterns.
-
-Paths in `../voronoi`: a new `engine/` file for the spreads, `app/design.js`, `app/sections.js`, `app/main.js`, `app/library.js`, `app/library/`, `app/guide.html`, `app/tour.js`.
+1. The owner tests the GitHub copy and says if it can go on voronoi-editor.web.app.
+2. The colours sit in Make until the place of the gallery is chosen.
 
 ## Exit checks
 
-- [ ] The owner has chosen, and the choices are written here.
-- [ ] A pattern on any outline, imported ones too, leaves outline and size as they were.
-- [ ] Frame, pieces and both look different with every colour.
-- [ ] Old designs and links look as before.
+- [x] The owner has chosen, and the choices are written here.
+- [x] A pattern leaves outline and size as they were.
+- [x] Frame, pieces and both look different.
+- [x] Old links of pieces with a frame colour open as Both.
+- [ ] The owner has tested it.

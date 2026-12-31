@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Gallery place concepts</title>
+<meta name="claude:search" content="Three mock-ups for where a gallery of shapes, patterns and ready designs lives in a Voronoi pattern editor, apart from the classic controls: a bar above the drawing, a switch between Choose and Adjust, and a strip of pictures. Each is shown on a phone and a computer, with a button to choose it. Also known as a layout comparison or voting page.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@400;500;700&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#14181a);--ink:light-dark(#1b1a17,#f1efe9);--soft:light-dark(#5d5a52,#b3afa4);--line:light-dark(#dcd8cf,#3a3f41);--band:light-dark(#f0e2c4,#2a2318);--go:light-dark(#8d4a1f,#eba568);--on:light-dark(#fff,#24160a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Familjen Grotesk",system-ui,sans-serif;overflow-x:clip}
+.in{max-width:1240px;margin:auto;padding-inline:max(16px,3vw)}
+h1{font-size:clamp(32px,5vw,50px);line-height:1.05;margin:28px 0 10px;text-wrap:balance}h2{font-size:clamp(25px,3.4vw,34px);line-height:1.1;margin:0 0 10px}
+p{margin:0 0 12px;max-width:68ch}section{padding-block:clamp(28px,4vw,52px)}section:nth-of-type(2){background:var(--band)}
+.pics{display:grid;grid-template-columns:repeat(var(--n,1),minmax(0,250px)) minmax(0,1fr);gap:16px;align-items:start;margin:16px 0}
+figure{margin:0}img{display:block;width:100%;border:1px solid var(--line);border-radius:8px}figcaption{font-size:14px;color:var(--soft);margin-top:4px}
+.wide{display:grid;gap:16px}
+button{font:500 16px/1.15 inherit;font-family:inherit;min-height:46px;padding:6px 18px;border:1.5px solid var(--ink);border-radius:8px;background:var(--bg);color:var(--ink);cursor:pointer}
+[aria-pressed=true]{background:var(--go);border-color:var(--go);color:var(--on)}:focus-visible{outline:3px solid var(--go);outline-offset:2px}
+textarea{font:16px/1.4 inherit;font-family:inherit;display:block;width:100%;max-width:680px;min-height:90px;margin-top:4px;border:1.5px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);padding:10px}
+footer{padding-block:28px 60px}#saved{color:var(--soft);min-height:1.5em}
+@media(max-width:760px){.pics{grid-template-columns:repeat(var(--n,1),minmax(0,1fr))}.pics:not([style]){grid-template-columns:minmax(0,310px)}.wide{grid-column:1/-1}}
+</style></head><body>
+<header class="in"><h1>Choose by picture, then fine-tune</h1><p>Shapes, patterns and ready designs leave the classic sections in all three ideas. The classic controls then only adjust what you chose. The pictures come from the real editor, with the giraffe on a cat.</p></header>
+<main>
+<section><div class="in"><h2>1. A bar above the drawing</h2><p>Three buttons that are always there. Each opens the large window that is already on the GitHub copy.</p><p><b>Good:</b> the smallest change, and the panel stays as you know it. <b>Weak:</b> the window covers your drawing while you choose, and phones lose one row of drawing.</p>
+<div class="pics"><figure><img src="phone-1.png" alt="Phone with three buttons above the drawing"></figure><div class="wide"><figure><img src="desk-1.png" alt="Computer with three buttons above the drawing"></figure></div></div><button data-a="1">Choose 1</button></div></section>
+<section><div class="in"><h2>2. A switch: Choose or Adjust</h2><p>The panel has two sides. Choose shows only pictures, in three tabs. Adjust shows only the classic controls. You never see both at once.</p><p><b>Good:</b> the clearest split, and the drawing stays in sight, so each tap shows its result at once. <b>Weak:</b> one more tap to get from one side to the other.</p>
+<div class="pics" style="--n:2"><figure><img src="phone-2.png" alt="Phone, side Choose with a grid of patterns"><figcaption>Choose</figcaption></figure><figure><img src="phone-2b.png" alt="Phone, side Adjust with the classic controls"><figcaption>Adjust</figcaption></figure><div class="wide"><figure><img src="desk-2.png" alt="Computer, side Choose"><figcaption>Choose</figcaption></figure><figure><img src="desk-2b.png" alt="Computer, side Adjust"><figcaption>Adjust</figcaption></figure></div></div><button data-a="2">Choose 2, recommended</button></div></section>
+<section><div class="in"><h2>3. A strip of pictures</h2><p>The pictures are always visible: at the left on a computer, in a row to swipe on a phone.</p><p><b>Good:</b> nothing is hidden, and it invites to try. <b>Weak:</b> it takes room from the drawing all the time, and 36 ready designs are a long strip.</p>
+<div class="pics"><figure><img src="phone-3.png" alt="Phone with a row of patterns between drawing and controls"></figure><div class="wide"><figure><img src="desk-3.png" alt="Computer with a column of patterns at the left"></figure></div></div><button data-a="3">Choose 3</button></div></section>
+</main>
+<footer class="in"><label for="note">Anything to change or to mix?<textarea id="note" maxlength="1500"></textarea></label><p id="saved" role="status"></p></footer>
+<script type="module">
+const $ = (i) => document.getElementById(i), KEY = 'gallery-place', got = {}, dirty = new Set(), busy = {}, say = (t) => { $('saved').textContent = t; }; let db = null, ready = false, noteT;
+try { Object.assign(got, JSON.parse(localStorage.getItem(KEY) || '{}')); } catch {}
+const show = () => { document.querySelectorAll('[data-a]').forEach((b) => b.setAttribute('aria-pressed', got.place === b.dataset.a)); if (document.activeElement !== $('note')) $('note').value = got.note || ''; };
+const push = async (id) => { if (!db || !ready || busy[id]) { dirty.add(id); return; } busy[id] = true; dirty.delete(id); try { await db.doc('answers/' + id).set({ v: got[id] || '' }); say('Saved'); } catch { dirty.add(id); busy[id] = false; say('Not saved, only in this browser'); return; } busy[id] = false; if (dirty.has(id)) push(id); };
+const set = (id, v) => { got[id] = v; try { localStorage.setItem(KEY, JSON.stringify(got)); } catch {} show(); push(id); };
+addEventListener('click', (e) => { const b = e.target.closest('[data-a]'); if (b) set('place', got.place === b.dataset.a ? '' : b.dataset.a); });
+$('note').addEventListener('input', () => { clearTimeout(noteT); noteT = setTimeout(() => set('note', $('note').value), 600); });
+show(); db = await (window.claude?.use?.('db') ?? null);
+if (!db) say('Your choice stays in this browser only'); else db.collection('answers').onSnapshot((s) => {
+  if (s.metadata?.fromCache) return; const seen = new Set(); for (const d of s.docs) { seen.add(d.id); if (!dirty.has(d.id) && !busy[d.id]) got[d.id] = String(d.data().v || ''); }
+  if (!ready) { ready = true; for (const id of [...dirty]) push(id); for (const id in got) if (!seen.has(id) && got[id]) push(id); } show(); if (!$('saved').textContent) say('Your choice is saved');
+}, () => say('Your choice stays in this browser only'));
+</script></body></html>

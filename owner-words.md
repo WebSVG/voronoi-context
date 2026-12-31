@@ -266,3 +266,11 @@ On a separate topic for 3D, 31 December 2026:
 > can I start in paralle a separate topic for 3D expansion, not sure though if this should go to a new webapp url dedicated for 3d or in the same with more sections simply.
 > Idea is to cover 3 ways of going 3D, 2.5D level height of each cell or frame, giving 3d objects where we seed theirmsurface and cut them, and an original new full generated 3d voronoi cells, seeds sampled in 3d space like foam bubbles, not sure what that will give but it's an experiment. I don't want this to turn into a 3d cad tool, as I want minimal high level controls for shape generation and never bring users to manioulate each vertex coordinates.
 > What do you think of this, if you can create a plan with a survey.md and plenty of diagrams svg and sketches and mocks to brainstorm on thismidea first before committing to anything ?
+
+After choosing patterns on the concepts page, 31 December 2026:
+
+> I selected the patterns, best are those who play on real cell shapes and not ones that use them as pixels like zebra and lady bug. The shadow is cool, but that might frighten professionals who need a clean surface to know what they get. we can go that only cells get the color, frame stays contrasted to bkg. I have a propsal, what we change the outline, it shiuld not only cut the cells but really resamples so we see a new cells layout, although we do not have now layout only shapes that do not change the cells, maybe we should do that, patterns, shapes, and ready combos, we just should pay attention not to confuse users too much
+
+On a section of its own for patterns, 31 December 2026:
+
+> yes new pattern section, thanks, but now we have to think on outlines, patterns, and ready designs, maybe somehow dissociated from classical controls, e.g. not in same sections

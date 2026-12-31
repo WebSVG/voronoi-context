@@ -27,7 +27,7 @@ Working assumption, not confirmed: when a choice must favour one audience, maker
 
 - Sections with shortcuts on the edge. They start open, because scrolling is easy, and people may close them. The shortcuts show which sections are on screen, and each one is tied to its section by a background shade. Two soft shades alternate.
 - "Try next" shows pictures of next patterns. "More" follows it with the rare functions.
-- **"Make"** is the section with Frame, Pieces and Lines, as plain buttons without pictures. "Fill" was considered. It means the colour inside a shape in drawing programs, so people would look for colours there. The Make icon shows separate pieces.
+- **"Make"** is the section with Frame, Pieces, Both and Lines, as plain buttons without pictures. "Fill" was considered. It means the colour inside a shape in drawing programs, so people would look for colours there. The Make icon shows separate pieces.
 - **Two modes and no more:** controls at the side, or below the drawing. Below it, the shortcuts are tabs and one section is open at a time over the full width.
 - **The window chooses the mode, a click wins:** narrower than 1.25 times its height means below, otherwise at the side. Only a choice against the window is stored, in the browser. A click on the mode that suits the window makes it automatic again, so no third setting is needed.
 - **Resize grips:** small grey bars at the right and at the bottom. There is no diagonal one.
@@ -51,8 +51,11 @@ Working assumption, not confirmed: when a choice must favour one audience, maker
 
 ## Outline and shape library
 
-- Order: the four simple outlines, the **Shape library**, then Import and **Reset all**. Reset all brings back the first outline and all first settings, only the unit stays. Undo brings the design back. The library button is wide and shows six small designs, others on each visit, so that people expect many.
-- It opens a window with all designs in four groups, each with a title, an idea for use and a short story. A click loads the whole design, and Undo brings the old one back.
+- Order: the four simple outlines, the **Gallery**, then Import and **Reset all**. Reset all brings back the first outline and all first settings, only the unit stays. Undo brings the design back. The Gallery button is wide and shows six small designs, others on each visit, so that people expect many.
+- **Gallery** is one window with three tabs, and each says what it changes. Shapes change the outline, patterns the cells and their colours, ready designs everything. Its button under Outline is a temporary place, see [the plan](../plans/2026-12/31/gallery-place/plan.md).
+- **A new outline gets new cells.** They are placed again and not only cut. A pattern stays on and is placed again too.
+- **Patterns** use real cell shapes and don't use cells as pixels. They never change outline or size. One thing places the cells at a time: a pattern, Follow the outline, or Smaller cells at.
+- The tab Ready designs shows all designs in four groups, each with a title, an idea for use and a short story. A click loads the whole design, and Undo brings the old one back.
 - Only designs where the cells add something: they match the outline or have an order of their own. No small regular cells that are only placed, and nothing too edgy. Six designs are there in two versions.
 - Each design has a reference that never changes, because links use it.
 
@@ -60,8 +63,9 @@ Working assumption, not confirmed: when a choice must favour one audience, maker
 
 - **Same look as the classic editor at the start,** so that its users feel at home: Pieces is the default, in the classic violet `#d3cfdd`. Links made before this change still open as a frame.
 - **Blue theme.** The colours are in the first lines of `app/style.css`. The pictures of the guides get theirs from `app/guide/make.mjs`.
-- **Light, Dark or System,** with System at the start. One small button beside the user guide goes through the three and shows one icon, the current setting, dark on a light bar and light on a dark one. From System, the first click goes to the look opposite to the system's, the next to the other one, and the third back to System. The browser remembers the choice, and the guide page follows. The pattern keeps its colours in the dark theme.
-- **Two colours, cells and frame.** Pieces have one colour with a picker, or "Randomize colours". The frame colour is everything between and around the cells. It starts white for Pieces and, by Claude's choice, dark blue for Frame, until a colour is picked. Then both use it. Openings of a frame show the cells colour on the screen only. Lines have no colours.
+- **Light, Dark or System,** with System at the start. One small button beside the user guide goes through the three and shows one icon, the current setting, dark on a light bar and light on a dark one. From System, the first click goes to the look opposite to the system's, the next to the other one, and the third back to System. The browser remembers the choice, and the guide page follows. The cells keep their colours in the dark theme.
+- **What you see is what is saved.** The drawing has no shadow and shows only the parts in the file, on a clean surface. A frame has empty openings, pieces have nothing between them, and **Both** shows the two together.
+- **Cells carry the colours,** one or a palette of up to six. The frame has one colour in contrast to the background, dark in the light theme and light in the dark one, until a colour is picked. Lines have no colours. Older pieces with a frame colour open as Both.
 - **Icon:** white cells in a blue frame, readable on dark and light browser tabs. Also as `favicon.ico`, and as `app/icon-180.png` for the home screen of a phone.
 
 ## Guides and links
@@ -76,7 +80,7 @@ Working assumption, not confirmed: when a choice must favour one audience, maker
 ## Files
 
 - SVG and DXF have the real size. An SVG states the size in mm and uses coordinates that are right at 96 dpi. DXF is in mm. Corners are true arcs in both.
-- An SVG of pieces keeps the colour of each cell. It gets the frame as one shape below them (`id="frame"`) only when a colour other than white was picked, so files for cutting stay as they were. An SVG of lines is always black. DXF has no colours.
+- An SVG of pieces keeps the colour of each cell. An SVG of both also has the frame as one shape below them (`id="frame"`). An SVG of lines is always black. DXF has no colours.
 - SVG import reads groups, layers, transforms, basic shapes, several shapes and holes.
 - Links and design files keep a design. Seeds of the classic editor still open.
 - **Displacement and turbulence** are in a picture mode that switches CAD export off.
