@@ -35,7 +35,7 @@ for (const t of TEXTS) {
   if (t.dropped) continue;
   for (const old of BOTH[t.ref] ? [false, true] : [false]) {
     const ref = t.ref + (old ? 'b' : ''), raw = { ...J[t.ref + (old ? '-1' : '')] }; if (!old && t.first) raw.follow = true;
-    const title = t.title + (old ? ', ' + BOTH[t.ref] : ''); raw.custom = { ...raw.custom, name: title };
+    const title = t.title + (old ? ', ' + BOTH[t.ref] : ''); raw.custom = { ...raw.custom, name: title }; if (ref === 'A01') Object.assign(raw, { palette: ['#f08a3c', '#ffc83d'], parts: [0, 0, 1, 1, 0, 0, 0] }); // orange wings above, yellow below
     const a = JSON.stringify(raw) + '\n', b = picture(raw, ref); bytes += a.length + b.length; writeFileSync(new URL(ref + '.json', out), a); writeFileSync(new URL(ref + '.svg', out), b);
     list.push({ ref, title, group: t.group, use: t.use, story: STORY[t.ref] || t.story });
   }

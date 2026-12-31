@@ -30,6 +30,8 @@ Ideas to think about, not decided. They can be combined.
 | 5. From a picture | Drops a picture. Each cell takes the colour below its centre | Mosaics | The picture itself doesn't fit in a link |
 | 6. Brush | Paints over cells with one colour | Last corrections | Tedious as the main way, and lost with a new pattern |
 
+Option 4 is there since 31 December 2026 for ready designs, see [the butterfly](../../31/butterfly-colours/plan.md). There is no way yet to set it for an imported SVG.
+
 Recommended to look at first: 1, because it improves the button that exists, and 4, because it gives the butterfly its two colours. 6 only later, if at all.
 
 ## Links

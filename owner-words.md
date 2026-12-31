@@ -324,3 +324,7 @@ On the lift slider and native Rust on the phone, 31 December 2026:
 > yeah keep lift slider. why is connection to [the debug server] when changing pebbles,... long waiting times of working it out many seconds, is that network or what ?
 
 > it actually only happens in native rust, the web assembly is instant, does that make sense ? or a bug ?
+
+On the colours of the butterfly, 31 December 2026. The same message had two points on the 3D page:
+
+> - colors, I think we now support color per cell I think, if we can allow the butterfly to have its original design of different colors for up and bottom wings yellow orange.
