@@ -318,3 +318,9 @@ After trying the 3D page, 31 December 2026:
 > In height, maybe another slider can offset them all together off the plate, not sure if worth it.
 > Move freely changes nothing.
 > If we can add the 3d link in 2d, or is it not implemented yet, that'd be good, place it strategically visible e.g. next user guide or so
+
+On the lift slider and native Rust on the phone, 31 December 2026:
+
+> yeah keep lift slider. why is connection to [the debug server] when changing pebbles,... long waiting times of working it out many seconds, is that network or what ?
+
+> it actually only happens in native rust, the web assembly is instant, does that make sense ? or a bug ?

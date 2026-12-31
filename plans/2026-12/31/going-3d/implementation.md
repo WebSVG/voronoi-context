@@ -26,6 +26,8 @@ Online at <https://websvg.github.io/voronoi/3d/>, commit `50fde34`. Not on the F
 
 Second round, commit `0426f7f`: lift, Turn, Move and zoom, the 3D link in 2D. Lifted solids are closed and larger by exactly the lift in all 44 designs. The top bar of 2D was measured from 320 to 1400 pixels with `source/bar-test.mjs`.
 
+Third round, commit `3c8222d`: points are shared, native Rust is quicker on a phone, see [speed.md](speed.md). The owner keeps the lift slider.
+
 ## Files of the brainstorm
 
 | File | What it holds |

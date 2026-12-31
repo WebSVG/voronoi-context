@@ -69,7 +69,7 @@ Recommended start: the 3D page with Height. It uses the exact engine, needs no h
 | Ideas for Height | All six stay: skyline, pebbles, facets, raised frame, bowl, picture |
 | Ideas for Skin and Foam | Open, on the page |
 | Turning only at first, freer movement perhaps later as an option | Changed after the owner's test: the option **Move freely** showed no effect, so there are now visible Turn, Move and zoom buttons |
-| A slider that lifts all cells off the plate | Asked by the owner, who is not sure it is worth it. Built to try. To be confirmed |
+| A slider that lifts all cells off the plate | Decided by the owner after trying it: it stays |
 | A visible 3D link in 2D, beside the user guide | Decided by the owner, built |
 | Always show progress when it takes time | Decided |
 | Viewer: three.js behind our own layer | Decided by the owner. Reasons in [viewer.md](viewer.md) |
