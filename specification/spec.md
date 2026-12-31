@@ -100,7 +100,8 @@ Working assumption, not confirmed: when a choice must favour one audience, maker
 - **Lift all cells** puts every cell on a straight foot of its own outline, so the solid stays closed. Not for Raised and Hollows.
 - Buttons on the picture: dragging turns or moves the shape, zoom out and in. The mouse wheel and two fingers always zoom. Reset brings the shape back.
 - **2D and 3D are one button with two halves** beside the user guide, on both pages. The filled half is where you are.
-- All 3D calculation is in Rust and runs as WebAssembly in one background worker. No server, and the same version for everyone.
+- Colours from low to high are the same in 2D and in 3D, and always show something, also on a level piece.
+- All 3D calculation is in Rust and runs as WebAssembly in one background worker. Up to three more make the pictures for choosing, see [the comparison](../plans/2026-12/31/going-3d/speed.md#pictures-for-choosing-a-shape). No server, and the same version for everyone.
 - The top bar is that of the 2D editor: every shared button has the same place and size. Front, Side and Top stand where 2D has Move, Add and Remove.
 - Undo and redo, one step for each pull of a slider. A guide in eight steps. The controls are beside or below, and 2D and 3D share that choice.
 

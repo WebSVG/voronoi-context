@@ -358,6 +358,13 @@ On one design for 2D and 3D, and on the mock of the button, 31 December 2026:
 > 1 yes of course one design makes sense
 > 2 A two halves, the two buttons with 2d and 3d as icons, but please add highlight to know which one is currently selected somehow, not sure
 
+On colours and speed in 3D, 31 December 2026:
+
+> I took the lotus in 3d ready designs, turned to pebbles then went to 2d, it lost the colors, can you check that ?
+> when ooening the shapes in 3d, every shape gets processed one by one and that takes really long time, does it make sense and is there room to make that in parallel on more workers or something ? is that also already wasm ? please compare if there is any gain before deploying.
+
+> i selected the giraffe tray, went to colors, from high to low, then chose gradient but colors in the viewer did not change
+
 On the public site, 31 December 2026:
 
 > no hurries with the web.app let's work on the github copy and deploy by end of session, I'll tell you or you can remind me when we progress on 3d, no hurroes to deploy on web app

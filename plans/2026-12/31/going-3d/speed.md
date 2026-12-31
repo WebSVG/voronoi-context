@@ -49,6 +49,30 @@ Now the shape is about a quarter of the size and the connection stays open. The 
 
 Measured after that on the owner's phone: 0.4 MB still took 7 to 11 s, while the calculation took 6 to 9 ms. The WiFi link to the phone lost 4 % of the packets, the one to omni none. So the way over WiFi was the cause, not Rust. The page uses only WebAssembly now, which sends nothing.
 
+## Pictures for choosing a shape
+
+The owner saw that the 29 pictures under Shape came one by one and slowly, and asked for a comparison before anything changes. Measured on the page as somebody sees it, on omni slowed down 3 times for an average computer and 6 times for a weak phone. Chrome slows down the page, and each worker waits after a job as long as a slower processor would need. The middle of three runs, in seconds. Single runs differ by about a quarter.
+
+| Way | Lotus, computer, in view | all 29 | Giraffe tray, computer, in view | all 29 | Lotus, phone, in view | all 29 |
+| --- | --- | --- | --- | --- | --- | --- |
+| Before | 4.9 | 18.6 | 1.4 | 4.8 | 5.2 | over 30 |
+| Coarser pictures, those in view first, 1 worker | 1.7 | 7.9 | 1.7 | 5.3 | 3.0 | 19.8 |
+| The same, 2 workers | 1.1 | 4.9 | 1.4 | 3.0 | 1.9 | 13.2 |
+| **The same, 3 workers, chosen** | **1.4** | **3.5** | **1.8** | **3.1** | **2.5** | **10.9** |
+| The same, 4 workers | 1.3 | 3.3 | 0.8 | 2.4 | 1.9 | 12.4 |
+| The same, 6 workers | 1.2 | 2.7 | not measured | not measured | 3.0 | 11.5 |
+
+- It already ran in WebAssembly, in one worker. About three quarters of the time was the solid in Rust.
+- The four numbers of 3 workers for the tray and the phone come from a run a little later than the others. The tray is a light design: its first pictures are not faster than before, only all of them together.
+- On the phone, more than 2 workers gain little, because the page itself draws each picture. 6 are worse for the first ones.
+- "All 29" means scrolling to the end. Pictures far from the view are not made until somebody scrolls there.
+- Finished pictures are kept as long as the design stays the same: opened again, they are there at once.
+- The workers for pictures start only when somebody opens such a page. The shape itself still has one worker of its own.
+
+**A mistake found on the way:** a flat piece with raised bars was cut into fine triangles for a climb that was switched off. The first design had 127,568 triangles instead of 10,696, and its file with 150 cells was 11.0 MB instead of 1.1 MB. All 25 library shapes for it took 1.7 s in Rust and now take 0.1 s, without slowing down.
+
+Run it again: `OLD=<checkout> NEW=<checkout> node pics-compare.mjs 3 lotus` and `node pics-steps.mjs 1,3` in `../ready-3d/source/`.
+
 ## What follows
 
 The owner decided to stop here: one version for all, until someone feels the need for more. The table is a list for that day.

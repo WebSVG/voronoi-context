@@ -59,7 +59,8 @@ What makes no sense is never forbidden and never changes another setting. It res
 | Direction of the roofs without facets | Hidden |
 | How far, with Flat | Rests |
 | Floor 0 with single cells and a form or a rim | 1 mm of floor is used, so that the cells hold together. The page says so |
-| Colours from low to high with Level | The colours of the drawing show. The page says so |
+| Colours from low to high with Level | They go from the edge to the middle. The page says so |
+| Colours of the cells with Raised and floor 0 | Rest. The cells are open, only the bars have a colour. The page says so |
 
 A ready design in 3D replaces all parts, or brings only its relief and form to the user's own drawing. A ready design of 2D has no relief, so the relief and form of the user stay.
 

@@ -1,0 +1,8 @@
+// Low to high colours stay when somebody goes to 2D, as reported by the owner: SITE=<checkout> node colours-test.mjs <folder>
+import { site } from './site.mjs'; const out = process.argv[2], { b, t } = await site('/3d/', 1280, 800, { scale: 1 }), w = (n) => new Promise((r) => setTimeout(r, n)), press = (q) => t.js(`document.querySelector('${q}').click()`);
+const flat = () => t.js(`(()=>{const c=[...document.querySelectorAll('svg path[fill^="#"]')].map(p=>p.getAttribute('fill'));return new Set(c).size+' colours in the drawing, to pick: '+[...document.querySelectorAll('#swatches input')].map(i=>i.value).join(' ')+' | '+document.getElementById('colnote').textContent})()`);
+await press('[data-choose=ready]'); await w(400); await press('[data-ref=lotus]'); await w(1300);
+for (const look of ['pebbles', 'raised']) { await press(`[data-look=${look}]`); await w(900); await t.shot(`${out}/l-${look}-3d.png`); await press('.to3d'); await w(1500); console.log(look, '2D:', await flat()); await t.shot(`${out}/l-${look}-2d.png`);
+  if (look === 'raised') { await t.js(`(()=>{const e=document.querySelector('#swatches input');e.value='#00aa88';e.dispatchEvent(new Event('input',{bubbles:true}))})()`); await w(400); console.log('first colour changed in 2D:', await flat()); await press('[data-do=undo]'); await w(300); console.log('undo:', await flat()); await press('[data-do=one]'); await w(300); console.log('one colour:', await flat()); await press('[data-do=undo]'); await w(300); }
+  await press('.to3d'); await w(1300); }
+console.log('back in 3D', await t.js(`document.getElementById('sum-colours').textContent`), 'errors', t.errors); b.close(); process.exit();

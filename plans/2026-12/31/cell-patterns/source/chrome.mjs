@@ -16,6 +16,6 @@ export async function browser(port=9333){
     if(o.mobile)await send('Emulation.setTouchEmulationEnabled',{enabled:true});
     await send('Page.navigate',{url});await new Promise(r=>setTimeout(r,o.wait||1500));
     const js=async(s)=>{const r=await send('Runtime.evaluate',{expression:s,awaitPromise:true,returnByValue:true});return r.result.exceptionDetails?'ERR '+JSON.stringify(r.result.exceptionDetails).slice(0,400):r.result.result.value};
-    return{js,errors,shot:async(f,full)=>{const r=await send('Page.captureScreenshot',{format:f.endsWith('jpg')?'jpeg':'png',captureBeyondViewport:!!full,...(full?{clip:{x:0,y:0,width:w,height:await js('document.documentElement.scrollHeight'),scale:1}}:{})});fs.writeFileSync(f,Buffer.from(r.result.data,'base64'))},clip:async(f,x,y,w,h)=>{const r=await send('Page.captureScreenshot',{format:'png',clip:{x,y,width:w,height:h,scale:1}});fs.writeFileSync(f,Buffer.from(r.result.data,'base64'))},close:()=>send('Page.close')};
+    return{send,js,errors,shot:async(f,full)=>{const r=await send('Page.captureScreenshot',{format:f.endsWith('jpg')?'jpeg':'png',captureBeyondViewport:!!full,...(full?{clip:{x:0,y:0,width:w,height:await js('document.documentElement.scrollHeight'),scale:1}}:{})});fs.writeFileSync(f,Buffer.from(r.result.data,'base64'))},clip:async(f,x,y,w,h)=>{const r=await send('Page.captureScreenshot',{format:'png',clip:{x,y,width:w,height:h,scale:1}});fs.writeFileSync(f,Buffer.from(r.result.data,'base64'))},close:()=>send('Page.close')};
   }};
 }

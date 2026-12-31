@@ -16,6 +16,12 @@ Status: Open
 | `grid.mjs` | Makes [combine.png](combine.png) |
 | `combine-test.mjs`, `look.mjs` | Try the page and take pictures into a folder |
 
+Second round, commit `f12ee97`, after the owner tried it:
+
+- Colours from low to high were lost in 2D and with raised bars. Now one place works them out for both pages.
+- Gradients did nothing on a level piece, such as the giraffe tray. Now they go from the edge to the middle. `source/gradient-test.mjs` tries gradients on all 20 designs. Whirl bowl, mask and cat have open cells, so there the colours of the cells rest. In the pen holder the coloured cells are at the bottom, seen from the top.
+- The pictures of shapes come faster, see [speed](../going-3d/speed.md#pictures-for-choosing-a-shape).
+
 The first proposals, before the page had these settings:
 
 31 December 2026, by Claude: 20 designs, the page, and a trial of the new settings in Rust. 

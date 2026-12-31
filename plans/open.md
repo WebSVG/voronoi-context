@@ -14,4 +14,4 @@
 | [Smarter cell colours](2026-12/28/colour-management/plan.md) | Owner, thinking | Think about how colours should be chosen. Options are listed |
 | [Plugins for other tools](2026-12/26/plugins/plan.md) | Owner, on hold | Low priority. Research FreeCAD first |
 
-No code is half finished: `next` equals `master`. The GitHub copy holds `61ca289`, Firebase `d479131`. **Firebase waits:** the owner is in no hurry (31 December 2026) and says when. Remind the owner when 3D has moved on.
+No code is half finished: `next` equals `master`. The GitHub copy holds `f12ee97`, Firebase `d479131`. **Firebase waits:** the owner is in no hurry (31 December 2026) and says when. Remind the owner when 3D has moved on.
