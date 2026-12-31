@@ -372,6 +372,10 @@ On the switch and the small pictures, 31 December 2026:
 
 > in the 3d ready designs menu, if you can show icons of : pebbles soap, skyline, lotus, cat
 
+On putting 3D on the public site, 31 December 2026, in the evening:
+
+> please deploy on web.app all perfect thenks
+
 On the public site, 31 December 2026:
 
 > no hurries with the web.app let's work on the github copy and deploy by end of session, I'll tell you or you can remind me when we progress on 3d, no hurroes to deploy on web app

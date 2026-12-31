@@ -24,7 +24,8 @@ After each step run `node tools/check.mjs`, commit here and push. Threads and ch
 3. Commit on `next`, then `git push origin next next:master`. GitHub Pages shows it at <https://websvg.github.io/voronoi/> after about a minute. Browsers may keep the old files for 10 minutes.
 4. Ask the owner to test it there, and wait for the OK for Firebase.
 5. After the OK, from a clean `next` that equals `master`: `npx firebase-tools deploy --only hosting --project voronoi-editor`. It can take over 2 minutes. Don't change files while it runs. A new computer needs `npx firebase-tools login` first, which the owner does.
-6. Check <https://voronoi-editor.web.app/>: `/.git/config` gives 404, `/classic/` and `/app/guide.html` give 200, and the files are the same as the local ones.
+6. Check <https://voronoi-editor.web.app/>: `/.git/config` gives 404, `/classic/` and `/app/guide.html` give 200, and the files are the same as the local ones. Then `node plans/2026-12/31/ready-3d/source/live-test.mjs https://voronoi-editor.web.app/ .cache` goes through 2D and 3D. The first visit after an upload can take 3 seconds.
+   Browsers keep `3d/core.wasm` and the `.webp` pictures for an hour, since `firebase.json` has no rule for them. Add one for `wasm` before the core changes again, or an old core meets new scripts.
 
 `google55d183abe8d7d54b.html` in the root proves to Google that the site is the owner's. Keep it.
 
