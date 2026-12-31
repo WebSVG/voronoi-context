@@ -69,7 +69,7 @@ Working assumption, not confirmed: when a choice must favour one audience, maker
 - **Light, Dark or System,** with System at the start. One small button beside the user guide goes through the three and shows one icon, the current setting, dark on a light bar and light on a dark one. From System, the first click goes to the look opposite to the system's, the next to the other one, and the third back to System. The browser remembers the choice, and the guide page follows. The cells keep their colours in the dark theme.
 - **What you see is what is saved.** The drawing has no shadow and shows only the parts in the file, on a clean surface. A frame has empty openings, pieces have nothing between them, and **Both** shows the two together.
 - **Cells carry the colours,** one or a palette of up to six. The frame has one colour in contrast to the background, dark in the light theme and light in the dark one, until a colour is picked. Lines have no colours. Older pieces with a frame colour open as Both.
-- **A ready design can give each part of its outline a colour,** such as the wings of the butterfly: orange above, yellow below. They stay when the cells change, and end with another outline. Links from before keep their colours.
+- **A ready design can give each part of its outline a colour,** such as the wings of the butterfly: orange above, yellow below, or give areas of one outline a colour, such as the shell of the turtle. They stay when the cells change, and end with another outline. Links from before keep their colours.
 - **Icon:** white cells in a blue frame, readable on dark and light browser tabs. Also as `favicon.ico`, and as `app/icon-180.png` for the home screen of a phone.
 
 ## Guides and links

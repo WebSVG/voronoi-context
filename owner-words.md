@@ -328,3 +328,9 @@ On the lift slider and native Rust on the phone, 31 December 2026:
 On the colours of the butterfly, 31 December 2026. The same message had two points on the 3D page:
 
 > - colors, I think we now support color per cell I think, if we can allow the butterfly to have its original design of different colors for up and bottom wings yellow orange.
+
+On the butterfly of the website, and on more colours, 31 December 2026:
+
+> if you can the  update the butterfly in the repo of this page https://homesmartmesh.github.io/projects/voronoi/
+
+> can we add cell colors where applicable on other animals and other designs, not many but reasonable where it really has a good improvement impression, e.g. dragonfly
