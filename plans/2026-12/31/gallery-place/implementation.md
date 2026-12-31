@@ -6,7 +6,7 @@ Status: Closed
 
 - First section **Choose by picture** and its three pages: `app/library.js`, with `app/icons.js`, `app/sections.js`, `app/main.js` and `app/style.css` in `../voronoi`. The Gallery button under Outline is gone. The guides are updated.
 - Headless Chrome at 1366 × 820, 980 × 700, 1000 × 1000 (dark, controls below), 390 × 844 and 844 × 390: all pictures on the three pages, taking a shape, a pattern, only its colours, only its cells, a ready design, Undo, Reset all and the guide. No errors, no sideways scroll. The 37 automatic tests pass.
-- After the upload to voronoi-editor.web.app the same checks passed there. 149 files are the same as the local ones, `/.git/config` gives 404.
+- After the upload to voronoi-editor.web.app the same checks passed there. 148 files are the same as the local ones, `/.git/config` gives 404.
 - Not tested: a real phone, Safari, Firefox, and choosing a file with Import on the page Shape.
 
 The mock-ups that led to it:
