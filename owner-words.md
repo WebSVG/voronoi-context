@@ -235,3 +235,15 @@ After testing the GitHub copy with the shape library, with two pictures of the g
 
 > the giraf shortcut image has an issue not matching the original, which is luckily the correct one
 > other than that, all good, well placed
+
+On the guide page in Google, 31 December 2026:
+
+> indexing of guide page keeps failing, should we add a site map ? see "Page indexing Page is not indexed: URL is unknown to Google Discovery Sitemaps No referring sitemaps detected Referring page None detected"
+
+On putting the sitemap and robots.txt on voronoi-editor.web.app, 31 December 2026:
+
+> Yeah, go ahead
+
+On the computer for this work, 31 December 2026:
+
+> No that mini pc is no longer in use, please use omni, it is online now, clone the repo under dev, right orga and so on, it has git ssh and gh

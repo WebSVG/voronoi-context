@@ -12,14 +12,18 @@ Outcome: people who find the editor in Google see what it is, with a picture whe
 
 ## Next action, by the owner
 
-In [Search Console](https://search.google.com/search-console), choose voronoi-editor.web.app, paste each address into the top field and click **Request indexing**. The daily quota was used up on 27 and 28 December 2026. Next try: 29 December.
+In [Search Console](https://search.google.com/search-console), choose voronoi-editor.web.app, paste each address into the top field and click **Request indexing**. The daily quota was used up on 27 and 28 December 2026. The guide was still unknown to Google on 31 December.
 
 - `https://voronoi-editor.web.app/`
 - `https://voronoi-editor.web.app/app/guide.html`
 
+When `sitemap.xml` is online, open **Sitemaps** there, enter `sitemap.xml` and click **Submit**. Google may take days or weeks, and a sitemap is no guarantee.
+
 ## Exit checks
 
 - [x] Title, description, picture and main address are on both pages.
+- [ ] `sitemap.xml` and `robots.txt` are on Firebase.
+- [ ] The sitemap is submitted in Search Console, by the owner.
 - [ ] Indexing is requested for both addresses.
 - [x] `favicon.ico` holds a picture larger than 48 pixels.
 - [x] That icon file is on Firebase.
