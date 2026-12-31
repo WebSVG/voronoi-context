@@ -2,7 +2,7 @@
 
 Opened 31 December 2026. [State](implementation.md), [survey](survey.md), [which 3D viewer](viewer.md), [heavy calculation](processing.md)
 
-Outcome of this plan: the owner knows which 3D ideas are worth building, where they live and what comes first. The first choices are made, see [Decisions](#decisions). **Nothing is built, and the owner has not said to start building.**
+Outcome of this plan: the owner knows which 3D ideas are worth building, where they live and what comes first. The first choices are made, see [Decisions](#decisions). **The owner said to start building on 31 December 2026, on the GitHub copy.**
 
 The page to turn, try and choose is [Voronoi in 3D](https://claude.ai/artifact/DLHELTAAe8Kts4v53vDXQ5), private to the owner. Its database holds the answers in `answers`: one entry for each idea (`keep` or `drop`), `place` (`a`, `b`, `c`), `first` (`height`, `skin`, `foam`, `wait`) and `note`. Copy them here when the owner has chosen.
 
@@ -70,9 +70,11 @@ Recommended start: the 3D page with Height. It uses the exact engine, needs no h
 | Ideas for Skin and Foam | Open, on the page |
 | Turning only at first, freer movement perhaps later as an option | Decided |
 | Always show progress when it takes time | Decided |
-| Viewer: three.js behind our own layer | Proposed in [viewer.md](viewer.md) |
-| Rust to WebAssembly, in workers, no server at first | Proposed in [processing.md](processing.md) |
-| What comes first, or not now | Open, on the page |
+| Viewer: three.js behind our own layer | Decided by the owner. Reasons in [viewer.md](viewer.md) |
+| Rust, delivered as WebAssembly only | Decided. The app never depends on a server. Reasons in [processing.md](processing.md) |
+| The same Rust runs natively on the PC behind a local server, as the reference for WebAssembly, so the web app can be debugged against it at any time | Decided |
+| Build the 3D page directly on the GitHub copy. It is a page of its own, so the editor is not disturbed | Decided |
+| What comes first | Height with the viewer, chosen by Claude: smallest step, and Skin and Foam need the same base |
 | Exact polygons for way 1, a field on a grid for ways 2 and 3 | Proposed, technical |
 | 3MF first, STL beside it | Proposed |
 
@@ -82,5 +84,5 @@ Step 1: a new file in `engine/` for heights and one for STL and 3MF, a folder `3
 
 ## Exit checks
 
-- [ ] The owner has chosen, and the choices are written here. Still missing: Skin, Foam, viewer, language, what comes first.
+- [ ] The owner has chosen, and the choices are written here. Still missing: ideas for Skin and Foam.
 - [ ] Each chosen step has a plan of its own, or this one ends with "not now".

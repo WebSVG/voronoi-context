@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Viewer test</title>
+<meta name="claude:search" content="Test page that shows the same Voronoi object in two 3D viewers, three.js and a small own one, turning together. A person picks a lamp, foam, a frame, a vase or stones, changes the material, runs a speed test and says which viewer looks better. Dark stage with two pictures, controls below. Also known as a viewer comparison or benchmark.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;700&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#1d1521);--ink:light-dark(#2b2030,#f3edf5);--soft:light-dark(#6b5f70,#b9acbf);--line:light-dark(#d9d0dc,#4a3c50);--stage:#35263b;--go:light-dark(#b01140,#ff8fa9);--on:light-dark(#fff,#33000f)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Schibsted Grotesk",system-ui,sans-serif;overflow-x:clip}
+.in{max-width:1240px;margin:auto;padding-inline:max(16px,3vw)}
+h1{font-size:clamp(32px,5vw,46px);line-height:1.05;margin:20px 0 8px}h2{font-size:22px;line-height:1.2;margin:0 0 10px}p{margin:0 0 12px;max-width:66ch}
+button{font:500 16px/1.15 "Schibsted Grotesk",system-ui,sans-serif;min-height:44px;padding:6px 14px;border:1.5px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);cursor:pointer}
+button:hover{border-color:var(--ink)}button:disabled{opacity:.5;cursor:default}:focus-visible{outline:3px solid var(--go);outline-offset:2px}
+[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:var(--bg)}[data-verdict][aria-pressed=true]{background:var(--go);border-color:var(--go);color:var(--on)}
+#stage{background:var(--stage);color:#f3edf5;position:relative}
+#two{display:grid;grid-template-columns:1fr 1fr;gap:2px;touch-action:pan-y;cursor:grab;max-width:1500px;margin:auto}#two:active{cursor:grabbing}
+figure{margin:0;position:relative;height:min(62vh,560px)}canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+figcaption{position:absolute;left:16px;top:12px;font-weight:700;pointer-events:none}
+#busy{display:flex;gap:10px;align-items:center;min-height:44px;padding-block:6px;font-size:15px;color:#ddd2e2}
+#busy i{width:18px;height:18px;border-radius:50%;border:3px solid #7a6881;border-top-color:#ff8fa9;animation:s 1s linear infinite;flex:none}#busy.done i{display:none}@keyframes s{to{transform:rotate(1turn)}}@media(prefers-reduced-motion:reduce){#busy i{animation-duration:4s}}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:30px 48px;padding-block:28px 48px}.row{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}.soft{color:var(--soft);font-size:15px}
+table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}td,th{text-align:left;padding:8px 8px 8px 0;border-bottom:1px solid var(--line)}
+@media(max-width:700px){#two{grid-template-columns:1fr}figure{height:38vh}}
+</style></head><body>
+<div class="in"><h1>Which viewer looks better?</h1><p>The same object, twice. Drag to turn both. This is only a test, not the 3D editor.</p></div>
+<div id="stage"><div id="two"><figure><canvas id="a"></canvas><figcaption>three.js</figcaption></figure><figure><canvas id="b"></canvas><figcaption>Viewer of the mock-up</figcaption></figure></div>
+<div class="in"><div id="busy" role="status"><i></i><span id="msg">Loading three.js</span></div></div></div>
+<div class="in grid">
+<section><h2>Object</h2><div class="row" id="ideas"></div><div class="row"><button data-fine="0">Normal</button><button data-fine="1">Fine, about 250,000 triangles</button></div></section>
+<section><h2>Material, three.js only</h2><div class="row"><button data-mat="plastic">Plastic</button><button data-mat="plain">Plain grey</button><button data-mat="resin">Clear resin</button></div><div class="row"><button id="lamp">Light inside</button></div><p class="soft">Plain grey shows only the form, for people who need to see exactly what they get.</p></section>
+<section><h2>Moving</h2><div class="row"><button data-view="front">Front</button><button data-view="side">Side</button><button data-view="top">Top</button><button data-view="reset">Reset</button></div><div class="row"><button id="free">Move freely</button></div><p class="soft">Move freely adds zoom and shifting: wheel and right mouse button, or two fingers. It shows what we could offer later.</p></section>
+<section><h2>Speed on this device</h2><div class="row"><button id="test">Test the speed</button></div><table><thead><tr><th>Viewer</th><th>One picture</th></tr></thead><tbody><tr><td>three.js</td><td id="ta">not tested</td></tr><tr><td>Mock-up</td><td id="tb">not tested</td></tr></tbody></table><p class="soft" id="tnote">Under 16 ms feels smooth. The result is saved for Claude.</p></section>
+<section><h2>Your verdict</h2><div class="row"><button data-verdict="three">three.js is clearly nicer</button><button data-verdict="same">About the same</button><button data-verdict="own">The mock-up is nicer</button></div><p class="soft" id="saved" role="status"></p></section>
+</div>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.187.0/build/three.module.min.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.187.0/examples/jsm/"}}</script>
+<script type="module">
+import { viewer } from './view.js'; import { IDEAS } from './kit.js';
+const $ = (i) => document.getElementById(i), all = (q) => [...document.querySelectorAll(q)];
+const LIST = { lamp: [100, 180], foam: [56, 102], relief: [110, 205], scales: [115, 200], stones: [46, 90] }; // steps for Normal and Fine
+const msg = (t, busy) => { $('msg').textContent = t; $('busy').classList.toggle('done', !busy); };
+const S = { id: 'lamp', fine: 0, mat: 'plastic', lamp: false, free: false };
+$('ideas').innerHTML = Object.keys(LIST).map((id) => `<button data-id="${id}">${IDEAS.find((i) => i.id === id).t}</button>`).join('');
+const marks = () => { for (const [k, v] of [['id', S.id], ['fine', String(S.fine)], ['mat', S.mat]]) all(`[data-${k}]`).forEach((b) => b.setAttribute('aria-pressed', b.dataset[k] === v)); $('lamp').setAttribute('aria-pressed', S.lamp); $('free').setAttribute('aria-pressed', S.free); };
+marks();
+
+// saved results
+let db = null; const keep = async (id, v) => { try { if (!db) throw 0; await db.doc('results/' + id).set(v); $('saved').textContent = 'Saved'; } catch { $('saved').textContent = 'Not saved. Please tell Claude in the chat'; } };
+
+let own = null; try { own = viewer($('b')); } catch (e) { console.warn(e); }
+let T3 = null;
+try {
+  const T = await import('three'), { OrbitControls } = await import('three/addons/controls/OrbitControls.js'), { RoomEnvironment } = await import('three/addons/environments/RoomEnvironment.js');
+  const r = new T.WebGLRenderer({ canvas: $('a'), antialias: true, preserveDrawingBuffer: true }), scene = new T.Scene(), cam = new T.PerspectiveCamera(26.8, 1, 10, 3000); cam.up.set(0, 0, 1);
+  r.toneMapping = T.ACESFilmicToneMapping; r.shadowMap.enabled = true; r.shadowMap.autoUpdate = false; scene.background = new T.Color('#35263b');
+  const pm = new T.PMREMGenerator(r); scene.environment = pm.fromScene(new RoomEnvironment(), 0.04).texture; scene.environmentRotation.set(Math.PI / 2, 0, 0);
+  const sun = new T.DirectionalLight('#fff4e6', 2.6); sun.position.set(-160, -120, 230); sun.castShadow = true; sun.shadow.mapSize.set(2048, 2048); Object.assign(sun.shadow.camera, { left: -130, right: 130, top: 130, bottom: -130, near: 10, far: 700 }); sun.shadow.bias = -0.0004; sun.shadow.normalBias = 0.5; sun.shadow.radius = 5; scene.add(sun);
+  const bulb = new T.PointLight('#ffb45c', 0, 0, 1.6); bulb.castShadow = true; bulb.shadow.mapSize.set(1024, 1024); bulb.shadow.bias = -0.002; bulb.shadow.camera.near = 1; bulb.shadow.camera.far = 700; bulb.shadow.radius = 3; scene.add(bulb);
+  const floor = new T.Mesh(new T.CircleGeometry(1200, 64), new T.MeshStandardMaterial({ color: '#4a3852', roughness: 0.95, envMapIntensity: 0.35 })); floor.receiveShadow = true; scene.add(floor); scene.fog = new T.Fog('#35263b', 520, 1100);
+  const mats = { plastic: new T.MeshPhysicalMaterial({ vertexColors: true, roughness: 0.42, clearcoat: 0.25, clearcoatRoughness: 0.4 }), plain: new T.MeshStandardMaterial({ color: '#b9bcc0', roughness: 0.85 }), resin: new T.MeshPhysicalMaterial({ color: '#dff3ff', roughness: 0.16, transmission: 1, thickness: 6, ior: 1.45, attenuationColor: '#7fc4e8', attenuationDistance: 26 }) };
+  const body = new T.Mesh(new T.BufferGeometry(), mats.plastic); body.castShadow = body.receiveShadow = true; scene.add(body);
+  const c = new OrbitControls(cam, $('two')); c.enableDamping = false; c.maxPolarAngle = Math.PI / 2 - 0.03; c.minPolarAngle = 0.02;
+  T3 = { T, r, scene, cam, c, body, mats, sun, bulb, floor };
+} catch (e) { console.warn(e); msg('three.js could not be loaded here', false); }
+
+let M = null, base = 1; const R0 = () => M.radius * 1.03 * 4.2 * 0.98;
+const size = () => { const k = Math.min(2, devicePixelRatio || 1); for (const id of ['a', 'b']) { const cv = $(id), w = cv.clientWidth, h = cv.clientHeight; if (id === 'a' && T3) { T3.r.setPixelRatio(k); T3.r.setSize(w, h, false); T3.cam.aspect = w / h; T3.cam.updateProjectionMatrix(); } if (id === 'b') { cv.width = Math.round(w * k); cv.height = Math.round(h * k); } } };
+const aspect = () => $('a').clientWidth / $('a').clientHeight;
+const place = (az, el) => { if (!M || !T3) return; base = R0() / Math.min(1, aspect()); T3.c.target.set(...M.centre); T3.cam.position.set(M.centre[0] + base * Math.cos(el) * Math.cos(az), M.centre[1] + base * Math.cos(el) * Math.sin(az), M.centre[2] + base * Math.sin(el)); T3.c.update(); draw(); };
+const drawA = () => T3?.r.render(T3.scene, T3.cam), drawB = () => own?.draw();
+const follow = () => { if (!M || !own || !T3) return; const { cam, c } = T3; own.V.az = c.getAzimuthalAngle(); const d = cam.position.clone().sub(c.target), l = d.length(); own.V.az = Math.atan2(d.y, d.x); own.V.el = Math.asin(d.z / l); own.V.zoom = base / l; M.centre = c.target.toArray(); };
+let asked = false; const draw = () => { if (asked) return; asked = true; requestAnimationFrame(() => { asked = false; if (!M) return; follow(); drawA(); drawB(); }); };
+const look = () => {
+  if (T3 && M) { const { r, body, mats, sun, bulb, scene, floor } = T3; body.material = mats[S.mat]; body.castShadow = true; const on = S.lamp; bulb.intensity = on ? 9000 : 0; bulb.visible = on; sun.intensity = on ? 0.35 : 2.6; scene.environmentIntensity = on ? 0.12 : 0.75; r.toneMappingExposure = on ? 1.1 : 1; scene.background.set(on ? '#150e18' : '#35263b'); scene.fog.color.copy(scene.background); r.shadowMap.needsUpdate = true; }
+  if (own) own.V.glow = S.lamp ? 1 : 0; draw();
+};
+const mode = () => { if (!T3) return; const { c, T } = T3; c.enablePan = c.enableZoom = S.free; $('two').style.touchAction = S.free ? 'none' : 'pan-y'; c.mouseButtons = { LEFT: T.MOUSE.ROTATE, MIDDLE: T.MOUSE.DOLLY, RIGHT: T.MOUSE.PAN }; };
+
+// calculation away from the page: a rough shape first, then the fine one
+const work = new Worker('worker.js', { type: 'module' }); let no = 0, first = true;
+const make = () => { no++; first = true; const [a, b] = LIST[S.id]; const res = S.fine ? b : a; msg('Working out a rough shape', true); work.postMessage({ no, id: S.id, p: {}, res: 40 }); work.postMessage({ no, id: S.id, p: {}, res }); };
+work.onerror = () => msg('The calculation did not start in this browser', false);
+work.onmessage = ({ data: { no: k, id, m, last } }) => {
+  if (k !== no) return; const rough = last === 40, was = M; M = m;
+  if (T3) { const { T, body, floor, bulb } = T3, g = new T.BufferGeometry(), c = new Float32Array(m.col.length), col = new T.Color();
+    for (let i = 0; i < m.deep.length; i++) { const d = m.deep[i], a = 1 - 0.55 * d * d * (3 - 2 * d); col.setRGB(m.col[i * 3], m.col[i * 3 + 1], m.col[i * 3 + 2], T.SRGBColorSpace); c[i * 3] = col.r * a; c[i * 3 + 1] = col.g * a; c[i * 3 + 2] = col.b * a; }
+    g.setAttribute('position', new T.BufferAttribute(m.pos, 3)); g.setAttribute('normal', new T.BufferAttribute(m.nor, 3)); g.setAttribute('color', new T.BufferAttribute(c, 3)); g.setIndex(new T.BufferAttribute(m.idx, 1)); g.normalizeNormals(); g.computeBoundingBox(); body.geometry.dispose(); body.geometry = g; floor.position.z = g.boundingBox.min.z - 0.4; bulb.position.set(...m.centre); if (S.id === 'relief') bulb.position.z += 45; }
+  size(); own?.show(m); look(); if (first && (!was || was.id !== id)) place(-0.95, id === 'relief' ? 0.72 : 0.42); else if (was) draw(); M.id = id; first = false;
+  const n = (m.idx.length / 3).toLocaleString('en'); msg(rough ? `Rough shape, ${n} triangles. The finer one is on its way` : `${n} triangles, worked out in ${(m.ms / 1000).toFixed(1)} s`, rough); window.ready = !rough;
+};
+T3?.c.addEventListener('change', draw);
+const ro = new ResizeObserver(() => { size(); draw(); }); ro.observe($('two'));
+
+// time for one picture: draw, then read one point back, so that the graphics card has really finished
+const clock = async (cv, f) => { const g = cv.getContext('webgl2'), px = new Uint8Array(4), t = []; const one = () => { f(); g.readPixels(0, 0, 1, 1, g.RGBA, g.UNSIGNED_BYTE, px); }; for (let i = 0; i < 5; i++) one(); for (let k = 0; k < 6; k++) { const a = performance.now(); for (let i = 0; i < 8; i++) one(); t.push((performance.now() - a) / 8); await new Promise((ok) => setTimeout(ok, 20)); } return t.sort((a, b) => a - b)[3]; };
+const speed = async () => { const b = $('test'); b.disabled = true; b.textContent = 'Testing'; await new Promise((ok) => setTimeout(ok, 60)); const f = (v) => v < 10 ? v.toFixed(1) + ' ms' : Math.round(v) + ' ms', out = {};
+  if (T3 && M) { out.three = await clock($('a'), drawA); $('ta').textContent = f(out.three); } if (own && M) { out.own = await clock($('b'), drawB); $('tb').textContent = f(out.own); } b.disabled = false; b.textContent = 'Test the speed';
+  let gpu = ''; try { const g = $('a').getContext('webgl2'), e = g.getExtension('WEBGL_debug_renderer_info'); gpu = e ? String(g.getParameter(e.UNMASKED_RENDERER_WEBGL)) : ''; } catch {}
+  const w = Math.round($('a').clientWidth * Math.min(2, devicePixelRatio)); $('tnote').textContent = `Middle of 6 runs, ${w} points wide. Under 16 ms feels smooth.`; await keep('speed-' + Date.now(), { ...out, object: S.id, fine: S.fine, material: S.mat, light: S.lamp, triangles: M ? M.idx.length / 3 : 0, width: w, gpu }); return out; };
+window.speed = speed;
+
+addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return; const d = b.dataset;
+  if (d.id) { S.id = d.id; S.lamp = false; marks(); make(); } else if (d.fine) { S.fine = +d.fine; marks(); make(); } else if (d.mat) { S.mat = d.mat; marks(); look(); }
+  else if (b.id === 'lamp') { S.lamp = !S.lamp; marks(); look(); } else if (b.id === 'free') { S.free = !S.free; marks(); mode(); }
+  else if (d.view && M) { const [a, l] = { front: [-Math.PI / 2, 0.04], side: [0, 0.04], top: [-Math.PI / 2, 1.54], reset: [-0.95, S.id === 'relief' ? 0.72 : 0.42] }[d.view]; if (d.view === 'reset' && S.free) { S.free = false; marks(); mode(); } const f = IDEAS.find((i) => i.id === S.id).way === 1 ? 10 : 0; M.centre = [0, 0, f]; place(a, l); }
+  else if (b.id === 'test') speed(); else if (d.verdict) { all('[data-verdict]').forEach((x) => x.setAttribute('aria-pressed', x === b)); keep('verdict', { v: d.verdict }); } });
+mode(); size(); make();
+try { db = await (window.claude?.use?.('db') ?? null); const v = db && await db.doc('results/verdict').get?.(); const x = v?.data?.()?.v; if (x) all('[data-verdict]').forEach((b) => b.setAttribute('aria-pressed', b.dataset.verdict === x)); } catch {}
+</script></body></html>

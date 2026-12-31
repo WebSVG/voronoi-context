@@ -297,3 +297,9 @@ After the page "Voronoi in 3D", 31 December 2026:
 > Biggest design decisions are :
 > - 3d viewer, this is our main capital, has to be chosen very carefully, based on most powerful and most flexible, ok to invest efforts on customization, can you survey options here and tell me who uses what on web and why and advise a recommendation ?
 > - processing : we're reaching limits now where users start to show slowness in processing, so we need to always be trensparent, with spinners and progress bars. And then if you can assess if processing can profit from wasm acceleration, as we're entering really heavy processing that needs to be state of the art. we could then combine server based processing and an equivalent wasm embedded, what do you think of the direction and if you have ideas on which environment is most appropriate for wasm porting, c++, rust or other ?
+
+On the viewer, Rust and a server, 31 December 2026:
+
+> yeah, I do not intend to become depending on a server, but I want a clean native env on pc host as dev reference for what goes in wasm. Basically I should be able to debug anytime  the webapp served from server running native Rust, then deployment is wasm only.
+> Rust is very good, go ahead, also Three.js
+> Let's simply start on the github copy, given that the 3d is a separate page it won't disturb the existing one anyhow
