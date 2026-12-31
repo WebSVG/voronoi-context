@@ -1,0 +1,10 @@
+Status: Open
+
+# State
+
+31 December 2026, by Claude: built on the branch `voronoi-3d-page` of the website, commit `47e674b`. The [preview](https://claude.ai/artifact/KCfBG98BuTWHkRs9BoozWT) is private to the owner. The public page is unchanged.
+
+- Tried in Chrome at 1280, 390 and 360 pixels, light and dark: slider, filters, slideshow and back button work, no errors.
+- Four links from the gallery were opened on the GitHub copy and showed the right design, three of them also in 3D.
+- Not tested: a real phone, Safari and Firefox.
+- The pictures come from the editor at `61ca289`. When a ready design changes, `scripts/make-gallery.mjs` there makes its picture and link again.

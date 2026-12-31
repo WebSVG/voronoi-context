@@ -361,3 +361,7 @@ On one design for 2D and 3D, and on the mock of the button, 31 December 2026:
 On the public site, 31 December 2026:
 
 > no hurries with the web.app let's work on the github copy and deploy by end of session, I'll tell you or you can remind me when we progress on 3d, no hurroes to deploy on web app
+
+On the project page of the website, 31 December 2026:
+
+> see the project descriptiin in https://homesmartmesh.github.io/projects/voronoi/ now that we went 3d and have a lot more, can we rework and add few things there and at the end a gallery where we can add lots of examples fromreal or rendered 2d and 3d, likemthe slideshiw of the app, that place is its selling point so to say, can even allow a diagram or two or few sketches about the concept, like e.g. height, skin, foam, things like that, not an extensive user guide but a show of cool stuff
