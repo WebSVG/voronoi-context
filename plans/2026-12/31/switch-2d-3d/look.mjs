@@ -1,0 +1,4 @@
+// Pictures of the 2D and 3D button, also dark, and a click from one page to the other: SITE=<checkout> node look.mjs <folder>
+import { site, base } from '../ready-3d/source/site.mjs'; const out = process.argv[2], { b } = await site('/', 1280, 800);
+for (const [n, w, h, o] of [['light', 1280, 420, {}], ['dark', 1280, 420, { dark: true }], ['phone', 390, 420, { mobile: true }], ['phone-dark', 390, 420, { mobile: true, dark: true }]]) { const p = await b.open(base + '/', w, h, { wait: 1200, scale: 2, ...o }); await p.shot(`${out}/z-${n}-2d.png`); await p.js(`document.querySelector('.to3d').click()`); await new Promise((r) => setTimeout(r, 1800)); console.log(n, await p.js(`location.pathname+' '+document.querySelector('#dims [aria-current]').textContent`), p.errors); await p.shot(`${out}/z-${n}-3d.png`); }
+b.close(); process.exit();

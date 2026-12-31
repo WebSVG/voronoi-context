@@ -15,7 +15,11 @@ A is recommended because it shows both answers at once, and works like the other
 
 The section "Change the design in 2D" of the 3D page is gone, as the owner asked.
 
+## What was built
+
+The current half is filled dark, or light in the dark theme, the same way as every other choice in the editor, such as Move. The other half stays plain and blue, like a link. Where the bar has little room, the icons go and the words stay.
+
 ## Exit checks
 
-- [ ] The owner has chosen.
-- [ ] The button is on the GitHub copy, at the same place in 2D and 3D.
+- [x] The owner has chosen: A, with a clear highlight on the current half.
+- [x] The button is on the GitHub copy, at the same place in 2D and 3D.

@@ -69,9 +69,9 @@ A ready design in 3D replaces all parts, or brings only its relief and form to t
 | --- | --- |
 | Which designs stay | Decided by the owner: all 20. Lamp, vase, bracelet and loose stones follow with Skin and Foam |
 | Parts combine by design | Asked by the owner, built as above |
-| 2D and 3D are one design, no copy | Claude's choice, built, **the owner can still change it**. A copy would make "swap any part" stop at the switch |
+| 2D and 3D are one design, no copy | Decided by the owner. A copy would make "swap any part" stop at the switch |
 | All new settings are visible, none hidden under More | Claude's choice, to be tried by the owner |
-| Look of the 2D and 3D button | Open, [mock with four alternatives](../switch-2d-3d/plan.md) |
+| Look of the 2D and 3D button | Decided: two halves, [A of the mock](../switch-2d-3d/plan.md) |
 
 ## Exit checks
 

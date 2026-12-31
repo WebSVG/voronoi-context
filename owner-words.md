@@ -353,6 +353,11 @@ On the switch, the ready designs and combining, 31 December 2026:
 > - awesome, amazing, all 3d ready designs are incredible, please go ahead.
 > now let's think how can we make this combinatoriel, like shape+pattern can be combined that 3d objects can also get the rest reworked with the tool, maybe already yhe case, but that should not be just happening but well thought by design
 
+On one design for 2D and 3D, and on the mock of the button, 31 December 2026:
+
+> 1 yes of course one design makes sense
+> 2 A two halves, the two buttons with 2d and 3d as icons, but please add highlight to know which one is currently selected somehow, not sure
+
 On the public site, 31 December 2026:
 
 > no hurries with the web.app let's work on the github copy and deploy by end of session, I'll tell you or you can remind me when we progress on 3d, no hurroes to deploy on web app
