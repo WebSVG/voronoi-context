@@ -2,7 +2,7 @@
 
 | Plan | Waits for | Next action |
 | --- | --- | --- |
-| [Going 3D: height, skin and foam](2026-12/31/going-3d/plan.md) | Owner | Choose on the page: which of the 20 ideas, where 3D lives, what comes first |
+| [Going 3D: height, skin and foam](2026-12/31/going-3d/plan.md) | Owner | Place and Height are chosen. Next: agree on the viewer and the language, choose the Skin and Foam ideas, say when to start |
 | [Better results in Google](2026-12/27/google-results/plan.md) | Owner | Submit `sitemap.xml` under Sitemaps in Search Console, then request indexing for the guide |
 | [Replies to discussions 41 and 42](2026-12/28/discussion-replies/plan.md) | Owner | 41 is answered. Decide what to say on 42, use as a chart |
 | [Checks that are still missing](2026-12/28/remaining-checks/plan.md) | Anyone with the device | Safari, a real phone, Linux with Wayland, Inkscape |

@@ -1,8 +1,8 @@
 # Going 3D
 
-Opened 31 December 2026. [State](implementation.md), [survey](survey.md)
+Opened 31 December 2026. [State](implementation.md), [survey](survey.md), [which 3D viewer](viewer.md), [heavy calculation](processing.md)
 
-Outcome of this plan: the owner knows which 3D ideas are worth building, where they live and what comes first. **Nothing is built or decided yet.**
+Outcome of this plan: the owner knows which 3D ideas are worth building, where they live and what comes first. The first choices are made, see [Decisions](#decisions). **Nothing is built, and the owner has not said to start building.**
 
 The page to turn, try and choose is [Voronoi in 3D](https://claude.ai/artifact/DLHELTAAe8Kts4v53vDXQ5), private to the owner. Its database holds the answers in `answers`: one entry for each idea (`keep` or `drop`), `place` (`a`, `b`, `c`), `first` (`height`, `skin`, `foam`, `wait`) and `note`. Copy them here when the owner has chosen.
 
@@ -34,11 +34,22 @@ My favourites: raised frame and skyline from way 1, lamp shade and bumpy vase fr
 
 ## Where it lives
 
-Recommended: **B, a 3D page beside the editor** at `/3d/`, with a switch 2D and 3D at the top. Way 1 stays in the 2D editor as one section, Height, that is off at first. The reasons are in the [survey](survey.md#where-it-lives).
+Chosen by the owner: **B, a 3D page beside the editor** at `/3d/`, with a switch 2D and 3D at the top. The whole 3D page is a 3D view, and Height lives there too, not in the 2D editor. The 2D editor gets one section, Go 3D, that shows a few looks. A click switches to 3D and takes the design along.
 
-| 3D page | 2D editor with a height |
+![What comes along](diagrams/switch.svg)
+
+- **Height** takes everything: the same outline, cells, bars and colours. Skin and foam have no outline, so they take only the style.
+- The cells of a height can be changed in 3D as well. The outline is changed in 2D, one click away.
+- Proposed: 3D works on a copy, so the 2D design stays as it was.
+- Both pages have the same address, so the design can be handed over in the browser, without a server.
+
+| 2D editor with the teaser | The same design in 3D |
 | --- | --- |
-| ![3D page](diagrams/screen-3d.svg) | ![2D editor](diagrams/screen-2d.svg) |
+| ![2D editor](diagrams/screen-2d.svg) | ![Height in 3D](diagrams/screen-height.svg) |
+
+With Skin chosen:
+
+![3D page](diagrams/screen-3d.svg)
 
 ![On a phone](diagrams/screen-phone.svg)
 
@@ -46,23 +57,30 @@ Recommended: **B, a 3D page beside the editor** at `/3d/`, with a switch 2D and 
 
 ![Order](diagrams/order.svg)
 
-Recommended start: height. It is small, uses the exact engine, and brings the STL file and the turning view that the later steps need. The sizes of the work are guesses.
+Recommended start: the 3D page with Height. It uses the exact engine, needs no heavy calculation, and brings the viewer and the STL file that the later steps need. Before it comes a small trial of the viewer, see [To test before it is final](viewer.md#to-test-before-it-is-final). The sizes of the work are guesses.
 
 ## Decisions
 
 | Decision | State |
 | --- | --- |
-| Which ideas stay | Open, on the page |
-| Place: A, B or C | Open, on the page |
+| Names: Height, Skin, Foam | Decided by the owner, 31 December 2026 |
+| Place | Decided: B, a 3D page beside the editor |
+| Height in the 3D page, with a teaser in 2D | Asked by the owner, agreed by Claude. To be confirmed on the new pictures |
+| Ideas for Height | All six stay: skyline, pebbles, facets, raised frame, bowl, picture |
+| Ideas for Skin and Foam | Open, on the page |
+| Turning only at first, freer movement perhaps later as an option | Decided |
+| Always show progress when it takes time | Decided |
+| Viewer: three.js behind our own layer | Proposed in [viewer.md](viewer.md) |
+| Rust to WebAssembly, in workers, no server at first | Proposed in [processing.md](processing.md) |
 | What comes first, or not now | Open, on the page |
 | Exact polygons for way 1, a field on a grid for ways 2 and 3 | Proposed, technical |
 | 3MF first, STL beside it | Proposed |
 
 ## Paths in `../voronoi`, if it goes on
 
-Step 1: a new file in `engine/` for heights and one for STL and 3MF, a section in `app/sections.js`, a viewer in `app/`. Steps 2 to 4: a folder `3d/` with its own page. The sitemap and the guide follow.
+Step 1: a new file in `engine/` for heights and one for STL and 3MF, a folder `3d/` with its own page and the viewer, and the teaser in `app/sections.js`. Steps 2 to 4: in `3d/`. The sitemap and the guide follow.
 
 ## Exit checks
 
-- [ ] The owner has chosen, and the choices are written here.
+- [ ] The owner has chosen, and the choices are written here. Still missing: Skin, Foam, viewer, language, what comes first.
 - [ ] Each chosen step has a plan of its own, or this one ends with "not now".

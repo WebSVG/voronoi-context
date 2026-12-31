@@ -67,10 +67,13 @@ Node 22 on the owner's computer, one run each.
 
 - No mesh has an open edge. Some edges are shared by four triangles instead of two, up to 1,830 in the coral. Slicers may complain, so this must be solved before a file is offered.
 - Exact cells by cutting a box: 100 cells in 20 ms, 1,000 cells in 274 ms. Their volumes add up to 100.000000 % of the box.
+- Where the time goes, and how to make it quicker, is in [processing.md](processing.md).
 - The heart is slow because its seeds fill a larger box. Not optimised.
 - **Not tested:** a real print, a slicer, a real phone, Safari, and any imported STL. No file was saved.
 
 ### Libraries
+
+The viewers are compared in [viewer.md](viewer.md).
 
 | Library | For | Licence | Size sent |
 | --- | --- | --- | --- |
@@ -103,6 +106,6 @@ Rules of thumb from [printing guides](https://ultimaker.com/learn/design-for-fff
 | Care | One page, more complex | One repository, one upload | Two uploads, and the engine twice or as a package |
 | Name | Voronoi editor | Voronoi editor, 3D | Free to choose |
 
-**B holds up, with one correction:** way 1 belongs in the 2D editor. It has the same outline, size and cells, and people would look for thickness there. Skin and foam have no outline, no SVG and no DXF, so they fit badly into today's sections.
+**The owner chose B.** I first wanted Height as a section of the 2D editor, because people would look for thickness there. The owner's idea is better: Height lives in the 3D page, and a teaser in 2D leads to it. People still find it, the 2D editor needs no 3D view, and there is only one place that turns.
 
 C can still come later: a page under `/3d/` can move to its own address, with a redirect.

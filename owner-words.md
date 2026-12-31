@@ -287,3 +287,13 @@ After trying the three versions of the section at the top, 31 December 2026:
 After testing "Choose by picture" on the GitHub copy, on voronoi-editor.web.app too, 31 December 2026. By the sense of it, "own" means owl:
 
 > excellent, on shapes menu please rather put : butterfy, cat, own, heart. then deploy yes
+
+After the page "Voronoi in 3D", 31 December 2026:
+
+> The 3d ideas are really amazing, beyond my expectations, we need to leverage that carefull to get the best of it, let's start bit by bit.
+> I like the 3 types, Height, Skin, Foam, insted of complex 2.5 3d and....
+> Now first question, should the the height be in the 2D page or simply swapping to 3D would simply take your 2D design along, and we can tease in a section in the 2D that then when clicking toggles you to the 3d ? as the whole viewer is then 3d no ?
+> Rotate only is good but we might need to relax that in the future otpionally maybe.
+> Biggest design decisions are :
+> - 3d viewer, this is our main capital, has to be chosen very carefully, based on most powerful and most flexible, ok to invest efforts on customization, can you survey options here and tell me who uses what on web and why and advise a recommendation ?
+> - processing : we're reaching limits now where users start to show slowness in processing, so we need to always be trensparent, with spinners and progress bars. And then if you can assess if processing can profit from wasm acceleration, as we're entering really heavy processing that needs to be state of the art. we could then combine server based processing and an equivalent wasm embedded, what do you think of the direction and if you have ideas on which environment is most appropriate for wasm porting, c++, rust or other ?
