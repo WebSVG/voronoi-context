@@ -33,5 +33,5 @@ After each step run `node tools/check.mjs`, commit here and push. Threads and ch
 - The top bar stays one row from 320 to 1280 pixels wide. Only 568 × 320 wraps.
 - A hidden browser window draws slowly or not at all. Set `window.requestAnimationFrame = f => setTimeout(f, 0)` in the test page.
 - The browser keeps modules. Fetch a changed file with `{cache: 'reload'}`, then reload the page.
-- The editor remembers the last design and the theme in the browser. **Start over** under **More** resets the design.
+- The editor remembers the last design and the theme in the browser. **Reset all** under **Outline** resets the design.
 - After a change to the engine, run `node make.mjs` in `../voronoi/app/guide` when the pictures of the guides should change too.

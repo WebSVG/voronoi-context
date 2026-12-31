@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Cell pattern concepts</title>
+<meta name="claude:search" content="Mock concepts for a Voronoi pattern editor. One outline is filled with 17 patterns such as giraffe, turtle and crocodile, each with its own cell spread and colours. A person changes the outline, the concentration and what to take from a pattern, keeps or drops patterns, and chooses between ways to show frame and pieces and between two menus. Also known as a design shortlist or voting page.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@400;500;700&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#14181a);--ink:light-dark(#1b1a17,#f1efe9);--soft:light-dark(#5d5a52,#b3afa4);--line:light-dark(#dcd8cf,#3a3f41);--stage:light-dark(#f0e2c4,#2a2318);--go:light-dark(#8d4a1f,#eba568);--on:light-dark(#fff,#24160a);--drop:light-dark(#8c2f26,#ff9d8d);--desk:#e8eef1}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Familjen Grotesk",system-ui,sans-serif;overflow-x:clip}
+.in{max-width:1240px;margin:auto;padding-inline:max(16px,3vw)}
+h1{font-size:clamp(32px,5vw,50px);line-height:1.05;margin:28px 0 10px;text-wrap:balance}h2{font-size:clamp(26px,3.6vw,36px);line-height:1.1;margin:0 0 12px;text-wrap:balance}h3{font-size:20px;line-height:1.2;margin:0}h4{font-size:16px;margin:0}
+p{margin:0 0 12px;max-width:68ch}section{padding-block:clamp(36px,5vw,64px) 0}
+button{font:500 16px/1.15 inherit;font-family:inherit;min-height:44px;padding:6px 14px;border:1.5px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);cursor:pointer}
+button:hover{border-color:var(--ink)}:focus-visible{outline:3px solid var(--go);outline-offset:2px}
+[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.row{display:flex;flex-wrap:wrap;gap:6px}
+#stage{background:var(--stage);margin-top:18px;padding-block:20px;scroll-margin-top:0}
+#stage .in{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:24px 36px;align-items:center}
+#big svg{display:block;width:100%;height:min(52vh,460px)}
+#ctl{display:grid;gap:14px}#ctl p{margin:4px 0 0}label{display:grid;gap:4px;font-weight:500}
+input[type=range]{width:100%;height:36px;margin:0;accent-color:var(--go)}
+.wall{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr));gap:32px 20px;margin-bottom:36px}
+.wall article{display:flex;flex-direction:column;gap:6px}.wall p{margin:0;font-size:15px;color:var(--soft)}
+.pic{padding:10px;border-color:transparent;background:light-dark(#f4f2ec,#dcd9d0)}.pic svg{display:block;width:100%;height:170px}.pic[aria-pressed=true]{background:light-dark(#f4f2ec,#dcd9d0);border-color:var(--go);outline:2px solid var(--go)}
+.vote{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:auto}
+[data-v=keep][aria-pressed=true],[data-q][aria-pressed=true]{background:var(--go);border-color:var(--go);color:var(--on)}[data-v=drop][aria-pressed=true]{background:var(--drop);border-color:var(--drop);color:var(--bg)}
+.three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin-top:16px}.three>div,.menus>div{display:flex;flex-direction:column;gap:8px}.three p,.menus p{margin:0;font-size:15px}
+.desk{background:var(--desk);border-radius:8px;padding:12px}.desk svg{display:block;width:100%;height:210px}
+.menus{display:grid;grid-template-columns:1fr 1fr;gap:28px 24px;margin-top:16px;max-width:900px}.menus img{display:block;width:100%;border:1px solid var(--line);border-radius:8px}
+.pick{margin-top:auto}
+textarea{font:16px/1.4 inherit;font-family:inherit;width:100%;max-width:680px;min-height:96px;border:1.5px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);padding:10px}
+#saved{color:var(--soft);min-height:1.5em}footer{padding-block:36px 60px}
+@media(max-width:760px){#stage .in{grid-template-columns:minmax(0,1fr)}#big svg{height:38vh}.wall{grid-template-columns:1fr 1fr;gap:26px 12px}.pic{padding:6px}.pic svg{height:120px}.wall button[data-v]{padding-inline:4px}.three{grid-template-columns:minmax(0,1fr)}.desk svg{height:180px}.menus{gap:20px 10px}}
+</style></head><body>
+<header class="in"><h1>One outline, 17 patterns</h1><p>The outline never changes here. A pattern sets where the cells go, how small they are in each place, and their colours. Try an outline, then tap a pattern below.</p></header>
+<div id="stage"><div class="in"><div id="big"></div><div id="ctl">
+<div><h3 id="name"></h3><p id="how"></p></div>
+<div class="row" id="outs" role="group" aria-label="Outline"></div>
+<div class="row" id="takes" role="group" aria-label="Take from the pattern"><button data-take="both">Cells and colours</button><button data-take="cells">Only cells</button><button data-take="colours">Only colours</button></div>
+<label for="dense">Concentration<input type="range" id="dense" min="0.4" max="2" step="0.1" value="1"></label>
+<div><button id="again">Another one like this</button></div>
+</div></div></div>
+<main class="in">
+<section><h2>Which patterns should stay?</h2><p>Keep or drop each one, as you did with the shapes. Tap a picture to see it large at the top.</p><div id="wall"></div></section>
+
+<section id="made"><h2>Frame and pieces should not look the same</h2>
+<p>Both come from the same cut, so on the screen the same areas get the same two colours. The editor always draws the part you do not get as well. Once you pick a frame colour, nothing changes when you swap. Tap to compare:</p>
+<div class="row" id="looks" role="group" aria-label="What you are making"><button data-look="frame">Frame</button><button data-look="pieces">Pieces</button><button data-look="both">Both</button><button data-look="lines">Lines</button></div>
+<div class="three"><div><h4>Today</h4><div class="desk" id="l0"></div><p id="t0"></p></div>
+<div><h4>Way 1: show only what you get</h4><div class="desk" id="l1"></div><p>What is not in the file is empty, so you see the table through it. “Both” is new, for pictures and inlays with two colours. Giraffe and stained glass need it.</p><button class="pick" data-q="look" data-a="way1">Choose way 1, recommended</button></div>
+<div><h4>Way 2: one colour changes sides</h4><div class="desk" id="l2"></div><p>One material colour. It fills the bars for a frame and the cells for pieces, and the rest is white. Simple, but patterns with several colours do not fit in.</p><button class="pick" data-q="look" data-a="way2">Choose way 2</button></div></div></section>
+
+<section><h2>Where patterns go in the menu</h2>
+<p>To avoid a mess, each section answers one question. Outline: which shape? Pattern: which skin, with its colours? Cells: how many, and the fine tuning? Make: what do I cut?</p>
+<div class="menus">
+<div><h4>Menu A: inside Cells</h4><img src="menu-a.png" alt="Panel with the pattern library button at the top of the section Cells and five colours under What you are making"><p>No new section. But a click in Cells also changes the colours, which are further down in Make.</p><button class="pick" data-q="menu" data-a="a">Choose menu A</button></div>
+<div><h4>Menu B: its own section</h4><img src="menu-b.png" alt="Panel with a new section Pattern below Outline. It holds the pattern library, what to take from it, and all colours. Make has only four buttons"><p>One more section, but all colours move there. Make then has only its four buttons.</p><button class="pick" data-q="menu" data-a="b">Choose menu B, recommended</button></div>
+<div><h4>A on a phone</h4><img src="phone-a.png" alt="Menu A on a phone"></div><div><h4>B on a phone</h4><img src="phone-b.png" alt="Menu B on a phone, with eight shortcuts in one row"></div></div>
+<p style="margin-top:20px">In both menus a chosen pattern greys out Evenness and Smaller cells at, because it places the cells itself. “How many” still works, and “Place them freely” gives those settings back.</p></section>
+</main>
+<footer class="in"><label for="note"><span>Anything to change, or a pattern that is missing?</span><textarea id="note" maxlength="1500"></textarea></label><p id="saved" role="status"></p></footer>
+<script type="module">
+import { PATTERNS, GROUPS, make } from './patterns.js';
+import { OUTLINES } from './outlines.js';
+import { pattern, outline, mapRings, toPath, ringPath } from './engine/index.js';
+const $ = (i) => document.getElementById(i), all = (q) => document.querySelectorAll(q), press = (q, f) => all(q).forEach((b) => b.setAttribute('aria-pressed', f(b.dataset)));
+const OUT = [['Box', 'rect', 200, 120], ['Round', 'round', 150, 150], ['Leaf', 'leaf', 210, 120]].map(([t, k, w, h]) => ({ t, w, h, region: outline(k, w, h) })).concat(OUTLINES.map((o) => ({ ...o, region: mapRings(o.rings, ([x, y]) => [x * o.w, y * o.h]) })));
+let out = 0, cur = PATTERNS[2], take = 'both', dense = 1, seed = 3, look = 'frame', run = 0;
+const ring = (o) => o.region.map((r) => ringPath(r)).join(''), cell = (c) => c.paths.map((p) => toPath(p)).join('');
+const wrap = (d, t, s) => `<svg viewBox="-3 -3 ${d.w + 6} ${d.h + 6}" role="img" aria-label="${t}">${s}</svg>`;
+const full = (d, t) => { const o = pattern(d, d.region); return wrap(d, t, `<path fill="${d.bar}" fill-rule="evenodd" d="${ring(o)}"/>${o.cells.map((c) => `<path fill="${d.fill[c.i]}" fill-rule="evenodd" d="${cell(c)}"/>`).join('')}`); };
+const stage = () => { $('big').innerHTML = full(make(cur, OUT[out], { take, dense, seed }), `${cur.t} on ${OUT[out].t}`); $('name').textContent = cur.t; $('how').textContent = cur.how; press('[data-out]', (x) => +x.out === out); press('[data-take]', (x) => x.take === take); press('[data-p]', (x) => x.p === cur.id); };
+$('outs').innerHTML = OUT.map((o, i) => `<button data-out="${i}">${o.t}</button>`).join('');
+$('wall').innerHTML = GROUPS.map((g, i) => `<h3 style="margin:24px 0 14px">${g}</h3><div class="wall">${PATTERNS.filter((p) => p.group === i).map((p) => `<article><button class="pic" data-p="${p.id}" id="pic-${p.id}" aria-label="Show ${p.t} large"></button><h4>${p.t}</h4><p>${p.how}</p><div class="vote"><button data-v="keep" data-of="${p.id}">Keep</button><button data-v="drop" data-of="${p.id}">Drop</button></div></article>`).join('')}</div>`).join('');
+const wall = () => { const me = ++run; const one = (i) => { if (me !== run || !PATTERNS[i]) return; const p = PATTERNS[i]; $('pic-' + p.id).innerHTML = full(make(p, OUT[out]), p.t); setTimeout(one, 0, i + 1); }; one(0); };
+// frame and pieces, on one and the same cut
+const looks = () => {
+  const o0 = OUT[0], g = make(PATTERNS[0], o0, { dense: 0.6 }), one = { ...g, gap: 3.4, rim: 4, round: 45 }, o = pattern(one, o0.region), A = '#c98a4b', B = '#24404d', edge = ring(o), cells = o.cells.map(cell).join('');
+  const li = pattern({ ...one, look: 'lines' }, o0.region), lines = `<path d="${edge}" fill="#fff"/><path d="${edge}${li.lines.map(([a, b]) => `M${a}L${b}`).join('')}" fill="none" stroke="#17242b" stroke-width="1"/>`;
+  const today = `<path fill="${B}" d="${edge}"/><path fill="${A}" d="${cells}"/>`, lift = (d, c) => `<path transform="translate(1.6 2)" fill="#0004" fill-rule="evenodd" d="${d}"/><path fill="${c}" fill-rule="evenodd" d="${d}"/>`;
+  const put = (id, s) => { $(id).innerHTML = wrap(o0, `${look}`, s); };
+  put('l0', look === 'lines' ? lines : today); put('l1', look === 'lines' ? lines : look === 'frame' ? lift(edge + cells, B) : look === 'pieces' ? lift(cells, A) : today);
+  put('l2', look === 'lines' ? lines : look === 'frame' ? `<path fill="${A}" d="${edge}"/><path fill="#fff" d="${cells}"/>` : look === 'pieces' ? `<path fill="#fff" d="${edge}"/><path fill="${A}" d="${cells}"/>` : today);
+  $('t0').textContent = look === 'both' ? 'There is no such choice today. A frame colour turns pieces into this.' : look === 'lines' ? 'Lines stay as they are in every way.' : 'Frame and pieces give the same picture, although the files differ.'; press('[data-look]', (x) => x.look === look);
+};
+// answers: in the page's database, and in this browser as a copy
+const KEY = 'cell-patterns', got = {}; let db = null, ready = false; const busy = {}, dirty = new Set(), say = (t) => { $('saved').textContent = t; };
+try { Object.assign(got, JSON.parse(localStorage.getItem(KEY) || '{}')); } catch {}
+const show = () => { press('[data-v]', (x) => got[x.of]?.v === x.v); press('[data-q]', (x) => got[x.q]?.v === x.a); if (document.activeElement !== $('note')) $('note').value = got.note?.v || ''; };
+const push = async (id) => { if (!db || !ready || busy[id]) { dirty.add(id); return; } busy[id] = true; dirty.delete(id); try { await db.doc('answers/' + id).set({ v: got[id]?.v || '' }); say('Saved'); } catch { dirty.add(id); busy[id] = false; say('Not saved, only in this browser'); return; } busy[id] = false; if (dirty.has(id)) push(id); };
+const set = (id, v) => { got[id] = { v }; try { localStorage.setItem(KEY, JSON.stringify(got)); } catch {} show(); push(id); };
+addEventListener('click', (e) => {
+  const b = e.target.closest('button'); if (!b) return; const x = b.dataset;
+  if (x.out) { out = +x.out; stage(); wall(); } else if (x.take) { take = x.take; stage(); } else if (b.id === 'again') { seed++; stage(); }
+  else if (x.p) { cur = PATTERNS.find((p) => p.id === x.p); stage(); $('stage').scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }); }
+  else if (x.look) { look = x.look; looks(); } else if (x.v) set(x.of, got[x.of]?.v === x.v ? '' : x.v); else if (x.q) set(x.q, got[x.q]?.v === x.a ? '' : x.a);
+});
+let raf = 0, noteT; $('dense').addEventListener('input', () => { dense = +$('dense').value; cancelAnimationFrame(raf); raf = requestAnimationFrame(stage); });
+$('note').addEventListener('input', () => { clearTimeout(noteT); noteT = setTimeout(() => set('note', $('note').value), 600); }); $('note').addEventListener('change', () => { clearTimeout(noteT); set('note', $('note').value); });
+stage(); wall(); looks(); show();
+db = await (window.claude?.use?.('db') ?? null);
+if (!db) say('Your choices stay in this browser only'); else db.collection('answers').onSnapshot((s) => {
+  if (s.metadata?.fromCache) return; const seen = new Set();
+  for (const d of s.docs) { seen.add(d.id); if (!dirty.has(d.id) && !busy[d.id]) got[d.id] = { v: String(d.data().v || '') }; }
+  if (!ready) { ready = true; for (const id of [...dirty]) push(id); for (const id in got) if (!seen.has(id) && got[id].v) push(id); }
+  show(); if (!$('saved').textContent) say('Your choices are saved');
+}, () => say('Your choices stay in this browser only'));
+</script></body></html>

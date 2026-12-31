@@ -252,3 +252,11 @@ On the project instructions, which named a folder of the old computer, 31 Decemb
 
 > Project instructions should be be host specific, although now we can drop mini pc and focus on omni, ryzen.
 > Login done
+
+On the reset, frame and pieces, and patterns for the cells, 31 December 2026. The first line is about indexing in Google:
+
+> its quotas but will retry.
+> now let's focus on other things.
+> - reset, when selecting any design, we should be able to reset all settings and get default shape in outline.
+> similar to what we did in outline, in make we control colors. I do not like that swapping frame and pieces has no visual effect, can we reason about this how to manage it ?
+> I also want to control not the outline but the cells structure and dispertion too. e.g. I have an outline that does not change but I want to change not colors only but also concentration, e.g. think Giraffe, turtule, crocodile, .... many samples that affect both colors but also dispersion sampling but not outline. can you reason on something like that and show me some mock concepts, also how can we introduce that in our menu without creation a mess in colors cells,...

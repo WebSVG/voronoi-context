@@ -51,7 +51,7 @@ Working assumption, not confirmed: when a choice must favour one audience, maker
 
 ## Outline and shape library
 
-- Order: the four simple outlines, the **Shape library**, then Import. The library button is wide and shows six small designs, others on each visit, so that people expect many.
+- Order: the four simple outlines, the **Shape library**, then Import and **Reset all**. Reset all brings back the first outline and all first settings, only the unit stays. Undo brings the design back. The library button is wide and shows six small designs, others on each visit, so that people expect many.
 - It opens a window with all designs in four groups, each with a title, an idea for use and a short story. A click loads the whole design, and Undo brings the old one back.
 - Only designs where the cells add something: they match the outline or have an order of their own. No small regular cells that are only placed, and nothing too edgy. Six designs are there in two versions.
 - Each design has a reference that never changes, because links use it.
