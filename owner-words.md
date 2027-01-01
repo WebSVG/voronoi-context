@@ -477,3 +477,5 @@ On the page for the object in the 3D editor, 1 January 2027. To be discussed bef
 
 > Object and size might need to be more explicit about what it is as it is what turns the 2D into 3D, as after selecting ready designs, user might wonder why we still have to select from 4 Objects, so it has to be clearer that those are not different objects but way how to wrap or turn the 2D to 3D I'm lacking the right word, if you can make me word suggestions first before the change
 > It is also confusing during the object edit that the bent cannot be controleld because it is managed with the highest place, not sure how to mae that clear, e.g. to highlight it or gray it out as it cannot be modified or not sure how to deal with this ? let's discuss before changes
+>
+> also the fact that ready designs are just picked without the hint to the user that they can be edited, I would have expected that editing variable params as mandatory steps so users know, so not sure if it helps to transition through that necessarily, what do you think ?
