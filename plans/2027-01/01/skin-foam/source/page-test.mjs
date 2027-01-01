@@ -9,7 +9,7 @@ const reach = []; const press = async (q) => { n++; await js(`document.querySele
 const below = await js(`document.body.dataset.mode === 'under'`), sec = (id) => below ? `[data-j=${id}]` : `[data-open=${id}]`;
 const show = async (id) => { if (!await js(`document.getElementById('sec-${id}').classList.contains('on')`)) await press(sec(id)); };
 reach.push(['start', await js(shown)]);
-for (const object of ['flat', 'vase', 'lamp']) {
+for (const object of ['flat', 'vase', 'lamp', 'ball']) {
   await show('object'); await press(`[data-object=${object}]`);
   for (const id of await js(`[...document.querySelectorAll('#panel .sec')].filter((s) => !s.hidden && !['sec-start','sec-export'].includes(s.id)).map((s) => s.id.slice(4))`)) {
     await show(id); reach.push([object + ' ' + id, await js(shown)]);
