@@ -1,0 +1,10 @@
+// A browser that has seen the old version and reloads right after the update, with files kept for 10 minutes as on GitHub Pages. Run it in voronoi-context.
+// It needs three copies of the editor in .cache: v-old, v-mid (the update without app/load.js) and v-new
+import http from 'node:http'; import fs from 'node:fs'; import path from 'node:path'; import { browser } from '../../../../2026-12/31/cell-patterns/source/chrome.mjs';
+const T = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.json': 'application/json', '.wasm': 'application/wasm', '.webp': 'image/webp', '.svg': 'image/svg+xml' }, w = (n) => new Promise((r) => setTimeout(r, n)); let dir = 'v-old', hits = 0;
+const s = http.createServer((q, r) => { hits++; let f = path.join('.cache', dir, decodeURIComponent(new URL(q.url, 'http://x').pathname)); if (/[\\/]$/.test(f)) f += 'index.html'; try { const b = fs.readFileSync(f); r.setHeader('content-type', T[path.extname(f)] || 'x/y'); r.setHeader('cache-control', 'max-age=600'); r.end(b); } catch { r.statusCode = 404; r.end(); } }); await new Promise((ok) => s.listen(0, '127.0.0.1', ok)); const base = `http://127.0.0.1:${s.address().port}`;
+const b = await browser(9700 + process.pid % 200);
+for (const page of ['/3d/', '/']) for (const to of ['v-mid', 'v-new']) {
+  const t = await b.open(base + page, 1280, 800, { wait: 2500 }), say = async (n) => console.log(page, n, '| panel', await t.js(`document.getElementById('panel').childElementCount`), await t.js(`(document.getElementById('info') || {}).textContent || ''`), '| requests', hits, t.errors.map((e) => (e.match(/SyntaxError[^"]*/) || [e.slice(0, 90)])[0]));
+  await t.send('Network.enable'); await t.send('Network.setCacheDisabled', { cacheDisabled: false }); await t.send('Network.clearBrowserCache'); dir = 'v-old'; await t.js('localStorage.clear(), sessionStorage.clear()'); await t.send('Page.reload'); await w(2500); await say('old'); dir = to; hits = 0; await t.send('Page.reload'); await w(3500); await say('reload after ' + to); hits = 0; await t.send('Page.reload'); await w(2500); await say('again'); }
+b.close(); process.exit();
