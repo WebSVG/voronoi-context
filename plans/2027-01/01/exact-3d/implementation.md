@@ -35,7 +35,7 @@ What was learned: corners closer than 0.01 mm must be joined in the same way for
 | 1 January 2027, on omni | Result |
 | --- | --- |
 | Library drawings in every relief, 252 mixes | All build |
-| 19 flat ready designs in OpenCascade | All valid, with the size and volume of the picture. One solid each, the butterfly is 7 loose parts |
+| 20 flat ready designs in OpenCascade | All valid, with the size and volume of the picture. One solid each, the butterfly is 7 loose parts |
 | The same in PrusaSlicer, and 3 objects | All closed |
 | Size of STEP | Most 1 to 8 MB. Largest are sunflower with 14 MB and the stone vase with about 12 MB |
 
