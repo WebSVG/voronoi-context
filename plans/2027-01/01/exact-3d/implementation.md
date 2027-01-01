@@ -2,9 +2,29 @@ Status: Open
 
 # State
 
-1 January 2027, by Claude: research, trials and report are done. The owner chose way A the same day. Foam in a ball and in the wall of a vase was tried and works, and so do the first steps of the rescue path. The owner chose CC0 and allowed building on the GitHub copy. Going on: the exact part in Rust, on the branch `twin` of `../voronoi`.
+1 January 2027, by Claude: research, trials and report are done. The owner chose way A the same day. Foam in a ball and in the wall of a vase was tried and works, and so do the first steps of the rescue path. The owner chose CC0 and allowed building on the GitHub copy. The exact part in Rust is done, on the branch `twin` of `../voronoi` (commits `e8857cf` and `5712ed5`). The thread of Skin and Foam puts it into the page. Going on: a lighter STEP for foam in the vase.
 
 Later: a STEP file in a real CAD program, and fewer points for the bent sides, because the vase takes 43 MB.
+
+## The engine part
+
+`core/src/exact.rs` builds one solid of faces and edges for the open net, single or double, around a vase, a lamp shade, a pot or a ring. `core/src/step.rs` writes it as STEP. Triangles come from the same solid, with a largest error in mm. `cargo run --release --example exact -- <folder>` writes six examples.
+
+| 1 January 2027, on omni | Faces | STEP | Triangles at 0.05 mm | Volume in OpenCascade, mm³ | PrusaSlicer |
+| --- | --- | --- | --- | --- | --- |
+| Vase, 150 cells, single | 2,016 | 3.9 MB | 30,388 | 30,707 | one closed part |
+| Vase, double, gap 5 mm | 4,770 | 9.0 MB | 69,894 | 68,300 | one closed part |
+| Lamp shade, 90 cells, single | 1,158 | 2.2 MB | not counted again | 23,285 | one closed part |
+| Lamp shade, double | 2,790 | 5.1 MB | not counted again | 62,608 | one closed part |
+| Vase, 180 square cells, single | 1,818 | 3.3 MB | not counted again | 32,659 | one closed part |
+| Vase, square cells, double | 4,458 | 8.0 MB | 64,856 | 69,975 | not tried |
+
+- OpenCascade reads all six as one valid solid. The first trial took 8 MB for the single vase.
+- `core/tests/exact.rs`: about 600 solids, closed and within the asked error. Without a gap they agree with `roll.rs` in size and volume.
+- On the double net, corners are rounded at most like 0.4, because the windows between the nets need a straight piece of bar.
+- Not tested: a CAD program, a print, and whether thin places of extreme mixes touch each other.
+
+What was learned: corners closer than 0.01 mm must be joined in the same way for all cells, or the solid does not close. A distance along the surface is no error, so only the distance across it may ask for more triangles.
 
 ## The scripts
 
