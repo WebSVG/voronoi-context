@@ -437,3 +437,9 @@ After the three export mocks and the second page on exact shapes, 1 January 2027
 > * so I'd go for such variation menu section from 1 and full view from 2 modified as explained above
 > * License CC0 and add any hints in a small icon or License linkk to click or about where we pack such things
 > * yes keep github copy up to date with any experimentation
+
+After the Double net and STEP came online, asked for a CAD test and what comes next (STEP for flat pieces and the other surfaces first, then Foam, starting with the ball), 1 January 2027:
+
+> - export in 3d could just be a section like the others no ?
+> - I tested double net vase well 12.4 cm
+> please proceed with what you suggest preferr next

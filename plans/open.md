@@ -2,8 +2,8 @@
 
 | Plan | Waits for | Next action |
 | --- | --- | --- |
-| [Exact shapes in 3D](2027-01/01/exact-3d/plan.md) | Owner | Double net and STEP are on the [GitHub copy](https://websvg.github.io/voronoi/3d/). Open a STEP file from there in a CAD program and check its size in mm. After that: foam in Rust |
-| [Skin and Foam](2027-01/01/skin-foam/plan.md) | Claude | Menu B, the export and building are decided. Skin on the vase and the lamp shade, the new menu and the export are on the [GitHub copy](https://websvg.github.io/voronoi/3d/) for the owner to try. Double net and STEP for open nets too. Next: the owner tries them, and somebody opens a STEP file in a CAD program |
+| [Exact shapes in 3D](2027-01/01/exact-3d/plan.md) | Claude | Double net and STEP are on the [GitHub copy](https://websvg.github.io/voronoi/3d/). Going on: STEP for the other surfaces and for flat pieces, on the branch `step-all` of `../voronoi`. Then Foam, starting with the ball |
+| [Skin and Foam](2027-01/01/skin-foam/plan.md) | Claude | Menu B, the export and building are decided. Skin on the vase and the lamp shade, the new menu and the export are on the [GitHub copy](https://websvg.github.io/voronoi/3d/) for the owner to try. Double net and STEP for open nets too. The owner measured the Double net vase: right size. Next: STEP for the other surfaces and flat pieces, then Foam with the ball |
 | [Ready designs in more colours](2026-12/31/butterfly-colours/plan.md) | Owner | Test it on the GitHub copy |
 | [Ready designs in 3D, and free combinations](2026-12/31/ready-3d/plan.md) | Owner | Try all parts on the [GitHub copy](https://websvg.github.io/voronoi/3d/) |
 | [A clearer 2D and 3D button](2026-12/31/switch-2d-3d/plan.md) | Owner | A is built. Try it on the GitHub copy, then close this plan |
