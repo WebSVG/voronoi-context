@@ -2,9 +2,9 @@ Status: Open
 
 # State
 
-1 January 2027, by Claude: research, trials and report are done. The owner chose way A the same day. Foam in a ball and in the wall of a vase was tried and works, and so do the first steps of the rescue path. The owner chose CC0 and allowed building on the GitHub copy. The exact part in Rust is done, on the branch `twin` of `../voronoi` (commits `e8857cf` and `5712ed5`). The thread of Skin and Foam puts it into the page. Going on: a lighter STEP for foam in the vase.
+1 January 2027, by Claude: research, trials and report are done. The owner chose way A the same day. Foam in a ball and in the wall of a vase was tried and works, and so do the first steps of the rescue path. The owner chose CC0 and allowed building on the GitHub copy. The exact part in Rust is done, on the branch `twin` of `../voronoi` (commits `e8857cf` and `5712ed5`). The thread of Skin and Foam puts it into the page. A lighter STEP for foam in the vase is tried and works, still as a trial script.
 
-Later: a STEP file in a real CAD program, and fewer points for the bent sides, because the vase takes 43 MB.
+Later: a STEP file in a real CAD program, and foam in Rust.
 
 ## The engine part
 
@@ -35,7 +35,7 @@ Results go into a folder you name, best in `.cache/`. Needs Node.js 24.
 | `make.mjs <folder>` | Writes the four STEP files and `info.json` with their volumes |
 | `step.mjs` | The STEP writer |
 | `solids.mjs`, `foam-solid.mjs` | The shapes: 2D design with thickness, skin and double net on a vase, foam in a block |
-| `make-curved.mjs <folder> [ball\|wall]`, `foam-curved.mjs` | Foam in a ball and in the wall of a vase |
+| `make-curved.mjs <folder> [ball\|wall\|light]`, `foam-curved.mjs` | Foam in a ball and in the wall of a vase, and the vase with a smaller file |
 | `recognise.mjs`, `recognise-run.mjs` | From triangles to formulas, and its test. Run it like `check-cad.mjs`, with this folder as `file:///` address |
 | `foam-in-model.mjs` | Foam cut out of a model of triangles. Run it the same way |
 | `foam.mjs <folder>` | The bars as 3MF, and how many joints a ball can close |

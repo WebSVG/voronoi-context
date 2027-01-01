@@ -13,7 +13,7 @@ Tried. Every edge belongs to exactly two faces. OpenCascade reads each as one va
 
 - **Ball:** only planes, cylinders, cones, pieces of a ball, lines and circles. The sides of the outer windows point to the centre of the ball. So their straight sides are planes and their round corners are cones.
 - **Wall:** the foam is made in a flat slab that closes in a ring, then bent around the vase. Corners and neighbours stay the same, and every flat side becomes one smooth spline surface. This fits the slider from Skin to Foam, because the depth is simply the thickness of the slab. The foam gets finer where the vase is narrow, and the bars keep their thickness.
-- **Weak point:** 43 MB. Each bent side is stored with 16 to more than 100 points. Fewer would do, not tried.
+- **The file was 43 MB, now it is 17 MB,** or 3.9 MB with gzip. OpenCascade reads it as one valid solid of 52,292 mm³, PrusaSlicer as one closed part in 41 s instead of 80 s. Three changes: bent lines and faces get only as many pieces as it takes to stay within 0.001 mm, the same place is written once, and the sides of the windows go straight from one side of a bar to the other.
 - In the wall, 11 of 170 cells were too small for a window and stay solid. A closed hollow would trap resin or powder.
 
 ## From triangles to formulas
