@@ -59,6 +59,6 @@ It is a plan of its own because the answer counts for every 3D shape, not only f
 1. [x] The owner has chosen A, B or C, and the plan Skin and Foam follows it.
 2. [x] A trial of foam in a ball and in a vase gives one closed solid.
 3. [x] The owner has decided the licence of our objects.
-4. [ ] Before STEP goes online: a file opened in a CAD program, with the right size in mm.
-5. [ ] Exact Skin and Double net on the vase and the lamp shade are on the GitHub copy, with STEP and with triangles by largest error.
+4. [ ] Before STEP goes online: a file opened in a CAD program, with the right size in mm. On the GitHub copy STEP is marked as a trial, so this is still needed before Firebase.
+5. [x] Exact Skin and Double net on the vase and the lamp shade are on the GitHub copy, with STEP and with triangles by largest error.
 6. [x] Foam in the wall of a vase as STEP takes clearly less than 43 MB. It takes 17 MB.
