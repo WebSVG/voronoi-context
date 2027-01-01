@@ -14,7 +14,7 @@ Turn the [Voronoi editor](https://voronoi-editor.web.app/) into the free, precis
 | [WORKFLOW.md](WORKFLOW.md) | The steps from an idea to the live site |
 | [plans/open.md](plans/open.md) | **The current work,** with the next action of each plan |
 | [plans/ideas.md](plans/ideas.md), [plans/closed.md](plans/closed.md) | Wishes nobody started yet, and what was done |
-| [specification/](specification/spec.md) | What the editor does and why, [how it is built](specification/architecture.md) and [how corners are calculated](specification/corners.md) |
+| [specification/](specification/spec.md) | What the editor does and why, [how it is built](specification/architecture.md), [how corners are calculated](specification/corners.md) and [the menu model](specification/menu-model.md) |
 | [research/](research/user-stories.md) | Who uses the editor and what they ask for, from public sources, and [how it can grow](research/growth.md) |
 | [owner-words.md](owner-words.md) | What the owner asked for and answered, word for word |
 

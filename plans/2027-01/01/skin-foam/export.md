@@ -2,15 +2,23 @@
 
 Wish of the owner, 1 January 2027: a full-screen export. It says clearly what is vector, what each format keeps and loses, and shows the resulting object. Triangle formats get a resolution, and the number of triangles follows from it. Mock in [3D menu and export](https://claude.ai/artifact/WWK6mPvjLsUmZfZeUC9m7H), code in [export.js](page/export.js). Facts about the formats: [report](../exact-3d/report.md#who-reads-which-file).
 
-## Three versions
+## The owner's choice, 1 January 2027
+
+**The section of version 1, and the full page of version 2.** In the section, every format shows a close-up without colours, with Vector, Triangles or Formulas, and with points and file size where they are known. Each picture, and one common button, opens the full page. There all formats stand side by side with the red and green marks.
+
+Changes to version 2:
+
+- The design file is a column like the others, clearly marked as a custom format of our own.
+- The switch between close-up and whole stays. It is what helped most.
+- The slider that compares the exact shape with the file is dropped.
+
+### The three versions of the mock
 
 | Version | In the section | Full page | Good | Weak |
 | --- | --- | --- | --- | --- |
-| **1 One tab per format**, recommended | Four small pictures of the exported object, with Vector, Triangles or Formulas | A tab for each, with the object, kept and lost, settings | The formats are in sight before the page opens. Room for settings | Two formats are never seen together |
+| 1 One tab per format | Four small pictures of the exported object, with Vector, Triangles or Formulas | A tab for each, with the object, kept and lost, settings | The formats are in sight before the page opens. Room for settings | Two formats are never seen together |
 | 2 All next to each other | One button | STEP, 3MF and STL as columns, one resolution for both triangle formats | Best overview | Crowded with a fourth format, and on a phone |
 | 3 What is it for? | Print, change in CAD, go on later, something else | The fitting format, and a slider between the exact shape and the file | No knowledge of formats needed, the error is visible | Hides the names of the formats |
-
-Recommended: 1, with the comparison slider of 3. The owner has not chosen yet.
 
 ## What each format keeps
 

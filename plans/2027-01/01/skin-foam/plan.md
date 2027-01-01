@@ -40,10 +40,11 @@ Counted by the page itself at 390 pixels, without the two buttons on the picture
 | Skin first, Foam thought through alongside | Owner, 1 January 2027 |
 | Menu A, B, C or D | **B, One recipe.** Decided by the owner, 1 January 2027 |
 | Only one section open at a time, on the same screen | Owner, 1 January 2027. In the mock |
-| A full-page export that shows what is kept and lost | Owner. Three versions in the mock, 1 recommended. **Open: which one.** [export.md](export.md) |
+| A full-page export that shows what is kept and lost | **Section of version 1, full page of version 2,** with the design file as a column. Decided by the owner, 1 January 2027. [export.md](export.md) |
 | Resolution in mm, triangles as the consequence | Owner. As the largest error, from 0.5 to 0.005 mm: proposed |
-| The model grows: load on attention, side or full screen | Asked by the owner. First version in [menu.md](menu.md#attention-a-first-model) |
-| Count all actions as a tree, and keep the count up to date | Asked by the owner. [menu.md](menu.md#the-tree-of-actions) |
+| The model grows: load on attention, side or full screen | Asked by the owner. First version in [Menu model](../../../../specification/menu-model.md#attention-a-first-model) |
+| Count all actions as a tree, and keep the count up to date | Asked by the owner. [Menu model](../../../../specification/menu-model.md). Since then a design document of its own, without reports unless asked |
+| Build Skin and Double net with menu B, first vase and lamp shade | Allowed by the owner, 1 January 2027, on the GitHub copy only. It follows every experiment from now on. Firebase still needs a new OK |
 | Rare functions as extras, switched on when needed | Liked by the owner. Which ones: open. Proposed first: Depth, exact numbers |
 | No resolution limit, as in 2D: shapes stay formulas as long as possible | Guiding principle of the owner. The bumps of the grid are not acceptable |
 | The grid | **Given up** for our own shapes, with the owner's choice of way A |
