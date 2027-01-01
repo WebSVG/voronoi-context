@@ -4,6 +4,8 @@ Status: Open
 
 1 January 2027, by Claude: review, tests and diagrams are done. The owner chose menu B from four. It is drawn in detail as a working mock with a live tree of actions, object sliders, patterns of the 2D editor rolled around objects, and a cutting plane. No editor code, nothing on the two sites. The grid is given up.
 
+Built the same day on `next`: the vase and the lamp shade with four surfaces, menu B, the cut, the export with 3MF, STL and the design file, CC0. Missing: STEP and the Double net, which come from the branch `twin`.
+
 Later the same day: only one section is open at a time, and Export opens a full page in three versions. The owner chose the section of version 1 and the full page of version 2, and allowed building. Going on in `../voronoi` on `next`.
 
 The pictures `way`, `cut` and `wall` in `page/pic` were taken with commit `ac95f37`. The page no longer makes them.

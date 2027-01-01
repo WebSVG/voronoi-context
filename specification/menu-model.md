@@ -101,3 +101,9 @@ More levels are not better by themselves. [Nielsen Norman Group](https://www.nng
 | Take away | STEP, 3MF, STL, the design | Export, fixed and always in sight. Opens a full page, see [export.md](../plans/2027-01/01/skin-foam/export.md) |
 
 Today's relief with its 30 controls would split into Surface, with pictures, and Fine tune.
+
+## On the real page
+
+Counted by [page-test.mjs](../plans/2027-01/01/skin-foam/source/page-test.mjs) on 1 January 2027, at 1280 × 800: 29 in reach at the start, 37 at most, with Highest place open. On a phone 27 and 35. Before, 76 were in reach at the start.
+
+That is over the proposed limit of 25, because the top bar kept Front, Side, Top, both places of the controls and the two halves of 2D and 3D. The mock had them behind a menu. The panel itself keeps its limit. The sections Form and Highest place exist only for a flat piece.

@@ -20,7 +20,7 @@ After each step run `node tools/check.mjs`, commit here and push. Threads and ch
 
 1. Run `node --test` in `../voronoi/engine`. All tests must pass.
 2. Raise the number in `?v=2` in `index.html` and `app/guide.html` when `style.css`, `main.js` or `theme.js` changed. Otherwise a browser may mix the new page with old files.
-   After a change in `core/`, run `node core/build.mjs` and `node --test core/tests/shapes.test.mjs`, and commit `3d/core.wasm` with it.
+   After a change in `core/`, run `node core/build.mjs` and `node --test core/tests/shapes.test.mjs core/tests/objects.test.mjs`, and commit `3d/core.wasm` with it.
 3. Commit on `next`, then `git push origin next next:master`. GitHub Pages shows it at <https://websvg.github.io/voronoi/> after about a minute. Browsers may keep the old files for 10 minutes.
    The owner wants this copy to follow every experiment, 1 January 2027. Say on the page what is a trial.
 4. Ask the owner to test it there, and wait for the OK for Firebase.
@@ -38,6 +38,7 @@ In `../voronoi/core`: `cargo run --bin dev`, then open <http://localhost:8080/3d
 - Look at every change in both modes (controls at the side and below), in the light and dark theme, on a simulated phone (390 × 844), in the guide inside the editor and on the guide page.
 - The top bar stays one row from 320 to 1280 pixels wide. Only low windows of about 560 to 610 pixels wrap. `plans/2026-12/31/going-3d/source/bar-test.mjs` measures it.
 - A hidden browser window draws slowly or not at all. Set `window.requestAnimationFrame = f => setTimeout(f, 0)` in the test page.
+- After a change of the 3D page, `plans/2027-01/01/skin-foam/source/page-test.mjs <width> <height>` presses every choice, moves every slider and saves every format.
 - The browser keeps modules. Fetch a changed file with `{cache: 'reload'}`, then reload the page.
 - The editor remembers the last design and the theme in the browser. **Reset all** under **Outline** resets the design.
 - After a change to the engine, run `node make.mjs` in `../voronoi/app/guide` when the pictures of the guides should change too.
