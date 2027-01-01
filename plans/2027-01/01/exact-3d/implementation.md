@@ -4,9 +4,9 @@ Status: Open
 
 1 January 2027, by Claude: research, trials and report are done. The owner chose way A the same day. Foam in a ball and in the wall of a vase was tried and works, and so do the first steps of the rescue path. The owner chose CC0 and allowed building on the GitHub copy. The exact part in Rust is done and on the GitHub copy since `9abb934`. A lighter STEP for foam in the vase is tried and works, still as a trial script.
 
-Since `f749252` the GitHub copy saves STEP for every surface and every flat piece, and since `b772ed2` it has the ball of foam. How foam goes on is the owner's choice, asked in [Skin and Foam](../skin-foam/plan.md).
+Since `f749252` the GitHub copy saves STEP for every surface and every flat piece, and since `b772ed2` it has the ball of foam. Foam in the wall of an object is in the engine since `e7a8c1b`, for the GitHub copy only. [Skin and Foam](../skin-foam/plan.md) puts it on the page. The owner has not confirmed this step yet.
 
-Later: a STEP file in a real CAD program, a print, and foam in the wall of a vase in Rust.
+Later: a STEP file in a real CAD program, and a print.
 
 ## The engine part
 
@@ -60,6 +60,23 @@ What was learned: corners closer than 0.01 mm must be joined in the same way for
 - A window in the skin has to stay away from the edges of its cell on both sides of the skin. In the trial script only the inner side counted, so windows could cut each other.
 - Cells too small for a window stay solid, so that no powder is caught.
 - The ball has no flat foot, so a print needs supports or a raft. Not printed yet.
+
+### Foam in the wall of an object
+
+`foam::deep` in `core/src/foam.rs`, branch `foam-wall` of `../voronoi`, commit `e7a8c1b`. One depth in mm leads from one net over two nets to foam. `cargo run --release --example wall -- <folder>` walks through the depths, `cargo test --release --test wall` checks them.
+
+| Material in cm³, bars 2 mm, nets 1.6 mm | One net | 6 mm | 9 mm | 9.3 mm, foam | 10 mm | 12 mm | 14 mm |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| Vase, 124 mm high, 250 cells | 20.5 | 49.9 | 63.5 | 70.4 | 80.9 | 90.7 | 101.5 |
+| Lamp shade, 100 mm high, 150 cells | 14.5 | 41.4 | 54.7 | 53.7 | 67.9 | 76.3 | 83.1 |
+
+- The cells of the net stay outside at every depth. Foam only adds cells below them, and a deeper wall moves none.
+- Foam starts at 0.65 cell widths, or at twice the net plus three bars if that is more. Started earlier, both layers were so flat that the vase jumped from 50 to 85 cm³.
+- Sides between cells are 0.84 bars thick. With a full bar the windows outside became smaller than those of the net. Now the outer net has the same area within 2 % on most of the vase, and 7 to 15 % more near the neck.
+- Seven objects with 12 to 300 cells, honeycomb and squares are closed up to the deepest wall. Lines through five of them find no overlap. Cells without a way out stay solid.
+- OpenCascade reads the lamp at 10 mm and the vase at 10 and 14 mm as one valid solid each.
+- STEP is large: lamp 23 MB, vase 44 to 51 MB, or 10 MB with gzip. That is as much for each face as in the lighter trial, there are only more faces.
+- Solid and triangles for the screen take about 0.25 s for 150 cells and 0.46 s for 250, outside the browser.
 
 ## The scripts
 

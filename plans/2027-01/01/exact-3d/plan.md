@@ -66,3 +66,4 @@ It is a plan of its own because the answer counts for every 3D shape, not only f
 7. [x] Raised bars, pebbles and hollows around an object, and flat pieces in every relief and form, can be saved as STEP.
 8. [x] Foam in a ball is in the engine, with triangles and STEP.
 9. [x] The ball of foam is on the GitHub copy.
+10. [ ] Foam in the wall of an object is on the GitHub copy, with one depth from net to foam.
