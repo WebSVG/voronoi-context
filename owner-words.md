@@ -443,3 +443,12 @@ After the Double net and STEP came online, asked for a CAD test and what comes n
 > - export in 3d could just be a section like the others no ?
 > - I tested double net vase well 12.4 cm
 > please proceed with what you suggest preferr next
+
+After Depth came online, on its automatic changes, and on a place of its own for the settings of an object, 1 January 2027:
+
+> these transitions from one net to double net to foam, are they not subjective ? what is our formula ? do we give fair usage when it is automated or could we prevent some advanced use cases, would it not be more fair if we let selection of the mode independent from depth ? or allow somehow override ?
+> - in the vase export 3mf icon in the menu sectiin not showing the colors although they took some time to render
+> I'm a bit lost, did we drop the slider from skin to foam ? do not change asking only
+> the object section is now having sliders to change the object geometry, that is not what I expected, as I want to isolate object params modification in an own full screen popup, isolated from the other edits e.g. while selecting the object, it can also be customized in a side window with sliders there, basically all objects listed taking full screen , as soon one is selected, it splits and that selected object can be manipulated with sliders, let's have 3 mockups examples on how or where objects param can be handled also how tk be reedited later after selection
+> exact numbers is good, I think we can keep it by default, it does not bother those who do not want to use it
+> I found double net checkbox with the depth slider, but then how do we go from skin to foam? it is ok if we put the concept in question, I just want to discuss it in small iterations

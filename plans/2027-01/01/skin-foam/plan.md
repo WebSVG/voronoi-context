@@ -49,6 +49,10 @@ Counted by the page itself at 390 pixels, without the two buttons on the picture
 | What comes next: STEP for flat pieces and the other surfaces, then Foam, starting with the ball | Approved by the owner, 1 January 2027 |
 | After the ball: foam in the wall of the vase, with one Depth slider from one net over the Double net to foam | Recommended by Claude and built on the GitHub copy. Depth moved from Extras to Surface. Not yet confirmed by the owner |
 | Rare functions as extras, switched on when needed | Liked by the owner. Which ones: open. Proposed first: Depth, exact numbers |
+| Exact numbers are always on, not an extra | Decided by the owner, 1 January 2027 |
+| The 3MF picture in the Export section shows the colours | Asked for by the owner, 1 January 2027 |
+| The settings of an object get a place of their own, apart from the other settings | Wish of the owner, 1 January 2027. Three mock-ups come first, the page stays as it is until a choice |
+| Should people choose one net, two nets or foam themselves, apart from the depth? | Open. The owner finds the change by depth subjective and wants to discuss it in small steps. Proposed: Inside as Auto, One net, Two nets or Foam. Nothing changes before that |
 | No resolution limit, as in 2D: shapes stay formulas as long as possible | Guiding principle of the owner. The bumps of the grid are not acceptable |
 | The grid | **Given up** for our own shapes, with the owner's choice of way A |
 | Objects with a few sliders of their own | Idea of the owner for later. Claude agrees, and it works in the mock |
