@@ -74,7 +74,7 @@ What was learned: corners closer than 0.01 mm must be joined in the same way for
 - Foam starts at 0.65 cell widths, or at twice the net plus three bars if that is more. Started earlier, both layers were so flat that the vase jumped from 50 to 85 cm³.
 - Sides between cells are 0.84 bars thick. With a full bar the windows outside became smaller than those of the net. Now the outer net has the same area within 2 % on most of the vase, and 7 to 15 % more near the neck.
 - Seven objects with 12 to 300 cells, honeycomb and squares are closed up to the deepest wall. Lines through five of them find no overlap. Cells without a way out stay solid.
-- OpenCascade reads the lamp at 10 mm and the vase at 10 and 14 mm as one valid solid each.
+- OpenCascade reads the lamp at 10 mm and the vase at 10 and 14 mm as one valid solid each. PrusaSlicer opens both at 10 mm as one closed part, but takes a minute or more.
 - STEP is large: lamp 23 MB, vase 44 to 51 MB, or 10 MB with gzip. That is as much for each face as in the lighter trial, there are only more faces.
 - Solid and triangles for the screen take about 0.25 s for 150 cells and 0.46 s for 250, outside the browser.
 
