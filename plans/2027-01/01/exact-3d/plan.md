@@ -16,7 +16,7 @@ It is a plan of its own because the answer counts for every 3D shape, not only f
 | Is it the wrong direction? | For our own shapes, yes. Only the grid is wrong, not 3D |
 | Is there a vector format for 3D, like SVG or DXF? | Yes, STEP. A solid is a closed skin of faces, and each face is a formula |
 | Are there libraries? | Yes, OpenCascade above all. We need it for checks, not for building |
-| Can foam be exact too? | Yes. Tried in a block, in a ball and in the wall of a vase |
+| Can foam be exact too? | Yes. The ball is in the engine. A block and the wall of a vase were tried |
 | Does the curve stay exact in the export? | In STEP. Lines, planes, circles and cylinders are exact. Bars bent around a vase are smooth splines. STL and 3MF are always triangles, made from the exact shape |
 | On an imported model, what is a fault and what is wanted? | It can't be known from the shape. So we never smooth unasked |
 
@@ -63,5 +63,6 @@ It is a plan of its own because the answer counts for every 3D shape, not only f
 4. [ ] Before STEP goes online: a file opened in a CAD program, with the right size in mm. On the GitHub copy STEP is marked as a trial, so this is still needed before Firebase. The owner measured the Double net vase at 12.4 cm on 1 January 2027, as it should be. The program is not known.
 5. [x] Exact Skin and Double net on the vase and the lamp shade are on the GitHub copy, with STEP and with triangles by largest error.
 6. [x] Foam in the wall of a vase as STEP takes clearly less than 43 MB. It takes 17 MB.
-7. [ ] Raised bars, pebbles and hollows around an object, and flat pieces in every relief and form, can be saved as STEP.
-8. [ ] Foam in a ball is in the engine, with triangles and STEP.
+7. [x] Raised bars, pebbles and hollows around an object, and flat pieces in every relief and form, can be saved as STEP.
+8. [x] Foam in a ball is in the engine, with triangles and STEP.
+9. [ ] The ball of foam is on the GitHub copy.
