@@ -1,0 +1,6 @@
+//! Rolled nets with a largest error in mm: closed? how many triangles, and the error found between the points: error.exe
+fn main() { let (mut n, mut bad) = (0, 0); println!("{:8} {:>7} {:>10} {:>11} {:>7}", "shape", "asked", "found mm", "triangles", "ms");
+    for (name, s, w, tall, form, count) in [("vase", 1., 84., 124., [0.72, 0.36, 0.34], 150.), ("pot", 0., 80., 95., [0.93, 1.0, 0.0], 90.), ("lamp", 2., 120., 100., [1.0, 0.5, 0.0], 90.), ("bowl", 3., 130., 52., [0.45, 0., 0.], 90.), ("ring", 0., 69., 24., [1., 1., 0.], 60.)] { for look in 0..4 { for seed in 1..4 { for e in [0.5, 0.2, 0.1, 0.05, 0.02, 0.01, 0.005] {
+        let job = [0., s, count, 2.8, 2.4, look as f64, seed as f64, 4., -e, w, tall, 0., 0.6, 1.9, if name == "ring" { 1. } else { 0. }, form[0], form[1], form[2]]; let t = std::time::Instant::now(); let m = trial::run(&job); let ms = t.elapsed().as_secs_f64() * 1e3; let (o, c, v) = m.check(); n += 1; let found = m.note[1] as f64 / 1e6;
+        if o + c > 0 || v <= 0.0 || found > e { bad += 1; println!("{name} {look} {seed} {e}: {o} open, {c} crowded, {v:.0}, {found}") } else if look == 0 && seed == 1 { println!("{name:8} {e:>7} {found:>10.4} {:>11} {ms:>7.1}", m.idx.len() / 3) } } } } }
+    println!("{n} mixes, {bad} wrong"); }

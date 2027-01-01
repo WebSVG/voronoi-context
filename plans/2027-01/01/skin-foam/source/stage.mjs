@@ -10,5 +10,7 @@ if (process.argv[2] === 'pics' || process.argv[2] === 'flat') {
   for (const o in OBJECTS) await take('o-' + o, { object: o, dim: dimsOf(o), count: Math.round(OBJECTS[o].n * 0.8), pal: 'sea' });
   for (const p in PATTERNS) await take('p-' + p, { object: 'pot', dim: dimsOf('pot'), pattern: p, count: 80, bar: 2.6, pal: 'sand' });
   for (const f of ['open', 'pebbles', 'raised', 'hollows']) await take('s-' + f, { object: 'pot', dim: dimsOf('pot'), surface: f, count: 45, bar: f === 'pebbles' ? 1.4 : 3.4, tone: f === 'open' ? 'one' : 'mix', pal: 'sand' });
+  // the same piece as it is in each file
+  const X = await import(pathToFileURL(out + '/export.js')), v = READY[1][2]; for (const k in X.FORMATS) { const f = X.FORMATS[k]; fs.writeFileSync(`${pics}/x-${k}.webp`, Buffer.from((await t.js(`(()=>{S.show({...D.FIRST,...${JSON.stringify({ ...v, err: f.tri ? 0.1 : 0.01 })}},false,${JSON.stringify({ grey: !!f.grey, flat: !!f.tri, lines: f.lines || '' })});S.v.look('near');return S.v.picture()})()`)).split(',')[1], 'base64')); }
   console.log(t.errors); b.close(); s.close(); process.exit();
 }

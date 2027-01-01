@@ -2,7 +2,9 @@ Status: Open
 
 # State
 
-1 January 2027, by Claude: review, tests and diagrams are done. The owner chose menu B from four. It is drawn in detail as a working mock with a live tree of actions, object sliders, patterns of the 2D editor rolled around objects, and a cutting plane. No editor code, nothing on the two sites. The grid is stopped.
+1 January 2027, by Claude: review, tests and diagrams are done. The owner chose menu B from four. It is drawn in detail as a working mock with a live tree of actions, object sliders, patterns of the 2D editor rolled around objects, and a cutting plane. No editor code, nothing on the two sites. The grid is given up.
+
+Later the same day: only one section is open at a time, and Export opens a full page in three versions. Waiting for the owner's choice between them.
 
 The pictures `way`, `cut` and `wall` in `page/pic` were taken with commit `ac95f37`. The page no longer makes them.
 
@@ -12,6 +14,8 @@ The pictures `way`, `cut` and `wall` in `page/pic` were taken with commit `ac95f
 | `source/build.sh` | Builds the trial, natively and as `page/trial.wasm` |
 | `page/tree.js`, `source/tree.mjs` | The tree of actions, and its diagram and numbers. Run `stage.mjs` first |
 | `page/viewer.js` | A copy of the editor's viewer with the cutting plane |
+| `page/export.js`, `source/sizes.mjs` | The three versions of the export, and the sizes of the files |
+| `error.exe` | The largest error in mm of the triangles, and closed solids |
 | `source/bumps.mjs` | The close-ups of the bumps |
 | `source/stage.mjs [pics\|flat]` | Puts the page together, and takes its pictures |
 | `source/check.mjs <folder> [press]` | Opens the page at four widths, and compares each view with the tree. With `press`, tries every object with its sliders, patterns and surfaces |
@@ -19,6 +23,6 @@ The pictures `way`, `cut` and `wall` in `page/pic` were taken with commit `ac95f
 | `source/count.mjs` | Counts the buttons of the two pages of the editor |
 | `check.exe all 0..3`, `depth.exe` | Closed solids for all mixes, and the way from Skin to Foam |
 
-Page check in Chrome at 360, 390, 720 and 1280 pixels, light and dark: no errors, nothing sticks out sideways, every view has as many actions as the tree says, and 195 presses without a failed shape.
+Page check in Chrome at 360, 390, 720 and 1280 pixels, light and dark: no errors, nothing sticks out sideways, every view has as many actions as the tree says, and 213 presses without a failed shape.
 
 Known faults of the trial: see [test.md](test.md#faults-and-what-is-not-tested).

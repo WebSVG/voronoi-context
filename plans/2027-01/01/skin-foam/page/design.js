@@ -35,11 +35,11 @@ const memo = new Map(), cellsOf = (d, o, w, h, form) => {
   const W = 240, L = W * long / (2 * Math.PI), pts = placeSkin({ skin: d.pattern, region: [[[0, 0], [W, 0], [W, L], [0, L]]], w: W, h: L, count: d.count, seed: d.seed }).filter(([x, y]) => x >= 0 && x < W && y >= 0 && y < L), out = pts.flatMap(([x, y]) => [x / W, 1 - y / L]);
   if (memo.size > 20) memo.clear(); memo.set(key, out); return out;
 };
-/** rough: bigger steps, while a slider moves */
+/** rough: bigger steps, while a slider moves. d.err: the largest error in mm, for an export */
 export const job = (d, rough) => {
   const o = OBJECTS[d.object], [w, h, form] = body(d), rolled = 'roll' in o, open = d.surface === 'open', small = { even: 0, low: 0.7, high: -0.7 }[d.small], k = Math.max(1, Math.max(w, h) / 125), step = d.step || (rough ? 1.7 : 0.85) * k, depth = !open ? 0 : d.depth, amount = d.surface === 'pebbles' ? 3.4 : Math.min(2, d.wall * 0.8);
   const more = rolled ? [o.open || 0, ...form, ...(d.own || (d.pattern === 'random' ? [] : cellsOf(d, o, w, h, form)))] : o.grid === 5 ? [w * 0.92, ...heart] : [];
-  if (rolled && !depth) return [0, o.roll, d.count, d.bar, d.wall, ['open', 'pebbles', 'raised', 'hollows'].indexOf(d.surface), d.seed, d.even, 1.5 * k, w, h, small, d.round / 100, amount, ...more];
+  if (rolled && !depth) return [0, o.roll, d.count, d.bar, d.wall, ['open', 'pebbles', 'raised', 'hollows'].indexOf(d.surface), d.seed, d.even, d.err ? -d.err : 1.5 * k, w, h, small, d.round / 100, amount, ...more];
   if (!rolled && !open) return [1, o.grid, d.count, d.bar, d.wall, { pebbles: 1, raised: 3, hollows: 4 }[d.surface], d.seed, d.even, step, w, h, -small, d.round / 150, amount, ...more];
   return [5, rolled ? 10 + o.roll : o.grid, d.count, d.bar, 1000 + depth / 100, d.inside === 'rods' ? 0 : 1, d.seed, d.even, step, w, h, rolled ? small : -small, d.round / 150, d.wall, ...more];
 };

@@ -42,51 +42,70 @@ An action is anything to touch: a button, a picture to choose, a slider or a fie
 | All | How much the page can do |
 | In reach | What can be touched right now, without opening anything, also when it needs scrolling. This is the focus we ask for, and **the number to keep small** |
 | Taps | How many openings lie before an action |
-| Looked at | The sum of what is in reach on the way to an action. A simple measure of effort. It assumes that somebody new looks at everything once |
+| Attention | What somebody takes in on the way to an action and back. See below |
 
 | | Today | B | B with both extras |
 | --- | --- | --- | --- |
-| All actions | 89 | 83 | 88 |
+| All actions | 89 | 95 | 100 |
 | In reach at the start | 76 | 22 | 27 |
 | Of these in the panel | 53 | 10 | 15 |
-| Most in reach at once | 89 | 26 | 31 |
+| Most in reach at once | 89 | 31 | 36 |
 
-Today's 89 and 76 come from the count above. B is not complete: some settings of today's Relief and Form still have to find their place, under Surface and Fine tune.
+Today's 89 and 76 come from the count above. All is higher than today since the full-page export has 12 actions of its own. B is not complete: some settings of today's Relief and Form still have to find their place, under Surface and Fine tune.
 
-An opened part takes the place of the list, so the two don't add up. Opening it below its line, as in the first mock, would put up to 21 actions in the panel in place of 11.
+**One section open at a time,** wish of the owner, 1 January 2027. The list stays where it is, and opening a section closes the one before. So more is in reach than when the part took the place of the list, 31 at most in place of 26, but nobody loses their bearings. The line that was tapped stays under the finger, as far as the section fits.
 
 | View | In the panel or page | In reach in all |
 | --- | --- | --- |
 | Start | 10 | 22 |
 | Ready designs | 9 | 9 |
-| Object | 8 | 20 |
+| Object | 16 | 28 |
 | All objects | 9 | 9 |
-| Pattern | 11 | 23 |
-| Surface | 6 | 18 |
-| Colours | 11 | 23 |
-| Fine tune | 7 | 19 |
-| Extras | 4 | 16 |
+| Pattern | 19 | 31 |
+| Surface | 14 | 26 |
+| Colours | 19 | 31 |
+| Fine tune | 15 | 27 |
+| Extras | 12 | 24 |
+| Export | 14 | 26 |
+| Export, full page | 9 | 9 |
 | Settings | 10 | 25 |
 | Look from | 10 | 25 |
 | Cut | 10 | 26 |
 
-| Task | Today | B | Taps before it |
+### Attention, a first model
+
+The owner wants the model to grow: load on attention, full screen or side. A first version is in `attention()` in [tree.js](page/tree.js). It adds up:
+
+| Part | Counts |
+| --- | --- |
+| Every action that is new to the eye | 1 |
+| What was seen before and stayed in its place | 0.25 |
+| A section opens in the list | 0 |
+| The side is replaced by something else | 4 |
+| A full screen | 8 |
+
+The way back to the object counts too. **The weights are guesses.** They need a test with a few people.
+
+| Task | Part replaces the list | One section open | Taps before it |
 | --- | --- | --- | --- |
-| More cells | 76 | 22 | 0 |
-| Wider bars | 76 | 22 | 0 |
-| Pebbles in place of a net | 76 | 28 | 1 |
-| Honeycomb | 76 | 33 | 1 |
-| A higher vase | not there | 30 | 1 |
-| A bowl in place of the vase | not there | 39 | 2 |
-| Rounder corners | 76 | 29 | 1 |
-| Look inside | not there | 26 | 1 |
+| More cells | 22 | 22 | 0 |
+| Wider bars | 22 | 22 | 0 |
+| Pebbles in place of a net | 44 | 32 | 1 |
+| Honeycomb | 49 | 37 | 1 |
+| A higher vase | 46 | 34 | 1 |
+| A bowl in place of the vase | 67 | 66 | 2 |
+| Rounder corners | 45 | 33 | 1 |
+| Look inside | 32 | 32 | 1 |
+| A file for CAD | 65 | 63 | 2 |
+
+It says: one open section costs less than a part that replaces the list, and a full screen is dear. A full screen must be worth it: many pictures, or an export that explains what is lost.
 
 More levels are not better by themselves. [Nielsen Norman Group](https://www.nngroup.com/articles/flat-vs-deep-hierarchy/) finds deep trees harder to use, and both extremes bad. So frequent actions stay at the start, and only choices with many pictures and rare settings go one tap deeper.
 
 ## Limits for new buttons, proposed
 
 1. The panel has at most 10 actions at the start, and the whole page at most 25.
-2. An opened part replaces the list and has at most 12.
+2. Only one section is open at a time, and the list stays. A section has at most 12. This is the owner's wish, the 12 is proposed.
 3. At most two taps to any function.
 4. A rare function that would add to the first view is an extra, off until it is switched on.
 5. A new function becomes another choice in an existing part. A new part needs the owner's OK.
@@ -106,6 +125,6 @@ More levels are not better by themselves. [Nielsen Norman Group](https://www.nng
 | View | Turn, zoom, cut | On the picture |
 | Form of an object | Height, widest place, neck, wall | Sliders behind Object, at most five |
 | Extra | Depth, exact numbers, later own model, moving cells, 3MF | Switched on under Extras |
-| Take away | STL, later 3MF | Fixed, always in sight |
+| Take away | STEP, 3MF, STL, the design | Export, fixed and always in sight. Opens a full page, see [export.md](export.md) |
 
 Today's relief with its 30 controls would split into Surface, with pictures, and Fine tune.

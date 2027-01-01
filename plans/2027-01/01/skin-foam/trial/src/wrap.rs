@@ -63,9 +63,9 @@ fn seeds(j: &Job, roll: &Roll) -> Vec<P> {
     out
 }
 /// corners become curves; amount 0..1
-fn soft(q: &[P], amount: f64) -> Vec<P> {
+fn soft(q: &[P], amount: f64, tol: f64) -> Vec<P> {
     if amount <= 0.0 { return q.to_vec() } let n = q.len(); let mut out = Vec::new(); let k = amount * 0.5;
-    for i in 0..n { let (a, b, c) = (q[(i + n - 1) % n], q[i], q[(i + 1) % n]); let (s, e) = ([b[0] + (a[0] - b[0]) * k, b[1] + (a[1] - b[1]) * k], [b[0] + (c[0] - b[0]) * k, b[1] + (c[1] - b[1]) * k]); for t in 0..5 { let t = t as f64 / 4.0; let u = 1.0 - t; let p = [u * u * s[0] + 2.0 * u * t * b[0] + t * t * e[0], u * u * s[1] + 2.0 * u * t * b[1] + t * t * e[1]]; if out.last().map_or(true, |l: &P| (l[0] - p[0]).hypot(l[1] - p[1]) > 1e-7) { out.push(p) } } }
+    for i in 0..n { let (a, b, c) = (q[(i + n - 1) % n], q[i], q[(i + 1) % n]); let (s, e) = ([b[0] + (a[0] - b[0]) * k, b[1] + (a[1] - b[1]) * k], [b[0] + (c[0] - b[0]) * k, b[1] + (c[1] - b[1]) * k]); let parts = if tol > 0.0 { let d = (s[0] - 2.0 * b[0] + e[0]).hypot(s[1] - 2.0 * b[1] + e[1]); ((d / 4.0 / tol).sqrt().ceil() as usize).clamp(1, 24) } else { 4 }; for t in 0..=parts { let t = t as f64 / parts as f64; let u = 1.0 - t; let p = [u * u * s[0] + 2.0 * u * t * b[0] + t * t * e[0], u * u * s[1] + 2.0 * u * t * b[1] + t * t * e[1]]; if out.last().map_or(true, |l: &P| (l[0] - p[0]).hypot(l[1] - p[1]) > 1e-7) { out.push(p) } } }
     if out.len() > 1 { let (a, b) = (out[0], out[out.len() - 1]); if (a[0] - b[0]).hypot(a[1] - b[1]) < 1e-7 { out.pop(); } } out
 }
 /// one point for each place on the strip; a full turn further is the same place
@@ -88,7 +88,7 @@ pub fn any(j: &Job, rnd: &mut Rnd) -> (P, [f32; 3]) { let base = if j.shape == 2
 pub fn build(j: &Job) -> Mesh {
     let (open, base, roll, s) = rolled(j);
     let rad: Vec<f64> = s.iter().map(|p| roll.at(p[1])[1]).collect(); let all = cells(&s, roll.long, &|i| j.bar / rad[i], &|i| j.bar * 1.2 / rad[i]);
-    let fine = j.h; let split = |a: P, b: P| ((a[0] - b[0]).hypot(a[1] - b[1]) * (roll.at(a[1])[1] + roll.at(b[1])[1]) / 2.0 / fine - 1e-4).ceil().max(1.0) as usize;
+    let tol = (-j.h).max(0.0); let fine = if tol > 0.0 { 6.0 } else { j.h }; let split = |a: P, b: P| ((a[0] - b[0]).hypot(a[1] - b[1]) * (roll.at(a[1])[1] + roll.at(b[1])[1]) / 2.0 / fine - 1e-4).ceil().max(1.0) as usize;
     let more = |l: &[P]| -> Vec<P> { let mut o = Vec::new(); for i in 0..l.len() { let (a, b) = (l[i], l[(i + 1) % l.len()]); let k = split(a, b); for t in 0..k { let t = t as f64 / k as f64; o.push([a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t]) } } o };
     let mut weld = Weld { map: HashMap::new(), at: vec![] }; let mut m = Mesh::default(); let through = j.look == 0;
     // the bars, as triangles on the strip between shared points; then what fills each cell
@@ -100,7 +100,7 @@ pub fn build(j: &Job) -> Mesh {
             for (t, id) in ids[..n].iter().enumerate() { let f = if p0 == p { t as f64 / n as f64 } else { 1.0 - t as f64 / n as f64 }; if ring.last().map_or(true, |x: &(P, u32)| x.1 != *id) { ring.push(([p0[0] + (q0[0] - p0[0]) * f, p0[1] + (q0[1] - p0[1]) * f], *id)) } } }
         while ring.len() > 1 && ring[0].1 == ring[ring.len() - 1].1 { ring.pop(); } if ring.len() < 3 { continue }
         let q: Vec<P> = b.iter().map(|x| x.0).collect(); let ok = q.len() > 2 && { let (_, ar) = middle(&q); ar * rad[i] * rad[i] > 1.0 };
-        let hole = if ok { more(&soft(&q, j.round)) } else { vec![] }; let c = if ok { middle(&q).0 } else { middle(&ring.iter().map(|x| x.0).collect::<Vec<_>>()).0 };
+        let hole = if ok { more(&soft(&q, j.round, tol / rad[i])) } else { vec![] }; let c = if ok { middle(&q).0 } else { middle(&ring.iter().map(|x| x.0).collect::<Vec<_>>()).0 };
         let ang = |p: P| (p[1] - c[1]).atan2(p[0] - c[0]);
         if !ok { let k = weld.of(c); for t in 0..ring.len() { let (x, y) = (ring[t].1, ring[(t + 1) % ring.len()].1); flat.push([x, y, k]); back.push([x, y, k]); } continue }
         let ids: Vec<u32> = hole.iter().map(|&p| weld.of(p)).collect();
@@ -110,6 +110,23 @@ pub fn build(j: &Job) -> Mesh {
         while x < na || y < nb { let (p, r) = (ring[(a0 + x) % na].1, ids[(b0 + y) % nb]); if y >= nb || (x < na && next(&o, a0, x) <= next(&hole, b0, y)) { flat.push([p, ring[(a0 + x + 1) % na].1, r]); x += 1 } else { flat.push([p, ids[(b0 + y + 1) % nb], r]); y += 1 } }
         loops.push((ids, i, c));
     }
+    // a negative step is the largest error in mm: every side that lies further from the true surface is halved, for both of its triangles at once. The middle of a triangle can be off by 4/3 of its sides, so the sides get 0.72 of it
+    let near = |a: P, b: P| [b[0] + ((a[0] - b[0]) / TAU).round() * TAU, b[1]];
+    let miss = |l: &[(P, f64)]| -> f64 { let mut worst = 0.0f64; for off in [bars, inner] { let mut flat = [0.0; 3]; let mut at = [0.0; 2]; for (p, w) in l { let q = roll.put(*p, off); for k in 0..3 { flat[k] += q[k] as f64 * w; } at[0] += p[0] * w; at[1] += p[1] * w; } let t = roll.put(at, off); worst = worst.max((0..3).map(|k| (t[k] as f64 - flat[k]).powi(2)).sum::<f64>().sqrt()); } worst };
+    if tol > 0.0 {
+        let mut mids: HashMap<(u32, u32), Option<u32>> = HashMap::new();
+        for _ in 0..14 { let mut some = false; let mut next = Vec::with_capacity(flat.len() * 2);
+            for t in &flat { let m = [0, 1, 2].map(|k| { let (a, b) = (t[k].min(t[(k + 1) % 3]), t[k].max(t[(k + 1) % 3])); *mids.entry((a, b)).or_insert_with(|| { let p = weld.at[a as usize]; let q = near(p, weld.at[b as usize]); if miss(&[(p, 0.5), (q, 0.5)]).max(miss(&[(p, 0.75), (q, 0.25)])) <= tol * 0.72 { return None } weld.at.push([((p[0] + q[0]) / 2.0).rem_euclid(TAU), (p[1] + q[1]) / 2.0]); Some(weld.at.len() as u32 - 1) }) });
+                let k = m.iter().filter(|x| x.is_some()).count(); if k == 0 { next.push(*t); continue } some = true;
+                if k == 3 { let m = m.map(|x| x.unwrap()); next.extend([[t[0], m[0], m[2]], [t[1], m[1], m[0]], [t[2], m[2], m[1]], m]); continue }
+                let s = (0..3).find(|&s| m[s].is_some() && (k == 1 || m[(s + 1) % 3].is_some())).unwrap(); let (a, b, c, p) = (t[s], t[(s + 1) % 3], t[(s + 2) % 3], m[s].unwrap());
+                if k == 1 { next.extend([[a, p, c], [p, b, c]]) } else { let q = m[(s + 1) % 3].unwrap(); next.extend([[p, b, q], [a, p, q], [a, q, c]]) } }
+            flat = next; if !some { break } }
+        fn walk(a: u32, b: u32, m: &HashMap<(u32, u32), Option<u32>>, out: &mut Vec<u32>) { if let Some(Some(k)) = m.get(&(a.min(b), a.max(b))) { walk(a, *k, m, out); walk(*k, b, m, out) } else { out.push(a) } }
+        for (ids, _, _) in &mut loops { let mut o = vec![]; for t in 0..ids.len() { walk(ids[t], ids[(t + 1) % ids.len()], &mids, &mut o) } *ids = o; }
+        for l in [&mut top, &mut low] { let mut o = vec![]; for [a, b] in l.iter() { let mut w = vec![]; walk(*a, *b, &mids, &mut w); w.push(*b); for x in w.windows(2) { o.push([x[0], x[1]]) } } *l = o; }
+    }
+    let worst = if tol > 0.0 { flat.iter().map(|t| { let p = weld.at[t[0] as usize]; let (q, r) = (near(p, weld.at[t[1] as usize]), near(p, weld.at[t[2] as usize])); miss(&[(p, 0.5), (q, 0.5)]).max(miss(&[(q, 0.5), (r, 0.5)])).max(miss(&[(p, 0.5), (r, 0.5)])).max(miss(&[(p, 1.0 / 3.0), (q, 1.0 / 3.0), (r, 1.0 / 3.0)])) }).fold(0.0, f64::max) } else { 0.0 };
     let n = weld.at.len(); let strip = weld.at.clone();
     for p in &strip { m.add(roll.put(*p, bars), FRAME); } for p in &strip { m.add(roll.put(*p, inner), FRAME); } let n = n as u32; // outside first, then the inside
     for [a, b, c] in &flat { m.tri(*a, *b, *c); m.tri(a + n, c + n, b + n); }
@@ -133,7 +150,7 @@ pub fn build(j: &Job) -> Mesh {
         for [a, b] in &low { let f = [*a, *b].map(|q| *foot.entry(q).or_insert_with(|| { let p = m.pos[q as usize]; [m.add(p, FRAME), m.add([p[0], p[1], 0.0], FRAME), m.add([p[0], p[1], 0.0], FRAME)] })); m.tri(f[0][0], f[1][1], f[1][0]); m.tri(f[0][0], f[0][1], f[1][1]); m.tri(f[0][2], c0, f[1][2]);
             let g = [*a, *b].map(|q| *floor.entry(q).or_insert_with(|| { let p = m.pos[(q + n) as usize]; m.add(p, FRAME) })); m.tri(g[0], g[1], c1); }
     }
-    m.normals(); m.note[0] = s.len() as u32; m
+    m.normals(); m.note[0] = s.len() as u32; m.note[1] = (worst * 1e6) as u32; m
 }
 trait First { fn min_first(self, o: P) -> P; fn max_first(self, o: P) -> P; }
 /// both neighbours of an edge cut it from the same end, also when one of them sees it a full turn away

@@ -1,10 +1,10 @@
 # Skin and Foam
 
-Opened 1 January 2027. [State](implementation.md), [functions and other programs](functions.md), [menu](menu.md), [test report](test.md)
+Opened 1 January 2027. [State](implementation.md), [functions and other programs](functions.md), [menu](menu.md), [export](export.md), [test report](test.md)
 
-Outcome of this plan: the menu of the 3D page is drawn in detail, and Skin can be built, with Foam in mind. The owner chose menu B on 1 January 2027. **No editor code yet.** Work on the grid is stopped until the question of exact geometry is answered, in the plan [Exact shapes in 3D](../exact-3d/plan.md). The survey is there and waits for the owner's choice.
+Outcome of this plan: the menu of the 3D page is drawn in detail, and Skin can be built, with Foam in mind. The owner chose menu B on 1 January 2027. **No editor code yet.** Our own shapes stay exact up to the export, without a grid. The owner chose this, way A in [Exact shapes in 3D](../exact-3d/plan.md).
 
-The page to try is [Menu B in detail](https://claude.ai/artifact/WWK6mPvjLsUmZfZeUC9m7H), private to the owner. Its source is in [page/](page/). `node source/stage.mjs` puts it together in `.cache/skin-foam`.
+The page to try is [3D menu and export](https://claude.ai/artifact/WWK6mPvjLsUmZfZeUC9m7H), private to the owner. Its source is in [page/](page/). `node source/stage.mjs` puts it together in `.cache/skin-foam`.
 
 ## Answers to the owner's questions
 
@@ -39,10 +39,14 @@ Counted by the page itself at 390 pixels, without the two buttons on the picture
 | --- | --- |
 | Skin first, Foam thought through alongside | Owner, 1 January 2027 |
 | Menu A, B, C or D | **B, One recipe.** Decided by the owner, 1 January 2027 |
+| Only one section open at a time, on the same screen | Owner, 1 January 2027. In the mock |
+| A full-page export that shows what is kept and lost | Owner. Three versions in the mock, 1 recommended. **Open: which one.** [export.md](export.md) |
+| Resolution in mm, triangles as the consequence | Owner. As the largest error, from 0.5 to 0.005 mm: proposed |
+| The model grows: load on attention, side or full screen | Asked by the owner. First version in [menu.md](menu.md#attention-a-first-model) |
 | Count all actions as a tree, and keep the count up to date | Asked by the owner. [menu.md](menu.md#the-tree-of-actions) |
 | Rare functions as extras, switched on when needed | Liked by the owner. Which ones: open. Proposed first: Depth, exact numbers |
 | No resolution limit, as in 2D: shapes stay formulas as long as possible | Guiding principle of the owner. The bumps of the grid are not acceptable |
-| The grid | **Stopped** by the owner until the survey on exact geometry is there |
+| The grid | **Given up** for our own shapes, with the owner's choice of way A |
 | Objects with a few sliders of their own | Idea of the owner for later. Claude agrees, and it works in the mock |
 | A cutting plane with X, Y, Z and a slider | Asked by the owner. Works in the mock |
 | Depth as one slider from Skin to Foam | Proposed after the owner's question |
@@ -63,5 +67,6 @@ Counted by the page itself at 390 pixels, without the two buttons on the picture
 - [x] The owner chose a menu: B.
 - [x] The chosen menu is drawn in detail and counted.
 - [ ] The owner agreed to the limits and to what is an extra.
+- [ ] The owner chose a version of the export.
 - [ ] The remaining settings of today's Relief and Form have their place in it.
 - [ ] A rolled and a foam file were opened in a slicer.
