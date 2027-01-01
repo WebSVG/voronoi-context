@@ -17,3 +17,5 @@ All three have Done and Cancel. Recommended: A with the button from B.
 | Decision | State |
 | --- | --- |
 | A, B, C or a mix | A is built, with the button of B and the [drawing on the cut](../measured-3d/plan.md). The owner chose the drawing. The page around it is their idea and was recommended, but they did not pick it in words |
+| The name of "Object and size" | Open, words first. The four choices are ways to turn the 2D design into 3D, not other designs. After a ready design it is unclear why there is still a choice |
+| The bend and height of a flat piece on this page | Open, to be discussed. The page shows the total height, which comes from Form, Highest place and Surface, and has no control for it. The owner thought of highlighting it or greying it out |

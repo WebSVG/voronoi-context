@@ -472,3 +472,8 @@ On the three examples of measures in the 3D picture, 1 January 2027:
 > - rotation and object manipulation might either be disabled or allowed even if the plane oke to let it rotate, not sure, but as it is now it is weird because it turns and flickers with the drawing
 >
 > * I think best would be if we keep freedom for users to rotate the object  with the plane, and not try to lock it, as sometimes it helps to place it in a better view to see, although I'm tempted to say that we could augment that with occasional plan addition of the value to slide is really badly visible on that plan, that would be 1 with only sometimes some added on demand clarification drawing, even raw lines and measures only, that'd be well modern and good
+
+On the page for the object in the 3D editor, 1 January 2027. To be discussed before any change:
+
+> Object and size might need to be more explicit about what it is as it is what turns the 2D into 3D, as after selecting ready designs, user might wonder why we still have to select from 4 Objects, so it has to be clearer that those are not different objects but way how to wrap or turn the 2D to 3D I'm lacking the right word, if you can make me word suggestions first before the change
+> It is also confusing during the object edit that the bent cannot be controleld because it is managed with the highest place, not sure how to mae that clear, e.g. to highlight it or gray it out as it cannot be modified or not sure how to deal with this ? let's discuss before changes
