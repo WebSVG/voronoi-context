@@ -497,3 +497,7 @@ On the page Turn 2D into 3D, the cut, the lamp shade, Extras and Export, 1 Janua
 On the answer that the pattern would be fitted around:
 
 > all cells beyond what is needed to close can go and cells should be redesigned on the new shape surface from the seeds, so first seeds then cells cannot disagree I think, anyway, this "continuity" concept of going from flat square to circular 3d shape is important to rework and ok to drop e.g. rect length could be longer than what vase need so reforming is needed and when we go back to 2d again it could be the new vase flattened dimensions I guess, not sure
+
+On the suggestion that 2D shows the flattened vase with its edges marked as joined, and that the earlier flat drawing is kept and comes back with the flat piece:
+
+> ok for your suggestion, let's try and see, point is flattening has to go through projection and we have noother optiin than keep seeds projections cause the cells have longer length on somesides that cannot be flattened
