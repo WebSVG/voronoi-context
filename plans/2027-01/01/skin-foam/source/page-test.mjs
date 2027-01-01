@@ -14,6 +14,7 @@ for (const object of ['flat', 'vase', 'lamp']) {
   for (const id of await js(`[...document.querySelectorAll('#panel .sec')].filter((s) => !s.hidden && !['sec-start','sec-export'].includes(s.id)).map((s) => s.id.slice(4))`)) {
     await show(id); reach.push([object + ' ' + id, await js(shown)]);
     for (const q of await js(`[...document.querySelectorAll('#bd-${id} button')].filter((e) => e.offsetParent && !e.closest('.off') && !e.dataset.choose && !e.dataset.object).map((e) => e.id ? '#' + e.id : Object.entries(e.dataset).map(([k, v]) => '[data-' + k + '="' + v + '"]')[0])`)) await press(q);
+    for (const q of await js(`[...document.querySelectorAll('#bd-${id} input[type=checkbox]')].filter((e) => e.offsetParent && !e.closest('.off')).map((e) => '#' + e.id)`)) { await press(q); if (q !== '#check-twin' || !await js(`document.querySelector('${q}').checked`)) await press(q); } // a double net stays on
     for (const q of await js(`[...document.querySelectorAll('#bd-${id} input[type=range], #bd-start input[type=range]')].filter((e) => e.offsetParent && !e.closest('.off')).map((e) => e.id)`)) for (const to of ['min', 'max']) { n++; await js(`(() => { const e = document.getElementById('${q}'); e.value = e.${to}; e.dispatchEvent(new Event('input', { bubbles: true })); })()`); await idle(); if (to === 'max') { await press('[data-do=undo]'); if (!await js(`document.querySelector('[data-do=undo]').disabled`)) await press('[data-do=undo]'); } }
   }
   await show('export'); await wait(900); reach.push([object + ' export', await js(shown)]);

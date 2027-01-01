@@ -4,7 +4,7 @@ Status: Open
 
 1 January 2027, by Claude: review, tests and diagrams are done. The owner chose menu B from four. It is drawn in detail as a working mock with a live tree of actions, object sliders, patterns of the 2D editor rolled around objects, and a cutting plane. No editor code, nothing on the two sites. The grid is given up.
 
-Built the same day on `next`: the vase and the lamp shade with four surfaces, menu B, the cut, the export with 3MF, STL and the design file, CC0. Missing: STEP and the Double net, which come from the branch `twin`.
+Built the same day on `next`: the vase and the lamp shade with four surfaces, menu B, the cut, the export with 3MF, STL and the design file, CC0. The Double net and STEP followed the same day, from `core/src/exact.rs` and `step.rs` of the plan [exact shapes](../exact-3d/plan.md). PrusaSlicer 2.9 opens the vase as 3MF, STL and STEP, single and double, as one closed part of the right size. Not tested: a CAD program, a print, a real phone. STEP is missing for pebbles, raised bars, hollows and flat pieces.
 
 Later the same day: only one section is open at a time, and Export opens a full page in three versions. The owner chose the section of version 1 and the full page of version 2, and allowed building. Going on in `../voronoi` on `next`.
 
