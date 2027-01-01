@@ -505,3 +505,7 @@ On the suggestion that 2D shows the flattened vase with its edges marked as join
 On the remark that 2D would be a working view and the true lengths are in 3D:
 
 > wait we need states consistency in both 3d and 2d, 2d ok to have working view but true dimensions have to be shown as if it was 2d only, not a limited 2d.
+
+On going back and forth between 2D and 3D:
+
+> true, going from 2d to 3d incurrs loss of some sort and it has to be controlled and reversible so that going back and forth 2d 3d does not degenerate bit stays consistent since first transition, e.g. 3d vase could alter the 2d, bit going back 2d to 3d should get the exact vase back, basically the decision is that "wrapping" 2d to a shape is the single lossy intended transition, should be clear in the flow and to the users
