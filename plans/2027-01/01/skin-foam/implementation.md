@@ -28,3 +28,5 @@ The pictures `way`, `cut` and `wall` in `page/pic` were taken with commit `ac95f
 Page check in Chrome at 360, 390, 720 and 1280 pixels, light and dark: no errors, nothing sticks out sideways, every view has as many actions as the tree says, and 213 presses without a failed shape.
 
 Known faults of the trial: see [test.md](test.md#faults-and-what-is-not-tested).
+
+1 January 2027, evening: Auto with One net, Two nets and Foam is on `next`. Every button pressed at 390 and 1280 px without an error. `page-test.mjs` had left out the surface of the vase and the lamp shade until now, because its undo also took the object back. It covers them now. PrusaSlicer opens the thinnest foam, a thick single net and a wide double net as one closed part each, as STL and STEP. Nothing printed.

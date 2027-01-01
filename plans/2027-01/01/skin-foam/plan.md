@@ -52,7 +52,7 @@ Counted by the page itself at 390 pixels, without the two buttons on the picture
 | Exact numbers are always on, not an extra | Decided by the owner, 1 January 2027 |
 | The 3MF picture in the Export section shows the colours | Asked for by the owner, 1 January 2027 |
 | The settings of an object get a place of their own, apart from the other settings | Wish of the owner, 1 January 2027. Three mock-ups come first, the page stays as it is until a choice |
-| Inside: Auto, One net, Two nets or Foam, apart from the depth | Decided by the owner, 1 January 2027. Auto is the default and changes with the depth. Without Auto the choice is free, and the Depth slider stops where it is not possible |
+| Inside: Auto, One net, Two nets or Foam, apart from the depth | Decided by the owner, 1 January 2027, and built the same day. Auto is the default and changes with the depth. Without Auto the choice is free, and the Depth slider stops where it is not possible |
 | No resolution limit, as in 2D: shapes stay formulas as long as possible | Guiding principle of the owner. The bumps of the grid are not acceptable |
 | The grid | **Given up** for our own shapes, with the owner's choice of way A |
 | Objects with a few sliders of their own | Idea of the owner for later. Claude agrees, and it works in the mock |
