@@ -3,7 +3,7 @@
 | Plan | Waits for | Next action |
 | --- | --- | --- |
 | [Exact shapes in 3D](2027-01/01/exact-3d/plan.md) | Claude | Way A and CC0 are decided. Going on: exact Skin and Double net in Rust, with STEP, on the branch `twin` of `../voronoi` |
-| [Skin and Foam](2027-01/01/skin-foam/plan.md) | Claude | Menu B, the export and building are decided. Going on: Skin on the vase and the lamp shade with the new menu in `../voronoi`, then Double net from the branch `twin` |
+| [Skin and Foam](2027-01/01/skin-foam/plan.md) | Claude | Menu B, the export and building are decided. Skin on the vase and the lamp shade, the new menu and the export are on the [GitHub copy](https://websvg.github.io/voronoi/3d/) for the owner to try. Next: Double net and STEP from the branch `twin`, once it is committed |
 | [Ready designs in more colours](2026-12/31/butterfly-colours/plan.md) | Owner | Test it on the GitHub copy |
 | [Ready designs in 3D, and free combinations](2026-12/31/ready-3d/plan.md) | Owner | Try all parts on the [GitHub copy](https://websvg.github.io/voronoi/3d/) |
 | [A clearer 2D and 3D button](2026-12/31/switch-2d-3d/plan.md) | Owner | A is built. Try it on the GitHub copy, then close this plan |
