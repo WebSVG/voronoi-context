@@ -521,3 +521,7 @@ On saying when cells are added or removed while a size changes:
 On the moving pictures of Turn 2D into 3D:
 
 > the animation of turn 2d into 3d is so cool, but how can I replay each, once plyaed already ?
+
+On the colours of a vase in 2D:
+
+> I took colored wheel, turned it into a vase, then went to 2d, it brought no color all cells got lost
