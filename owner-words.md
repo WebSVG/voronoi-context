@@ -517,3 +517,7 @@ On changing the size of an object back and forth:
 On saying when cells are added or removed while a size changes:
 
 > I think the crutial point is to notify when changing parameters, when seeds are added or removed and when not, as sometimes seeds projection can remain invariant to some params, but it is really not a big deal, if it is clear and justified, as some things can stay constat but not everything, e.g. increasing vase belly can keep seeds projection same but if we want same seeds concentration that'd be stretching the surface and adding seeds, so not just one way, has to be concious and well designed
+
+On the moving pictures of Turn 2D into 3D:
+
+> the animation of turn 2d into 3d is so cool, but how can I replay each, once plyaed already ?
