@@ -17,6 +17,6 @@ All three have Done and Cancel. Recommended: A with the button from B.
 | Decision | State |
 | --- | --- |
 | A, B, C or a mix | A is built, with the button of B and the [drawing on the cut](../measured-3d/plan.md). The owner chose the drawing. The page around it is their idea and was recommended, but they did not pick it in words |
-| The name of "Object and size" | Open, words first. The four choices are ways to turn the 2D design into 3D, not other designs. After a ready design it is unclear why there is still a choice |
-| The bend and height of a flat piece on this page | Open, to be discussed. The page shows the total height, which comes from Form, Highest place and Surface, and has no control for it. The owner thought of highlighting it or greying it out |
-| After choosing a ready design | Open, to be discussed. Nothing tells the user that it can be changed. The owner thought of leading everybody through the settings as a step, and is not sure that it helps |
+| The name of "Object and size" | "Turn 2D into 3D". Each of the four choices shows and says how it does that: give it height, wrap it, or fill a ball with new cells |
+| The bend and height of a flat piece on this page | It can be changed here and in the menu. It is the same value, and both places say so. What the relief adds stays grey and says where it comes from |
+| After choosing a ready design | It opens on this same page, with two clear buttons: back to all designs, or use it. Nobody has to change anything. The owner was not sure between this and two buttons on every design, so it can still change |

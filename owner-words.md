@@ -479,3 +479,9 @@ On the page for the object in the 3D editor, 1 January 2027. To be discussed bef
 > It is also confusing during the object edit that the bent cannot be controleld because it is managed with the highest place, not sure how to mae that clear, e.g. to highlight it or gray it out as it cannot be modified or not sure how to deal with this ? let's discuss before changes
 >
 > also the fact that ready designs are just picked without the hint to the user that they can be edited, I would have expected that editing variable params as mandatory steps so users know, so not sure if it helps to transition through that necessarily, what do you think ?
+
+The answer to word suggestions, options for the bend, and a page to change a ready design, 1 January 2027:
+
+> * ok use what you feel like e.g. even a bit longer like turn 2D into 3D, and then on each of them of the 4 be more explicit, maybe an animation or two diagrams or something
+> * B maybe gives better control although redundant, we can make that explicit and be trensparent about that
+>    * no no no, I do not want to force users to edit but to make them aware they can do it, but I do not want different edit menu for selecting as for editing later, we can just jump to edit and add two clear buttons to go back to the designs or use it, or maybe simply in the section for each two buttons use, edit, I'm really not sure what do you think ?
