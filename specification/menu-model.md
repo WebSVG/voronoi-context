@@ -38,7 +38,6 @@ Today's 89 and 76 come from the count above. All is higher than today since the 
 | Surface | 14 | 26 |
 | Colours | 19 | 31 |
 | Fine tune | 15 | 27 |
-| Extras | 12 | 24 |
 | Export | 14 | 26 |
 | Export, full page | 9 | 9 |
 | Settings | 10 | 25 |
@@ -97,7 +96,6 @@ More levels are not better by themselves. [Nielsen Norman Group](https://www.nng
 | Fine tune | Evenness, roundness, sizes, new pattern | One closed line |
 | View | Turn, zoom, cut | On the picture |
 | Form of an object | Height, widest place, neck, wall | On the page of the object, with the drawing. One tap from the 3D picture |
-| Extra | Plain grey, later own model, moving cells, 3MF | Switched on under Extras |
 | Take away | STEP, 3MF, STL, the design | Export, the last section of the list. Opens a full page, see [export.md](../plans/2027-01/01/skin-foam/export.md) |
 
 Today's relief with its 30 controls would split into Surface, with pictures, and Fine tune.
@@ -107,3 +105,5 @@ Today's relief with its 30 controls would split into Surface, with pictures, and
 Counted by [page-test.mjs](../plans/2027-01/01/skin-foam/source/page-test.mjs) on 1 January 2027, at 1280 × 800: 29 in reach at the start, 37 at most, with Highest place open. On a phone 27 and 35. Before, 76 were in reach at the start.
 
 That is over the proposed limit of 25, because the top bar kept Front, Side, Top, both places of the controls and the two halves of 2D and 3D. The mock had them behind a menu. The panel itself keeps its limit. The sections Form and Highest place exist only for a flat piece.
+
+Extras was removed on 1 January 2027. The owner found that Plain grey did not help. Stand it upright is under 2D into 3D.
