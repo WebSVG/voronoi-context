@@ -537,3 +537,7 @@ On the colours of a pattern on a vase:
 On putting this version on voronoi-editor.web.app:
 
 > great you can deploy now this last fixed version on web.app
+
+On uploading the settings fix for returning visitors too:
+
+> sure go ahead, take your time, switch it after

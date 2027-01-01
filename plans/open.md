@@ -16,4 +16,4 @@
 | [Smarter cell colours](2026-12/28/colour-management/plan.md) | Owner, thinking | Think about how colours should be chosen. Options are listed |
 | [Plugins for other tools](2026-12/26/plugins/plan.md) | Owner, on hold | Low priority. Research FreeCAD first |
 
-No code is half finished: `next` equals `master`. Firebase holds `a402a41`, uploaded on 1 January 2027 with the owner's OK. `next` also has a change of `firebase.json` that waits for an OK: `/3d/` and `/classic/` get `no-cache`, see [WORKFLOW.md](../WORKFLOW.md#putting-a-version-online). Every upload needs a new OK. Search engines may list the 3D page since then, as the owner decided. It is in `sitemap.xml`.
+No code is half finished: `next` equals `master`. The GitHub copy and Firebase both hold `539fb92`, uploaded on 1 January 2027 with the owner's OK. Every upload needs a new one. Search engines may list the 3D page since then, as the owner decided. It is in `sitemap.xml`.
