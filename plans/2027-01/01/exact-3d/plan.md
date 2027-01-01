@@ -67,3 +67,4 @@ It is a plan of its own because the answer counts for every 3D shape, not only f
 8. [x] Foam in a ball is in the engine, with triangles and STEP.
 9. [x] The ball of foam is on the GitHub copy.
 10. [x] Foam in the wall of an object is on the GitHub copy, with one depth from net to foam.
+11. [ ] The inside of the wall can be chosen on the GitHub copy: Auto, one net, two nets or foam, and the slider stops where a choice is not possible.

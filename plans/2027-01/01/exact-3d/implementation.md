@@ -78,6 +78,22 @@ What was learned: corners closer than 0.01 mm must be joined in the same way for
 - STEP is large: lamp 23 MB, vase 44 to 51 MB, or 10 MB with gzip. That is as much for each face as in the lighter trial, there are only more faces.
 - Solid and triangles for the screen take about 0.25 s for 150 cells and 0.46 s for 250, outside the browser.
 
+### One net, two nets or foam as wanted
+
+Branch `depth-kinds` of `../voronoi`, commit `d6a3b9c`. `foam::deep` takes the wanted kind, or chooses it itself as before (Auto). `foam::limits` gives the smallest and the largest depth of a kind, or says in a sentence why it isn't possible.
+
+| Kind | From | To | Vase, 250 cells, bars 2 mm, nets 1.6 mm |
+| --- | --- | --- | --- |
+| One net | The thickness of the net | A hole of 1 mm radius stays | 1.6 to 19.9 mm |
+| Two nets | Twice the net and 1 mm | The same | 4.2 to 19.9 mm |
+| Foam | 2.4 × (net + 0.42 bars + 0.4 mm) | A hole of 2 mm radius stays | 6.8 to 18.9 mm, Auto starts at 9.2 |
+
+- The cell size does not limit how early foam can start. On a lamp shade with 40 large cells Auto starts at 17.3 mm, and Foam is possible from 6.8 mm. Below the limit everything still closes, but the hollows become slits.
+- Thin foam is the later foam pressed together. Its cells also move towards the middle of a cell of the net until they leave the windows outside free. Without that, windows near the neck shrank or disappeared. Now the outer net has 23 % more area in the top seventh of the vase, and up to 2 % more on most of the rest.
+- Thin foam is not light: 73.5 cm³ at 6.8 mm, two nets have about 54 there, and foam at 10 mm has 80.9.
+- A thicker single net keeps the floor as it was. Otherwise the cells would move with the slider.
+- About 2,400 walls of every kind, at both limits and between, are closed. OpenCascade reads three of them as one valid solid each. PrusaSlicer has not been tried on these.
+
 ## The scripts
 
 Results go into a folder you name, best in `.cache/`. Needs Node.js 24.
