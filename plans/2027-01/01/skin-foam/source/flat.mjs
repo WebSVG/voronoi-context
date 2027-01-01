@@ -1,0 +1,12 @@
+// The same cells flat and rolled around a pen pot. The cells come from the patterns of the 2D editor. Gives the flat strip as an SVG and the centres for the core
+import { voronoi } from './serve.mjs'; import { pathToFileURL } from 'node:url';
+const { placeSkin } = await import(pathToFileURL(voronoi + '/engine/skins.js'));
+const W = Math.PI * 80, H = 95, strip = [[[0, 0], [W, 0], [W, H], [0, H]]];
+const cut = (poly, a, b, c) => { const out = []; for (let i = 0; i < poly.length; i++) { const p = poly[i], q = poly[(i + 1) % poly.length], u = a * p[0] + b * p[1] - c, v = a * q[0] + b * q[1] - c; if (u <= 0) out.push(p); if (u * v < 0) { const t = u / (u - v); out.push([p[0] + (q[0] - p[0]) * t, p[1] + (q[1] - p[1]) * t]); } } return out; };
+const soft = (p, r) => { const m = p.map((a, i) => { const b = p[(i + 1) % p.length]; return [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2]; }), f = (q) => q.map((v) => v.toFixed(1)).join(' '); const mid = (a, b) => [a[0] + (b[0] - a[0]) * r, a[1] + (b[1] - a[1]) * r]; return p.map((a, i) => { const before = m[(i - 1 + p.length) % p.length], after = m[i]; return `${i ? 'L' : 'M'}${f(mid(a, before))}Q${f(a)} ${f(mid(a, after))}`; }).join('') + 'Z'; };
+export const pairs = () => [['honey', 110, 3, 20, 'sand', '#e9d9b8'], ['dragonfly', 130, 2.4, 50, 'sea', '#2a7f8e'], ['foam', 90, 2.6, 90, 'coral', '#f28482']].map(([id, count, bar, round, pal, ink]) => {
+  const pts = placeSkin({ skin: id, region: strip, w: W, h: H, count, seed: 3 }).filter(([x, y]) => x >= 0 && x < W && y >= 0 && y < H), all = [-W, 0, W].flatMap((k) => pts.map(([x, y]) => [x + k, y]));
+  const holes = pts.map((p) => { let q = [[p[0] - W / 2, bar], [p[0] + W / 2, bar], [p[0] + W / 2, H - bar], [p[0] - W / 2, H - bar]]; for (const o of all) { const a = o[0] - p[0], b = o[1] - p[1], l = Math.hypot(a, b); if (l > 1e-6 && l < 120) q = cut(q, a / l, b / l, (a * (o[0] + p[0]) + b * (o[1] + p[1])) / 2 / l - bar / 2); } return q; }).filter((q) => q.length > 2);
+  const d = holes.flatMap((q) => [-W, 0, W].map((k) => q.map(([x, y]) => [x + k, y])).filter((r) => r.some(([x]) => x > 0 && x < W))).map((q) => soft(q, 0.35 * round / 100)).join('');
+  return { id, bar, round, pal, own: pts.flatMap(([x, y]) => [x / W, 1 - y / H]), svg: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W.toFixed(1)} ${H}"><path fill="${ink}" fill-rule="evenodd" d="M0 0H${W.toFixed(1)}V${H}H0Z${d}"/></svg>` };
+});

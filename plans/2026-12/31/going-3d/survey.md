@@ -1,6 +1,6 @@
 # Survey: Voronoi in 3D
 
-Checked on 31 December 2026. Facts have a link. What is marked **own test** was measured with the mock-ups in this folder.
+Checked on 31 December 2026. Continued in [Skin and Foam](../../../2027-01/01/skin-foam/functions.md). Facts have a link. What is marked **own test** was measured with the mock-ups in this folder.
 
 ![Three ways](diagrams/three-ways.svg)
 

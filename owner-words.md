@@ -395,3 +395,17 @@ After the preview of the project page, 31 December 2026:
 On putting the project page online, 31 December 2026:
 
 > it can go public if the slideshow full pictures is fixed
+
+On Skin and Foam, 1 January 2027:
+
+> Let's continue and tackle the foam, is that next on our plan ? That's a big chunk, let's :
+> - review our 3d fundamentals, 3d processing lib deps and a survey on what others use for similar
+> - functional analysis on what we plan to offer, compare similar functions in most popular cad tools, then adapt them to our concept, what do we expose and how
+> - think if we need to split modes, simple, med, advanced in menu management or just keep them progressive like now.
+> - think of menu action count, classification and hierarchcal progressive organization, to keep in check these adding of new buttons that they do not ruin the visibility of simple ones.
+> For that, if we start local testing of 3d functions, you validate complexity and report, then for integration and ui, make a high variations, a mock with 4 variants to start from top level then we dive in more details.
+> Questions, do we start from full designs ready in foam mode or can turn existing into foam ? Is foam a totally different project edit not back compat with height and 2d, I meant skin first sorry, but we can think of both with conceptual diagrams on pages and functiobs
+
+On a middle between the two, the same day:
+
+> Is it appropriate to think of a middle mode between skin and foam, depending on how thik the skin is, like we need a smooth transition concept from skin to foam somehow, if you can think on this theoretically

@@ -1,0 +1,10 @@
+//! From Skin to Foam by depth: is it closed, what does it cost, and does the outside stay the same? cargo run --release --bin depth
+use std::time::Instant;
+fn main() {
+    let job = |shape: f64, n: f64, t: f64, look: f64, w: f64, tall: f64, seed: f64| vec![5., shape, n, 2.8, t, look, seed, 4., 0.8, w, tall, 0., 0.4, 2.6];
+    println!("outside: places on the skin that belong to an inner seed, %, by how far the inner seeds stay away (in cell widths)");
+    for (name, s, n, w, tall) in [("ball", 1., 70., 90., 90.), ("lamp", 6., 90., 100., 96.), ("duck", 2., 130., 108., 90.), ("heart", 3., 110., 90., 90.), ("box", 0., 110., 76., 76.)] { let l: Vec<String> = [0.3f32, 0.5, 0.7, 0.85, 1.0].iter().map(|&a| { let o = trial::field::outside(&trial::read(&job(s, n, 5., 0., w, tall, 1.)), a); format!("{a}: {:.2} ({} inside)", o.0, o.3) }).collect(); let o = trial::field::outside(&trial::read(&job(s, n, 5., 0., w, tall, 1.)), 0.85); println!("{name:6} cell {:.1} mm, {} on the skin   {}", o.1, o.2, l.join("   ")); }
+    for (name, s, n, w, tall) in [("pot", 0., 90., 80., 95.), ("vase", 1., 130., 80., 124.), ("lamp", 2., 90., 100., 96.), ("bowl", 3., 90., 130., 52.), ("ring", 0., 60., 68., 24.)] { println!("rolled against space, {name}: {:.1} % of the skin in another cell", trial::field::differ(&trial::read(&job(s, n, 2.4, 0., w, tall, 1.)))); }
+    println!("{:12} {:>6} {:>6} {:>8} {:>10} {:>6} {:>8} {:>8}", "", "depth", "", "ms", "triangles", "open", "crowded", "cm3");
+    for (name, s, n, w, tall) in [("ball", 1., 70., 90., 90.), ("lamp", 12., 90., 100., 96.), ("vase", 11., 130., 80., 124.), ("duck", 2., 130., 108., 90.)] { for look in [0., 1.] { for t in [1000.0, 1000.17, 1000.34, 1000.36, 1000.6, 1000.8, 1001.] { let j = job(s, n, t, look, w, tall, 1.); let mut best = f64::MAX; let mut m = trial::run(&j); for _ in 0..1 { let a = Instant::now(); m = trial::run(&j); best = best.min(a.elapsed().as_secs_f64() * 1e3); } let (o, c, v) = m.check(); println!("{name:12} {t:6} {:>6} {best:8.1} {:10} {o:6} {c:8} {:8.1}", ["rods", "walls"][look as usize], m.idx.len() / 3, v / 1000.0); } } }
+}

@@ -39,6 +39,7 @@ Chosen by the owner: **B, a 3D page beside the editor** at `/3d/`, with a switch
 ![What comes along](diagrams/switch.svg)
 
 - **Height** takes everything: the same outline, cells, bars and colours. Skin and foam have no outline, so they take only the style.
+  Since 1 January 2027 this is no longer true for objects such as a vase: the same cells can be rolled around them, see [Skin and Foam](../../../2027-01/01/skin-foam/plan.md).
 - The cells of a height can be changed in 3D as well. The outline is changed in 2D, one click away.
 - First built as a copy. Now 2D and 3D are one design, see [how the parts combine](../ready-3d/plan.md#how-the-parts-combine).
 - Both pages have the same address, so the design can be handed over in the browser, without a server.
@@ -81,7 +82,7 @@ Recommended start: the 3D page with Height. It uses the exact engine, needs no h
 | What comes first | Height with the viewer, chosen by Claude: smallest step, and Skin and Foam need the same base |
 | All 3D processing in Rust, 2D stays as it is without WebAssembly. More speed only where a measurement on a slowed-down computer shows the need | Decided by the owner. Numbers in [speed.md](speed.md) |
 | Native Rust runs in Windows on omni. WSL is for possible Linux work later | Decided by the owner, who turned Smart App Control off for it |
-| Exact polygons for way 1, a field on a grid for ways 2 and 3 | Proposed, technical |
+| Exact polygons for way 1, a field on a grid for ways 2 and 3 | Replaced on 1 January 2027: exact rolling for turned objects, the grid for the rest, see the [test](../../../2027-01/01/skin-foam/test.md) |
 | 3MF first, STL beside it | Proposed |
 
 ## Paths in `../voronoi`
