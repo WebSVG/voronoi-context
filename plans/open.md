@@ -2,7 +2,7 @@
 
 | Plan | Waits for | Next action |
 | --- | --- | --- |
-| [Exact shapes in 3D](2027-01/01/exact-3d/plan.md) | Owner | Way A is chosen. Read [the second page](https://claude.ai/artifact/Kkmrj3gAsvugjVZE2yckyb), then choose the licence of our objects. CC0 is recommended |
+| [Exact shapes in 3D](2027-01/01/exact-3d/plan.md) | Claude | Way A and CC0 are decided. Going on: exact Skin and Double net in Rust, with STEP, on the branch `twin` of `../voronoi` |
 | [Skin and Foam](2027-01/01/skin-foam/plan.md) | Owner | Try the [3D menu and export](https://claude.ai/artifact/WWK6mPvjLsUmZfZeUC9m7H), and choose version 1, 2 or 3 of the export. 1 is recommended. Also open: the limits and what is an extra |
 | [Ready designs in more colours](2026-12/31/butterfly-colours/plan.md) | Owner | Test it on the GitHub copy |
 | [Ready designs in 3D, and free combinations](2026-12/31/ready-3d/plan.md) | Owner | Try all parts on the [GitHub copy](https://websvg.github.io/voronoi/3d/) |

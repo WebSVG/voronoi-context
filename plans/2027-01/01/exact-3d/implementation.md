@@ -2,9 +2,9 @@ Status: Open
 
 # State
 
-1 January 2027, by Claude: research, trials and report are done. The owner chose way A the same day. Foam in a ball and in the wall of a vase was tried and works, and so do the first steps of the rescue path. Waiting for the owner's choice of the licence. No editor code, nothing on the two sites.
+1 January 2027, by Claude: research, trials and report are done. The owner chose way A the same day. Foam in a ball and in the wall of a vase was tried and works, and so do the first steps of the rescue path. The owner chose CC0 and allowed building on the GitHub copy. Going on: the exact part in Rust, on the branch `twin` of `../voronoi`.
 
-Next: a STEP file in a real CAD program, and fewer points for the bent sides, because the vase takes 43 MB.
+Later: a STEP file in a real CAD program, and fewer points for the bent sides, because the vase takes 43 MB.
 
 ## The scripts
 

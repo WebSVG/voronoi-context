@@ -2,7 +2,7 @@
 
 Opened 1 January 2027. [State](implementation.md), [report with numbers and sources](report.md), [imports, parameters and licence](imports.md)
 
-Outcome of this plan: we know how 3D shapes stay formulas up to the export, as in 2D, and the owner has chosen the way. **No editor code yet.**
+Outcome of this plan: we know how 3D shapes stay formulas up to the export, as in 2D, and the owner has chosen the way. The owner allowed building on the GitHub copy on 1 January 2027.
 
 The second page is [Exact foam, imports and parameters](https://claude.ai/artifact/Kkmrj3gAsvugjVZE2yckyb). The first page is [Exact shapes in 3D](https://claude.ai/artifact/KYPZfUSHs1GXaGvinEr6gA), private. Its source is in [page/](page/).
 
@@ -48,12 +48,17 @@ It is a plan of its own because the answer counts for every 3D shape, not only f
 | Its slider is the allowed difference in mm, not a polynomial order | Proposed |
 | Our objects are recipes: a small text file with parameters, carried inside every export | Proposed |
 | Exchange with others through OpenSCAD files: export first, import later | Proposed |
-| Licence of our packed objects: CC0. Code stays MIT. Objects of others keep theirs | Proposed, **open, owner** |
+| Licence of our packed objects: **CC0**, with a small icon or a License link where we pack them. Code stays MIT. Objects of others keep theirs | Decided by the owner, 1 January 2027 |
+| Building starts on the GitHub copy, which is kept up to date with experiments. First Skin and Double net on the vase and the lamp shade | Owner, 1 January 2027 |
+| The export shows points and file size for each format where possible | Owner, 1 January 2027 |
+| One model of faces and edges in Rust gives both the triangles and the STEP file. Files `core/src/exact.rs` and `step.rs` in `../voronoi`, branch `twin`, in the worktree `../voronoi-twin`. The page and the merge to `next` belong to [Skin and Foam](../skin-foam/plan.md) | Agreed between both threads, 1 January 2027 |
 | Smooth an own model only when asked, and show the changed places first | Proposed |
 
 ## Exit checks
 
 1. [x] The owner has chosen A, B or C, and the plan Skin and Foam follows it.
 2. [x] A trial of foam in a ball and in a vase gives one closed solid.
-3. [ ] The owner has decided the licence of our objects.
+3. [x] The owner has decided the licence of our objects.
 4. [ ] Before STEP goes online: a file opened in a CAD program, with the right size in mm.
+5. [ ] Exact Skin and Double net on the vase and the lamp shade are on the GitHub copy, with STEP and with triangles by largest error.
+6. [ ] Foam in the wall of a vase as STEP takes clearly less than 43 MB.
