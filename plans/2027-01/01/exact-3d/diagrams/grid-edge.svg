@@ -1,0 +1,11 @@
+<svg viewBox="0 0 400 232" xmlns="http://www.w3.org/2000/svg" role="img" color="#14222C" fill="none" stroke="currentColor" stroke-width="1.6" font-family="Segoe UI,system-ui,sans-serif" font-size="14" aria-label="A grid only knows its crossing points, so it cuts a slanted sharp edge off in steps. Solving the corner gives the exact edge."><rect class="paper" width="400" height="232" fill="#fff" stroke="none"/>
+<g stroke-width=".7" opacity=".45"><path d="M20 24V180M20 24H176M224 24V180M224 24H380"/>
+<path d="M46 24V180M20 50H176M250 24V180M224 50H380"/>
+<path d="M72 24V180M20 76H176M276 24V180M224 76H380"/>
+<path d="M98 24V180M20 102H176M302 24V180M224 102H380"/>
+<path d="M124 24V180M20 128H176M328 24V180M224 128H380"/>
+<path d="M150 24V180M20 154H176M354 24V180M224 154H380"/>
+<path d="M176 24V180M20 180H176M380 24V180M224 180H380"/></g>
+<path d="M20 148L124 44L176 96" stroke-width="1.4" stroke-dasharray="4 4"/><path d="M20 152L46 122L60 110L72 95L87 82L98 68L116 58L137 60L150 72L163 82L176 97" stroke="#D9572B" stroke-width="3.5" stroke-linejoin="round"/>
+<path d="M224 148L328 44L380 96" stroke="#1B7F8C" stroke-width="3.5"/><circle cx="328" cy="44" r="6" fill="#1B7F8C" stroke="none"/>
+<g fill="currentColor" stroke="none" text-anchor="middle"><text x="98" y="204" font-weight="600">Grid alone</text><text x="98" y="222" font-size="13">the corner is cut off</text><text x="302" y="204" font-weight="600">Corner solved</text><text x="302" y="222" font-size="13">two sides meet in one point</text></g></svg>

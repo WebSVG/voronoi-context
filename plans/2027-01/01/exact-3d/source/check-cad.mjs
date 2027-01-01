@@ -1,0 +1,6 @@
+import fs from 'node:fs'; import { OcctKernel } from 'occt-wasm';
+const k = await OcctKernel.init(); const info = JSON.parse(fs.readFileSync('out/info.json'));
+for (const n of process.argv.slice(2)) { let t = performance.now(); const s = k.importStep(fs.readFileSync(`out/${n}.step`, 'utf8')); const ms = performance.now() - t; const sol = k.getSubShapes(s, 'solid'); t = performance.now();
+ console.log(n, 'read', ms.toFixed(0), 'ms', k.getShapeType(s), 'solids', sol.length, 'faces', k.getSubShapes(s, 'face').length, 'valid', k.isValid(s), 'volume', k.getVolume(s).toFixed(4), 'ours', info[n]?.volume?.toFixed(4), (performance.now()-t).toFixed(0)+' ms');
+ for (const [d, a] of [[0.1, 0.5], [0.01, 0.1], [0.002, 0.05]]) { const c = k.copy(s); t = performance.now(); const m = k.tessellate(c, { linearDeflection: d, angularDeflection: a }); const p = m.positions, x = m.indices; let v = 0; for (let i = 0; i < x.length; i += 3) { const [a, b, c] = [x[i] * 3, x[i + 1] * 3, x[i + 2] * 3]; v += (p[a] * (p[b + 1] * p[c + 2] - p[b + 2] * p[c + 1]) - p[a + 1] * (p[b] * p[c + 2] - p[b + 2] * p[c]) + p[a + 2] * (p[b] * p[c + 1] - p[b + 1] * p[c])) / 6; } console.log('  ', d, m.triangleCount, 'triangles, volume', v.toFixed(3), (performance.now() - t).toFixed(0), 'ms, STL MB', ((84 + 50 * m.triangleCount) / 1e6).toFixed(1)); }
+}

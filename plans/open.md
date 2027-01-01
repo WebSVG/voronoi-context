@@ -2,6 +2,7 @@
 
 | Plan | Waits for | Next action |
 | --- | --- | --- |
+| [Exact shapes in 3D](2027-01/01/exact-3d/plan.md) | Owner | Read the [page](https://claude.ai/artifact/KYPZfUSHs1GXaGvinEr6gA), then choose way A, B or C. A is recommended |
 | [Skin and Foam](2027-01/01/skin-foam/plan.md) | Owner | Menu B is chosen. Try it [in detail](https://claude.ai/artifact/WWK6mPvjLsUmZfZeUC9m7H), and agree to the limits and to what is an extra |
 | [Ready designs in more colours](2026-12/31/butterfly-colours/plan.md) | Owner | Test it on the GitHub copy |
 | [Ready designs in 3D, and free combinations](2026-12/31/ready-3d/plan.md) | Owner | Try all parts on the [GitHub copy](https://websvg.github.io/voronoi/3d/) |

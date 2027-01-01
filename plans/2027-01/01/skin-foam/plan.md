@@ -2,7 +2,7 @@
 
 Opened 1 January 2027. [State](implementation.md), [functions and other programs](functions.md), [menu](menu.md), [test report](test.md)
 
-Outcome of this plan: the menu of the 3D page is drawn in detail, and Skin can be built, with Foam in mind. The owner chose menu B on 1 January 2027. **No editor code yet.** Work on the grid is stopped until the question of exact geometry is answered, in the plan `exact-3d` of the same day.
+Outcome of this plan: the menu of the 3D page is drawn in detail, and Skin can be built, with Foam in mind. The owner chose menu B on 1 January 2027. **No editor code yet.** Work on the grid is stopped until the question of exact geometry is answered, in the plan [Exact shapes in 3D](../exact-3d/plan.md). The survey is there and waits for the owner's choice.
 
 The page to try is [Menu B in detail](https://claude.ai/artifact/WWK6mPvjLsUmZfZeUC9m7H), private to the owner. Its source is in [page/](page/). `node source/stage.mjs` puts it together in `.cache/skin-foam`.
 
