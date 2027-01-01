@@ -464,3 +464,11 @@ On Auto, the drawing of mock-up B, and combining it with the 3D picture, 1 Janua
 > - in sphere, we could not see the skin changing despite it could be represented in the diagram.
 > - how about the crazy idea of doing both with a cut plane ? that even depending on the param we change we could show another plane that renders the point and diagram we saw.
 > can you please make 3 examlles of how the drawing could be combined with the 3d rendering of the shape ? as think that this adding immense value to the whole project, so please take time to think it out well
+
+On the three examples of measures in the 3D picture, 1 January 2027:
+
+> I think 1 is the one that makes most sense, so we should go with it with some improvments
+> - on moving sliders lock rendering frames update of the drawing with the 3d object to avoid flickering when moving, not sure here, maybe low freq update better than flickering
+> - rotation and object manipulation might either be disabled or allowed even if the plane oke to let it rotate, not sure, but as it is now it is weird because it turns and flickers with the drawing
+>
+> * I think best would be if we keep freedom for users to rotate the object  with the plane, and not try to lock it, as sometimes it helps to place it in a better view to see, although I'm tempted to say that we could augment that with occasional plan addition of the value to slide is really badly visible on that plan, that would be 1 with only sometimes some added on demand clarification drawing, even raw lines and measures only, that'd be well modern and good

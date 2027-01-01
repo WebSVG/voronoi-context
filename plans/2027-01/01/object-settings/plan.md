@@ -16,4 +16,4 @@ All three have Done and Cancel. Recommended: A with the button from B.
 
 | Decision | State |
 | --- | --- |
-| A, B, C or a mix | Open. The owner finds the drawing of B really important, because it shows real measures. How it meets the 3D picture is in [its own plan](../measured-3d/plan.md) |
+| A, B, C or a mix | A is built, with the button of B and the [drawing on the cut](../measured-3d/plan.md). The owner chose the drawing. The page around it is their idea and was recommended, but they did not pick it in words |

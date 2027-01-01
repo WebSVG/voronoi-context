@@ -23,5 +23,8 @@ What was learned:
 
 | Decision | State |
 | --- | --- |
-| Example 1, 2, 3 or a mix | Open, the owner chooses |
-| Whether choosing the object stays as in mock-up A, see [object settings](../object-settings/plan.md) | Open |
+| Example 1, 2, 3 or a mix | 1, On the cut |
+| How drawing and object move | In the same picture, never one before the other. Fewer pictures a second are better than flicker |
+| Turning | Free. The cut and its drawing belong to the object and turn with it |
+| A size that is badly visible from where the viewer looks | For a moment it gets lines and measures of its own, no more |
+| Where it is | On a page of its own, [object settings](../object-settings/plan.md) A, with a button on the 3D picture to come back. The owner did not name the page, so it can still change |
