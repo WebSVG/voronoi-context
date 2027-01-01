@@ -1,0 +1,48 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>A place for object settings</title>
+<meta name="claude:search" content="A working mock-up of a 3D Voronoi editor with three places for choosing an object, such as a vase or a lamp shade, and changing its sizes: a full page that splits, a drawing of the form with handles, and a menu that turns into the object's own menu. Each one also shows how the object is edited again later.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<script type="importmap">{"imports":{"three":"./3d/three/three.module.min.js","./3d/three/three.core.js":"./3d/three/three.core.min.js"}}</script>
+<style>
+:root{color-scheme:light dark;--card:light-dark(#fff,#15212A);--stage:light-dark(#fff,#26333b);--bg:light-dark(#fff,#0F191F);--band:light-dark(#E8EEF1,#1B2931);--ink:light-dark(#14222C,#E3ECF1);--soft:light-dark(#50606A,#9DB0BB);--line:light-dark(#D3DBDE,#2F404B);--go:light-dark(#1B5E8C,#5CB2E8);--goink:light-dark(#fff,#06202F);--on:light-dark(#14222C,#DCE8EF);--onink:light-dark(#fff,#10202A);--part:light-dark(#F0F5F8,#1B2A33)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 'Segoe UI',system-ui,-apple-system,Roboto,sans-serif;font-variant-numeric:tabular-nums;overflow-x:clip}
+button,input{font:inherit;color:inherit}button{cursor:pointer}:focus-visible{outline:2px solid var(--go);outline-offset:2px}
+header,section{padding:24px max(16px,calc(50vw - 600px))}header{padding-bottom:12px}section.band{background:var(--band)}#mock{padding-top:0}
+h1{font-size:clamp(28px,5vw,40px);line-height:1.1;margin:0 0 8px;font-weight:650}h2{font-size:clamp(22px,3.4vw,28px);line-height:1.15;margin:0 0 10px;font-weight:650}p{margin:0 0 10px;max-width:70ch}
+#tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-bottom:10px}#tabs button{min-height:56px;padding:6px 10px;text-align:left;border:1px solid var(--line);border-radius:8px;background:var(--card);line-height:1.25}#tabs b{display:block}#tabs small{font-size:13px;color:var(--soft)}#tabs [aria-pressed=true]{background:var(--on);color:var(--onink);border-color:var(--on)}#tabs [aria-pressed=true] small{color:inherit}
+#try{min-height:3em;margin:0 0 10px}
+#app{position:relative;display:grid;grid-template:minmax(0,1fr)/minmax(0,1fr) 340px;height:660px;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:var(--card);font-size:15px}
+#stage,.show{position:relative;background:var(--stage)}#c{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none}
+#info{position:absolute;left:12px;top:10px;font-size:13px;color:var(--soft);pointer-events:none}#tag{position:absolute;left:10px;top:10px}
+#side{border-left:1px solid var(--line);overflow-y:auto}.pad{padding:12px}
+.line{display:flex;align-items:center;gap:8px;width:100%;min-height:46px;padding:0 12px;border:0;border-top:2px solid var(--card);background:var(--part);text-align:left}.line span{margin-left:auto;color:var(--soft);font-size:14px;text-align:right}button.line:hover{background:var(--band)}.line.still{opacity:.55}button.line{border-left:3px solid var(--go)}
+.b{white-space:nowrap;min-height:44px;padding:0 14px;border:1px solid var(--line);border-radius:6px;background:var(--card)}.b:hover,.o:hover{border-color:var(--go)}.go{background:var(--go);color:var(--goink);border-color:var(--go);font-weight:600}
+.r{display:grid;grid-template-columns:84px minmax(0,1fr) 64px;gap:10px;align-items:center;min-height:48px}.r input[type=number]{width:64px;height:38px;text-align:right;border:1px solid var(--line);border-radius:6px;background:var(--card);font-size:16px;padding:0 4px}input[type=range]{accent-color:var(--go);width:100%;margin:0;height:34px;cursor:pointer}
+.why{margin:6px 0;font-size:14px;color:var(--soft)}
+#over{position:absolute;inset:0;z-index:3;background:var(--card);display:flex;flex-direction:column}.top{display:flex;align-items:center;gap:8px;padding:8px 12px;border-bottom:1px solid var(--line)}.top b{margin-right:auto;font-size:18px}
+.all{flex:1;overflow-y:auto;padding:14px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;align-content:start}
+.o{border:1px solid var(--line);border-radius:8px;background:var(--card);padding:8px;text-align:center}.o img{display:block;width:100%;aspect-ratio:1;object-fit:contain}.o small{display:block;color:var(--soft);font-size:13px}.o[aria-pressed=true]{outline:3px solid var(--go);outline-offset:-2px}
+.split{flex:1;min-height:0;display:grid;grid-template:minmax(0,1fr)/112px minmax(0,1fr) 340px}.strip{overflow:auto;padding:8px;display:grid;gap:8px;align-content:start;border-right:1px solid var(--line)}.strip .o{padding:4px;font-size:13px}.strip img{height:64px}.set{overflow-y:auto;padding:12px;border-left:1px solid var(--line)}.set h3,#side h3{margin:0 0 6px;font-size:17px}
+.two{flex:1;min-height:0;display:grid;grid-template:minmax(0,1fr)/minmax(0,1fr) 340px}.two svg{position:absolute;inset:0;width:100%;height:100%;touch-action:none}
+svg .f{fill:var(--band);stroke:var(--ink);stroke-width:2}svg .m{stroke:var(--go);stroke-width:1.5;fill:none}svg text{fill:var(--ink);font-size:14px}svg .k{fill:var(--go);stroke:var(--card);stroke-width:3;cursor:grab}svg .k:hover{r:13px}svg .hit{fill:transparent;cursor:grab}
+.four{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin-bottom:8px}.four .o{padding:4px;font-size:13px;line-height:1.2}.back{display:flex;gap:8px;align-items:center;padding:8px 12px;border-bottom:1px solid var(--line);position:sticky;top:0;background:var(--card);z-index:1}.back b{margin-right:auto;font-size:17px}
+.stack{width:100%;border-collapse:collapse}th,td{text-align:left;padding:10px 12px 10px 0;border-top:1px solid var(--line);vertical-align:top}th{border:0}
+@media(max-width:820px){#app{grid-template:300px minmax(0,1fr)/minmax(0,1fr);height:740px}#side{border:0;border-top:1px solid var(--line)}.all{grid-template-columns:repeat(2,minmax(0,1fr))}.split{grid-template:auto minmax(0,1fr) auto/minmax(0,1fr)}.strip{grid-template-columns:repeat(4,minmax(0,1fr));border:0;border-bottom:1px solid var(--line)}.strip img{height:52px}.set{border:0;border-top:1px solid var(--line);max-height:300px}.two{grid-template:minmax(0,1fr) auto/minmax(0,1fr)}#tabs small{display:none}#tabs button{text-align:center;min-height:48px}
+.stack thead{display:none}.stack tr{display:block;padding:10px 0;border-top:1px solid var(--line)}.stack td{display:block;border:0;padding:3px 0}.stack td::before{content:attr(data-l)' ';color:var(--soft)}.stack td:first-child{font-weight:600}}
+</style></head><body>
+<header><h1>A place for object settings</h1><p>Three ways to choose an object and change its sizes, apart from everything else. All three work: change the object, press Done, then open it again. The editor itself is unchanged.</p></header>
+<section id="mock">
+<div id="tabs" role="group" aria-label="Mock-up"><button data-v="a"><b>A Split page</b><small>All objects, then the chosen one at the side</small></button><button data-v="b"><b>B Drawing</b><small>The form alone, with handles to pull</small></button><button data-v="c"><b>C Own menu</b><small>The menu turns into the object's menu</small></button></div>
+<p id="try"></p>
+<div id="app"><div id="stage"><canvas id="c" role="img" aria-label="The object in 3D. Drag to turn it"></canvas><div id="info">Loading</div><button class="b" id="tag" hidden></button></div><div id="side"></div><div id="over" hidden></div></div>
+<p class="why">Cells and Bar width work too. The grey lines only show what else is in the menu.</p>
+</section>
+<section class="band"><h2>I would take A, with the button from B</h2>
+<p>A is closest to your idea, and you see the real net while you pull a slider. The button on the picture from B makes the way back easy to find, because it sits on the object itself.</p>
+<table class="stack"><thead><tr><th></th><th>Edit it again later</th><th>Good</th><th>Less good</th></tr></thead><tbody>
+<tr><td>A Split page</td><td data-l="Later:">Object in the menu opens the page already split, at your object</td><td data-l="Good:">Room for many more objects. Cells are shown live</td><td data-l="Less good:">On a phone the picture gets smaller, because the objects, the picture and the sliders share the screen</td></tr>
+<tr><td>B Drawing</td><td data-l="Later:">A button on the picture with the name and the size</td><td data-l="Good:">The form is clear, and sizes can be pulled where they are</td><td data-l="Less good:">You see the cells only after Done. Every new object needs its own handles</td></tr>
+<tr><td>C Own menu</td><td data-l="Later:">Tap the object, or Object in the menu</td><td data-l="Good:">The picture stays where it is, and nothing covers it</td><td data-l="Less good:">Not a full page. With many objects the small pictures get crowded</td></tr>
+</tbody></table></section>
+<script type="module" src="mock.js"></script></body></html>

@@ -452,3 +452,7 @@ After Depth came online, on its automatic changes, and on a place of its own for
 > the object section is now having sliders to change the object geometry, that is not what I expected, as I want to isolate object params modification in an own full screen popup, isolated from the other edits e.g. while selecting the object, it can also be customized in a side window with sliders there, basically all objects listed taking full screen , as soon one is selected, it splits and that selected object can be manipulated with sliders, let's have 3 mockups examples on how or where objects param can be handled also how tk be reedited later after selection
 > exact numbers is good, I think we can keep it by default, it does not bother those who do not want to use it
 > I found double net checkbox with the depth slider, but then how do we go from skin to foam? it is ok if we put the concept in question, I just want to discuss it in small iterations
+
+On the proposal to choose Auto, One net, Two nets or Foam apart from Depth, 1 January 2027:
+
+> the auto is a great ideas, beginners see it and only experts dare to remove it for fuller flexibility and the slider then blocks where not possible
