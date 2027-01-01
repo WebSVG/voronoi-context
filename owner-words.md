@@ -509,3 +509,7 @@ On the remark that 2D would be a working view and the true lengths are in 3D:
 On going back and forth between 2D and 3D:
 
 > true, going from 2d to 3d incurrs loss of some sort and it has to be controlled and reversible so that going back and forth 2d 3d does not degenerate bit stays consistent since first transition, e.g. 3d vase could alter the 2d, bit going back 2d to 3d should get the exact vase back, basically the decision is that "wrapping" 2d to a shape is the single lossy intended transition, should be clear in the flow and to the users
+
+On changing the size of an object back and forth:
+
+> changing the size back and forth if exactly the smae seed and design comeback is good, but not enforced by any weird way, just if it fits the flow, but in general changing size alters number of seeds, if we can do it incrementally by add or delete thatis cool, but danger zone here, no need to overpromise, just be consitent honest and clear
