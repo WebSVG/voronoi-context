@@ -4,7 +4,7 @@ Status: Open
 
 1 January 2027, by Claude: research, trials and report are done. The owner chose way A the same day. Foam in a ball and in the wall of a vase was tried and works, and so do the first steps of the rescue path. The owner chose CC0 and allowed building on the GitHub copy. The exact part in Rust is done and on the GitHub copy since `9abb934`. A lighter STEP for foam in the vase is tried and works, still as a trial script.
 
-Since `f749252` the GitHub copy saves STEP for every surface and every flat piece. Foam in a ball is in the engine, on the branch `step-all` of `../voronoi`, commit `fd7c3a8`. Next: the ball on the page, by [Skin and Foam](../skin-foam/plan.md).
+Since `f749252` the GitHub copy saves STEP for every surface and every flat piece, and since `b772ed2` it has the ball of foam. How foam goes on is the owner's choice, asked in [Skin and Foam](../skin-foam/plan.md).
 
 Later: a STEP file in a real CAD program, a print, and foam in the wall of a vase in Rust.
 

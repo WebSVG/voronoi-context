@@ -2,7 +2,7 @@
 
 | Plan | Waits for | Next action |
 | --- | --- | --- |
-| [Exact shapes in 3D](2027-01/01/exact-3d/plan.md) | Claude | STEP for every surface and flat piece is on the [GitHub copy](https://websvg.github.io/voronoi/3d/). Foam in a ball is ready in the engine, next it comes onto the page. Still needed before Firebase: a STEP file opened in a CAD program |
+| [Exact shapes in 3D](2027-01/01/exact-3d/plan.md) | Owner | STEP for every surface and flat piece, and the ball of foam, are on the [GitHub copy](https://websvg.github.io/voronoi/3d/). Needed before Firebase: a STEP file opened in a CAD program. How foam goes on is asked in [Skin and Foam](2027-01/01/skin-foam/plan.md) |
 | [Skin and Foam](2027-01/01/skin-foam/plan.md) | Claude | Menu B, the export and building are decided. Skin on the vase and the lamp shade, the new menu and the export are on the [GitHub copy](https://websvg.github.io/voronoi/3d/) for the owner to try. Double net and STEP for open nets too. The owner measured the Double net vase: right size. STEP for all surfaces and flat pieces is there as well. The foam ball is there too. Next: the owner tries it and says how Foam goes on, such as in the vase |
 | [Ready designs in more colours](2026-12/31/butterfly-colours/plan.md) | Owner | Test it on the GitHub copy |
 | [Ready designs in 3D, and free combinations](2026-12/31/ready-3d/plan.md) | Owner | Try all parts on the [GitHub copy](https://websvg.github.io/voronoi/3d/) |
