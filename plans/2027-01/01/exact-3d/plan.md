@@ -35,7 +35,10 @@ It is a plan of its own because the answer counts for every 3D shape, not only f
 | Decision | State |
 | --- | --- |
 | Vector up to the export, no limit of resolution | Guiding principle of the owner, 1 January 2027 |
-| Way A, B or C | **Open, owner** |
+| Way A, B or C | **A, Exact first.** Decided by the owner, 1 January 2027 |
+| Imported objects | Second priority. Importing STEP is encouraged. Owner, 1 January 2027 |
+| Our own range of objects with sliders grows over time, even to screws | Owner, 1 January 2027 |
+| Cloudflare R2 as storage for that range | Only if GitHub gets too heavy. Owner, 1 January 2027 |
 | Depth stays one slider from Skin to Foam | Proposed. Only the calculation changes |
 | Double net gets a gap of its own in mm | Proposed. Today's rule leaves 0.3 mm on the vase |
 | STEP as a second export | Proposed, part of A and B |
