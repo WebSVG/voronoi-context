@@ -97,7 +97,7 @@ More levels are not better by themselves. [Nielsen Norman Group](https://www.nng
 | Fine tune | Evenness, roundness, sizes, new pattern, exact numbers | One closed line |
 | View | Turn, zoom, cut | On the picture |
 | Form of an object | Height, widest place, neck, wall | Sliders behind Object, at most five |
-| Extra | Depth, exact numbers, later own model, moving cells, 3MF | Switched on under Extras |
+| Extra | Exact numbers, later own model, moving cells, 3MF | Switched on under Extras |
 | Take away | STEP, 3MF, STL, the design | Export, the last section of the list. Opens a full page, see [export.md](../plans/2027-01/01/skin-foam/export.md) |
 
 Today's relief with its 30 controls would split into Surface, with pictures, and Fine tune.

@@ -96,7 +96,7 @@ An earlier state is also on Firebase. What was added on 1 January 2027 is only o
 
 - **Objects:** the cells become a flat piece, a vase or a lamp shade. An object is a formula with four sliders and a wall. The flat cells are rolled around it and keep their angles. Surfaces: open net, pebbles, raised bars, hollows. Form and Highest place belong to a flat piece only and are not shown for an object.
 - **No grid.** The triangles follow the formula, and the largest error is a setting in mm. Every mix has to be closed.
-- **Double net** is an extra for the open net: a second net inside, joined to the first at every bar. Depth is the space between both in mm, from 1 to 20. It never gets more than the object has room for.
+- **Depth** is a slider under Surface, for the open net: the space behind the first net in mm. 0 is one net, from 1 mm two nets joined at every bar, and when there is room for whole cells it becomes foam. The outside keeps its cells all the way. The page says what it is now, where foam begins and how much room there is. It never gets more than fits.
 - **Foam ball** is an object too: open cells fill the whole ball. Sliders: width 40 to 160 mm, skin, cells 12 to 250, bar width 1.2 to 5 mm, evenness, roundness. Surface, patterns and Double net do not show for it. The bars have one colour, or change it from low to high. The page says that the ball has no flat foot.
 - **The menu is a list with one open section at a time,** and Export is the last of them, a section like the others. Ready designs, Cells and Bar width are always in sight. With the controls below the drawing, the sections are tabs. Exact numbers are an extra. Limits in the [menu model](menu-model.md).
 - **The cut** opens the shape along X, Y or Z, with a slider. Pressing the direction again shows the other side. It never changes the files.
@@ -105,7 +105,7 @@ An earlier state is also on Firebase. What was added on 1 January 2027 is only o
 - **2D and 3D are two views of one design.** A change in one shows in the other, and undo goes on across both. The design file and the link hold the 3D settings too.
 - **A design is made of parts that combine freely:** object, shape, pattern, relief, highest place, form, colours. Each is swapped alone and the others stay. The [table of what combines](../plans/2026-12/31/ready-3d/plan.md#how-the-parts-combine) is the rule.
 - Reliefs: raised, blocks, pebbles, facets, hollows. Forms: flat, bowl, dome, arch, fold, wave. Bars are at least 0.6 mm wide, so that every solid is closed.
-- Choosing by picture works as in 2D. Pictures of shapes and patterns are the user's own design in 3D. 26 ready designs, taken whole or only their object, relief and form.
+- Choosing by picture works as in 2D. Pictures of shapes and patterns are the user's own design in 3D. 27 ready designs, taken whole or only their object, relief and form.
 - The page says when a shape is not closed.
 - **Lift all cells** puts every cell on a straight foot of its own outline, so the solid stays closed. Not for Raised and Hollows.
 - Buttons on the picture: dragging turns or moves the shape, zoom out and in. The mouse wheel and two fingers always zoom. Reset brings the shape back.
