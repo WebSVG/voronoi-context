@@ -525,3 +525,11 @@ On the moving pictures of Turn 2D into 3D:
 On the colours of a vase in 2D:
 
 > I took colored wheel, turned it into a vase, then went to 2d, it brought no color all cells got lost
+
+On the cut:
+
+> I played along, can't tell exactly and what happened, the z cut started from bottom to top instead of from top to bottom, see green with error, violate, the default design does not reproduce the issue
+
+On the colours of a pattern on a vase:
+
+> vase ->2D crocodile back to 3d and color lost in 3d this time
