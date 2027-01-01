@@ -456,3 +456,11 @@ After Depth came online, on its automatic changes, and on a place of its own for
 On the proposal to choose Auto, One net, Two nets or Foam apart from Depth, 1 January 2027:
 
 > the auto is a great ideas, beginners see it and only experts dare to remove it for fuller flexibility and the slider then blocks where not possible
+
+On Auto, the drawing of mock-up B, and combining it with the 3D picture, 1 January 2027:
+
+> - despite auto the auto selection should be visible to the user but greyed cannot be modified and only clicking auto then allows that but not shift of hiding buttons
+> - the B drawing is really amazing and really important as shows real measures, without it isers do not clearly see what is changing
+> - in sphere, we could not see the skin changing despite it could be represented in the diagram.
+> - how about the crazy idea of doing both with a cut plane ? that even depending on the param we change we could show another plane that renders the point and diagram we saw.
+> can you please make 3 examlles of how the drawing could be combined with the 3d rendering of the shape ? as think that this adding immense value to the whole project, so please take time to think it out well
