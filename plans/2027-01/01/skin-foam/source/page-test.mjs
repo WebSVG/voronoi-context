@@ -4,10 +4,10 @@ const [, , w = 1280, h = 800, page = '/3d/'] = process.argv, { b, t } = await si
 await t.send('Page.setDownloadBehavior', { behavior: 'allow', downloadPath: dir }); await wait(1500);
 const js = async (s) => { const r = await t.js(s); if (String(r).startsWith('ERR')) bad.push(s.slice(0, 90) + ' ' + String(r).slice(0, 200)); return r; };
 const idle = async () => { for (let i = 0; i < 150; i++) { await wait(40); if (await js(`document.getElementById('busy').hidden && !!window.lastMs && document.getElementById('note').hidden`)) return; } bad.push('busy or a message: ' + await js(`document.getElementById('note').textContent`)); };
-const shown = `[...document.querySelectorAll('#panel button, #panel input, #save button, #move button, #move input, .bar button, .bar a')].filter((e) => e.offsetParent && !e.closest('.off') && !(e.matches('.n') && e.readOnly)).length`;
+const shown = `[...document.querySelectorAll('#panel button, #panel input, #move button, #move input, .bar button, .bar a')].filter((e) => e.offsetParent && !e.closest('.off') && !(e.matches('.n') && e.readOnly)).length`;
 const reach = []; const press = async (q) => { n++; await js(`document.querySelector('${q}').click()`); await idle(); if (await js('document.documentElement.scrollWidth > innerWidth')) bad.push('sideways after ' + q); };
 const below = await js(`document.body.dataset.mode === 'under'`), sec = (id) => below ? `[data-j=${id}]` : `[data-open=${id}]`;
-const show = async (id) => { if (!await js(`document.getElementById('sec-${id}').classList.contains('on')`)) await press(below && id === 'export' ? '#save [data-open=export]' : sec(id)); };
+const show = async (id) => { if (!await js(`document.getElementById('sec-${id}').classList.contains('on')`)) await press(sec(id)); };
 reach.push(['start', await js(shown)]);
 for (const object of ['flat', 'vase', 'lamp']) {
   await show('object'); await press(`[data-object=${object}]`);

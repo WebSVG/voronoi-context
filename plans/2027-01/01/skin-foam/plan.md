@@ -45,6 +45,8 @@ Counted by the page itself at 390 pixels, without the two buttons on the picture
 | The model grows: load on attention, side or full screen | Asked by the owner. First version in [Menu model](../../../../specification/menu-model.md#attention-a-first-model) |
 | Count all actions as a tree, and keep the count up to date | Asked by the owner. [Menu model](../../../../specification/menu-model.md). Since then a design document of its own, without reports unless asked |
 | Build Skin and Double net with menu B, first vase and lamp shade | Allowed by the owner, 1 January 2027, on the GitHub copy only. It follows every experiment from now on. Firebase still needs a new OK |
+| Export is a section like the others, not fixed at the bottom | Decided by the owner, 1 January 2027 |
+| What comes next: STEP for flat pieces and the other surfaces, then Foam, starting with the ball | Approved by the owner, 1 January 2027 |
 | Rare functions as extras, switched on when needed | Liked by the owner. Which ones: open. Proposed first: Depth, exact numbers |
 | No resolution limit, as in 2D: shapes stay formulas as long as possible | Guiding principle of the owner. The bumps of the grid are not acceptable |
 | The grid | **Given up** for our own shapes, with the owner's choice of way A |
