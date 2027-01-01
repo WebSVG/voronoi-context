@@ -92,7 +92,7 @@ Working assumption, not confirmed: when a choice must favour one audience, maker
 
 ## 3D page
 
-An earlier state is also on Firebase. What was added on 1 January 2027 is only on the GitHub copy: objects, the new menu, the cut and the full-page export.
+On Firebase too since 1 January 2027, with objects, the new menu, the cut and the full-page export.
 
 - **Objects:** the cells become a flat piece, a vase or a lamp shade. An object is a formula with four sliders and a wall. Surfaces: open net, pebbles, raised bars, hollows. Form and Highest place belong to a flat piece only and are not shown for an object.
 - **Wrapping is the only step that loses something.** Decided by the owner on 1 January 2027. Around a vase or a lamp shade the centres of the cells come first and the cells are made from them, so there is no line where the ends meet. Free cells and patterns are placed anew, with a whole number of cells in each row. Cells placed by hand go along as far as they fit, and others fill the gap. The page says this where the user chooses the object.

@@ -533,3 +533,7 @@ On the cut:
 On the colours of a pattern on a vase:
 
 > vase ->2D crocodile back to 3d and color lost in 3d this time
+
+On putting this version on voronoi-editor.web.app:
+
+> great you can deploy now this last fixed version on web.app

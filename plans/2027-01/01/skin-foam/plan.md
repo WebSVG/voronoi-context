@@ -44,7 +44,7 @@ Counted by the page itself at 390 pixels, without the two buttons on the picture
 | Resolution in mm, triangles as the consequence | Owner. As the largest error, from 0.5 to 0.005 mm: proposed |
 | The model grows: load on attention, side or full screen | Asked by the owner. First version in [Menu model](../../../../specification/menu-model.md#attention-a-first-model) |
 | Count all actions as a tree, and keep the count up to date | Asked by the owner. [Menu model](../../../../specification/menu-model.md). Since then a design document of its own, without reports unless asked |
-| Build Skin and Double net with menu B, first vase and lamp shade | Allowed by the owner, 1 January 2027, on the GitHub copy only. It follows every experiment from now on. Firebase still needs a new OK |
+| Build Skin and Double net with menu B, first vase and lamp shade | Allowed by the owner, 1 January 2027, on the GitHub copy only. It follows every experiment from now on. On Firebase since the evening of that day, with the owner's OK |
 | Export is a section like the others, not fixed at the bottom | Decided by the owner, 1 January 2027 |
 | What comes next: STEP for flat pieces and the other surfaces, then Foam, starting with the ball | Approved by the owner, 1 January 2027 |
 | After the ball: foam in the wall of the vase, with one Depth slider from one net over the Double net to foam | Recommended by Claude and built on the GitHub copy. Depth moved from Extras to Surface. Not yet confirmed by the owner |

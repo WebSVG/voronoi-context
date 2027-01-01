@@ -2,7 +2,7 @@
 
 | Plan | Waits for | Next action |
 | --- | --- | --- |
-| [Exact shapes in 3D](2027-01/01/exact-3d/plan.md) | Owner | STEP for every surface and flat piece, and the ball of foam, are on the [GitHub copy](https://websvg.github.io/voronoi/3d/). Needed before Firebase: a STEP file opened in a CAD program. Foam in the wall of the vase is there too, for the owner to try. Later: faster foam and smaller STEP files with many cells |
+| [Exact shapes in 3D](2027-01/01/exact-3d/plan.md) | Owner | STEP for every surface and flat piece, and the ball of foam, are online, also on Firebase since 1 January 2027. The owner measured one vase in a program, which is not known. Still open: a STEP file checked in a named CAD program. Foam in the wall of the vase is there too, for the owner to try. Later: faster foam and smaller STEP files with many cells |
 | [Skin and Foam](2027-01/01/skin-foam/plan.md) | Claude | Menu B, the export and building are decided. Skin on the vase and the lamp shade, the new menu and the export are on the [GitHub copy](https://websvg.github.io/voronoi/3d/) for the owner to try. Double net and STEP for open nets too. The owner measured the Double net vase: right size. STEP for all surfaces and flat pieces is there as well. The foam ball is there too. Depth leads from one net over the Double net to foam, in the wall of the vase and the lamp shade. Next: the owner tries both |
 | [Measures in the 3D picture](2027-01/01/measured-3d/plan.md) and [the page for the object](2027-01/01/object-settings/plan.md) | Owner | Try "Turn 2D into 3D", how a ready design opens, and the vase laid flat in 2D |
 | [Ready designs in more colours](2026-12/31/butterfly-colours/plan.md) | Owner | Test it on the GitHub copy |
@@ -16,4 +16,4 @@
 | [Smarter cell colours](2026-12/28/colour-management/plan.md) | Owner, thinking | Think about how colours should be chosen. Options are listed |
 | [Plugins for other tools](2026-12/26/plugins/plan.md) | Owner, on hold | Low priority. Research FreeCAD first |
 
-No code is half finished: `next` equals `master`. The GitHub copy and Firebase both hold `672259c`, uploaded on 31 December 2026 with the owner's OK. The next upload needs a new one. Search engines may list the 3D page since then, as the owner decided. It is in `sitemap.xml`.
+No code is half finished: `next` equals `master`. Firebase holds `a402a41`, uploaded on 1 January 2027 with the owner's OK. `next` also has a change of `firebase.json` that waits for an OK: `/3d/` and `/classic/` get `no-cache`, see [WORKFLOW.md](../WORKFLOW.md#putting-a-version-online). Every upload needs a new OK. Search engines may list the 3D page since then, as the owner decided. It is in `sitemap.xml`.
