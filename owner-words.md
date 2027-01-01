@@ -485,3 +485,15 @@ The answer to word suggestions, options for the bend, and a page to change a rea
 > * ok use what you feel like e.g. even a bit longer like turn 2D into 3D, and then on each of them of the 4 be more explicit, maybe an animation or two diagrams or something
 > * B maybe gives better control although redundant, we can make that explicit and be trensparent about that
 >    * no no no, I do not want to force users to edit but to make them aware they can do it, but I do not want different edit menu for selecting as for editing later, we can just jump to edit and add two clear buttons to go back to the designs or use it, or maybe simply in the section for each two buttons use, edit, I'm really not sure what do you think ?
+
+On the page Turn 2D into 3D, the cut, the lamp shade, Extras and Export, 1 January 2027:
+
+> - in cut mode x plane has y plane instead
+> - in the lamp shade, there is a vertical line on beginning end, I think we might have to think how to seed on the surface so that there is no need for beginning end line, is this easy to fix or does it hit a conceptual issue with rooted impact ?
+> - extras in 3d plain gray not really helping, the whole section could then go, had only that
+> - in export, this should go now "STEP is new. Check one size in your CAD program before you use the file."
+> other than that rest looks much better
+
+On the answer that the pattern would be fitted around:
+
+> all cells beyond what is needed to close can go and cells should be redesigned on the new shape surface from the seeds, so first seeds then cells cannot disagree I think, anyway, this "continuity" concept of going from flat square to circular 3d shape is important to rework and ok to drop e.g. rect length could be longer than what vase need so reforming is needed and when we go back to 2d again it could be the new vase flattened dimensions I guess, not sure
