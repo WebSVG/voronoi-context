@@ -2,9 +2,9 @@
 
 Opened 1 January 2027. [State](implementation.md), [functions and other programs](functions.md), [menu](menu.md), [test report](test.md)
 
-Outcome of this plan: the owner has chosen how the menu is built, and Skin can be built, with Foam in mind. **No editor code before that choice.**
+Outcome of this plan: the menu of the 3D page is drawn in detail, and Skin can be built, with Foam in mind. The owner chose menu B on 1 January 2027. **No editor code yet.** Work on the grid is stopped until the question of exact geometry is answered, in the plan `exact-3d` of the same day.
 
-The page to try is [Skin and Foam menus](https://claude.ai/artifact/WWK6mPvjLsUmZfZeUC9m7H), private to the owner. Its source is in [page/](page/). `node source/stage.mjs` puts it together in `.cache/skin-foam`.
+The page to try is [Menu B in detail](https://claude.ai/artifact/WWK6mPvjLsUmZfZeUC9m7H), private to the owner. Its source is in [page/](page/). `node source/stage.mjs` puts it together in `.cache/skin-foam`.
 
 ## Answers to the owner's questions
 
@@ -22,6 +22,8 @@ This replaces two statements of [Going 3D](../../../2026-12/31/going-3d/plan.md)
 
 ## The four menus
 
+The page with all four is in commit `ac95f37`.
+
 | Menu | Idea | Things to touch at first on a phone | In all |
 | --- | --- | --- | --- |
 | A Three doors | Height, Skin and Foam are separate menus with a design each | 14 | 87 |
@@ -36,22 +38,30 @@ Counted by the page itself at 390 pixels, without the two buttons on the picture
 | Decision | State |
 | --- | --- |
 | Skin first, Foam thought through alongside | Owner, 1 January 2027 |
-| Menu A, B, C or D | **Open, owner.** Recommended: B |
+| Menu A, B, C or D | **B, One recipe.** Decided by the owner, 1 January 2027 |
+| Count all actions as a tree, and keep the count up to date | Asked by the owner. [menu.md](menu.md#the-tree-of-actions) |
+| Rare functions as extras, switched on when needed | Liked by the owner. Which ones: open. Proposed first: Depth, exact numbers |
+| No resolution limit, as in 2D: shapes stay formulas as long as possible | Guiding principle of the owner. The bumps of the grid are not acceptable |
+| The grid | **Stopped** by the owner until the survey on exact geometry is there |
+| Objects with a few sliders of their own | Idea of the owner for later. Claude agrees, and it works in the mock |
+| A cutting plane with X, Y, Z and a slider | Asked by the owner. Works in the mock |
 | Depth as one slider from Skin to Foam | Proposed after the owner's question |
-| One menu, no modes, at most ten things at first | Proposed |
+| One menu, no modes, at most ten things in the panel at first | Proposed, fits the owner's choice of B |
 | No new library. Two functions in our own Rust: roll and grid | Proposed, technical |
 
 ## Order of work after the choice
 
 1. Skin around objects, by rolling: vase, pot, lamp, bowl, bracelet, with today's reliefs. Exact, light and fast, and it reuses 2D designs.
-2. Grid: ball and Depth.
-3. Own model: STL import.
+2. Ball and Depth, after the survey on exact geometry.
+3. Own model: STL import, after the same survey.
 4. Ready designs that were postponed: lamp, vase, bracelet, loose stones. Each with the step that makes it possible.
 
 ## Exit checks
 
 - [x] Libraries, other programs and functions are compared.
 - [x] The functions are tested and measured, with limits written down.
-- [ ] The owner chose a menu.
-- [ ] The chosen menu is drawn in detail, also with the parts of today's Height.
+- [x] The owner chose a menu: B.
+- [x] The chosen menu is drawn in detail and counted.
+- [ ] The owner agreed to the limits and to what is an extra.
+- [ ] The remaining settings of today's Relief and Form have their place in it.
 - [ ] A rolled and a foam file were opened in a slicer.

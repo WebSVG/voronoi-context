@@ -6,13 +6,19 @@ use std::{collections::HashMap, f64::consts::TAU};
 pub type P = [f64; 2];
 
 /// the radius at the height t (0..1), as a part of half the width; whether the ends are open
-pub fn profile(shape: u32, t: f64) -> f64 {
+/// `more` of a turned object: [1 = no floor, three numbers of its form, then own seeds as pairs 0..1]. Without the three numbers it has a fixed form
+pub fn form(more: &[f64]) -> &[f64] { if more.len() >= 4 { &more[1..4] } else { &[] } }
+pub fn profile(shape: u32, t: f64, form: &[f64]) -> f64 {
+    if let [a, b, c] = *form { let s = |x: f64| x * x * (3.0 - 2.0 * x); return match shape {
+        1 => if t < c { a + (1.0 - a) * s(t / c) } else { 1.0 + (b - 1.0) * s((t - c) / (1.0 - c)) }, // vase: foot, neck, where it is widest
+        3 => a + (1.0 - a) * (1.0 - (1.0 - t).powi(2)).max(0.0).sqrt(), // bowl: foot
+        _ => a + (b - a) * t + c * 4.0 * t * (1.0 - t) } } // pot, lamp, ring: below, above, belly
     match shape { 0 => 1.0, /* pot, ring */ 1 => { let s = (t * std::f64::consts::PI * 1.55 + 0.35).sin(); (27.0 + 13.0 * s) / 40.0 } /* vase */ 2 => (33.0 + 17.0 * ((t - 0.5) * 2.0 * std::f64::consts::PI * 0.62).cos()) / 50.0, /* lamp */ _ => 0.45 + 0.55 * (1.0 - (1.0 - t).powi(2)).max(0.0).sqrt() /* bowl */ }
 }
 pub struct Roll { z: Vec<f64>, r: Vec<f64>, dr: Vec<f64>, pub long: f64 }
 impl Roll {
-    fn new(shape: u32, half: f64, z0: f64, z1: f64, tall: f64) -> Roll { // equal steps of the strip: dv = ds / r
-        let m = 4000; let rad = |z: f64| half * profile(shape, (z / tall).clamp(0.0, 1.0)); let d = (z1 - z0) / m as f64; let mut v = vec![0.0]; let slope = |z: f64| { let e = tall * 1e-4; (rad((z + e).min(tall)) - rad((z - e).max(0.0))) / ((z + e).min(tall) - (z - e).max(0.0)) };
+    fn new(shape: u32, form: &[f64], half: f64, z0: f64, z1: f64, tall: f64) -> Roll { // equal steps of the strip: dv = ds / r
+        let m = 4000; let rad = |z: f64| half * profile(shape, (z / tall).clamp(0.0, 1.0), form); let d = (z1 - z0) / m as f64; let mut v = vec![0.0]; let slope = |z: f64| { let e = tall * 1e-4; (rad((z + e).min(tall)) - rad((z - e).max(0.0))) / ((z + e).min(tall) - (z - e).max(0.0)) };
         for i in 0..m { let z = z0 + (i as f64 + 0.5) * d; v.push(v[i] + (1.0 + slope(z).powi(2)).sqrt() / rad(z) * d); }
         let long = v[m]; let k = 1000; let (mut z, mut i) = (vec![], 0);
         for q in 0..=k { let w = long * q as f64 / k as f64; while i < m - 1 && v[i + 1] < w { i += 1; } z.push(z0 + (i as f64 + ((w - v[i]) / (v[i + 1] - v[i])).clamp(0.0, 1.0)) * d); }
@@ -71,13 +77,13 @@ impl Weld { fn of(&mut self, p: P) -> u32 { let q = [p[0].rem_euclid(TAU), p[1]]
 
 fn rolled(j: &Job) -> (bool, f64, Roll, Vec<P>) {
     let open = j.shape == 2 || j.more.first() == Some(&1.0); // no floor
-    let base = if open { 0.0 } else { j.net().max(1.2) }; let roll = Roll::new(j.shape, j.w / 2.0, base, j.tall, j.tall);
-    let s: Vec<P> = if j.more.len() > 3 { j.more[1..].chunks_exact(2).map(|p| [p[0] * TAU, p[1] * roll.long]).collect() } else { seeds(j, &roll) }; (open, base, roll, s) }
+    let base = if open { 0.0 } else { j.net().max(1.2) }; let roll = Roll::new(j.shape, form(j.more), j.w / 2.0, base, j.tall, j.tall);
+    let s: Vec<P> = if j.more.len() > 5 { j.more[4..].chunks_exact(2).map(|p| [p[0] * TAU, p[1] * roll.long]).collect() } else { seeds(j, &roll) }; (open, base, roll, s) }
 /// the same seeds as places on the object, its middle at 0. So a deeper skin keeps the pattern
 pub fn places(j: &Job) -> Vec<[f32; 3]> { let (_, _, roll, s) = rolled(j); s.iter().map(|p| { let q = roll.put(*p, 0.0); [q[0], q[1], q[2] - j.tall as f32 / 2.0] }).collect() }
 
 pub fn both(j: &Job) -> (Vec<P>, Vec<[f32; 3]>) { (rolled(j).3, places(j)) }
-pub fn any(j: &Job, rnd: &mut Rnd) -> (P, [f32; 3]) { let base = if j.shape == 2 || j.more.first() == Some(&1.0) { 0.0 } else { j.net() }; let roll = Roll::new(j.shape, j.w / 2.0, base, j.tall, j.tall); let big = roll.r.iter().cloned().fold(0.0, f64::max); loop { let q = [rnd.next() * TAU, rnd.next() * roll.long]; if rnd.next() < (roll.at(q[1])[1] / big).powi(2) { let p = roll.put(q, 0.0); return (q, [p[0], p[1], p[2] - j.tall as f32 / 2.0]) } } }
+pub fn any(j: &Job, rnd: &mut Rnd) -> (P, [f32; 3]) { let base = if j.shape == 2 || j.more.first() == Some(&1.0) { 0.0 } else { j.net() }; let roll = Roll::new(j.shape, form(j.more), j.w / 2.0, base, j.tall, j.tall); let big = roll.r.iter().cloned().fold(0.0, f64::max); loop { let q = [rnd.next() * TAU, rnd.next() * roll.long]; if rnd.next() < (roll.at(q[1])[1] / big).powi(2) { let p = roll.put(q, 0.0); return (q, [p[0], p[1], p[2] - j.tall as f32 / 2.0]) } } }
 
 pub fn build(j: &Job) -> Mesh {
     let (open, base, roll, s) = rolled(j);

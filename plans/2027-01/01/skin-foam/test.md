@@ -28,6 +28,23 @@ Milliseconds for one change, in Chrome, in one worker, middle of three runs. 3×
 - The trial file is 200 kB, before compression.
 - Foam has ten times the triangles of a rolled skin, so its files are large.
 
+## The bumps
+
+The owner saw bumpy bars as soon as Depth leaves Skin. They are in the shape, not in the display, so they would be in the file and in the print. The same piece of the vase, close up:
+
+| Exact, rolled | Grid 1.7 mm, while a slider moves | Grid 0.85 mm | Grid 0.42 mm |
+| --- | --- | --- | --- |
+| ![Exact](page/pic/bump-exact.webp) | ![1.7 mm](page/pic/bump-grid-rough.webp) | ![0.85 mm](page/pic/bump-grid.webp) | ![0.42 mm](page/pic/bump-grid-fine.webp) |
+| 32,538 triangles | 31,268 | 136,408 | 574,156 |
+
+The grid asks for a distance only at its points and lays the surface between them. A sharp edge that runs across the grid becomes a staircase. A finer grid makes it smaller and never removes it, and each halving costs four times the triangles. So the grid breaks the principle of the 2D editor, where the cells are solved exactly. **It is stopped.**
+
+Rolled objects don't have the problem: their cell edges are solved exactly on the strip. Triangles come only at the end, from the exact curve, as fine as wanted. For Foam an exact way exists in principle too: cells in space are bodies with flat sides, and their corners and edges can be solved like the lines in 2D. Not tried.
+
+**Double net did not split on the vase.** The inner net may go only half a cell deep. With 150 cells that is 5.1 mm, and the two nets need 4.8 mm, so the gap is 0.3 mm, less than the grid can show. The name on the slider came too early as well: it began at 6 of 100, before there was any gap. A double net should have its own gap in mm, not half a cell, and its name should appear only with the gap.
+
+**Sponge and Foam differ only in depth.** Sponge is hollow in the middle, Foam is full.
+
 ## The way from Skin to Foam
 
 ![Skin](page/pic/cut0.webp) ![Double net](page/pic/cut1.webp) ![Sponge](page/pic/cut2.webp) ![Foam](page/pic/cut3.webp)
