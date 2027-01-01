@@ -501,3 +501,7 @@ On the answer that the pattern would be fitted around:
 On the suggestion that 2D shows the flattened vase with its edges marked as joined, and that the earlier flat drawing is kept and comes back with the flat piece:
 
 > ok for your suggestion, let's try and see, point is flattening has to go through projection and we have noother optiin than keep seeds projections cause the cells have longer length on somesides that cannot be flattened
+
+On the remark that 2D would be a working view and the true lengths are in 3D:
+
+> wait we need states consistency in both 3d and 2d, 2d ok to have working view but true dimensions have to be shown as if it was 2d only, not a limited 2d.
