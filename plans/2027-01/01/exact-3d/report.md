@@ -53,7 +53,7 @@ We know each cell, so we build around the holes. A skin has openings. In a doubl
 
 Rods with a ball at each joint don't close well: a ball of 1.2, 1.5 or 2 times the bar closes 0, 16 or 26 % of the joints.
 
-**Open:** foam in a curved shape. The outer cells are cut by a curved surface. On a ball the cuts are circles, so it should work. On a vase they are not.
+Foam in a curved shape was tried afterwards and works, see [imports.md](imports.md#foam-in-curved-shapes).
 
 ## Who reads which file
 
@@ -97,7 +97,7 @@ Only size separates the two, and a wanted bump can be as small as a fault. So:
 3. Reduce triangles only within a stated limit, such as 0.01 mm.
 4. Smooth only when asked, and show the changed places first.
 
-The grid trial broke rule 1: it laid the imported model on the grid too, which blurs it. Cutting exact openings into the original triangles with Manifold is the better way, **not tried**.
+The grid trial broke rule 1: it laid the imported model on the grid too, which blurs it. Cutting exact openings into the original triangles with Manifold is the better way, [tried afterwards](imports.md#foam-inside-a-model-of-triangles).
 
 Turning such a model into formulas is no way out. Autodesk advises fewer than 10,000 triangles for it in Fusion.
 
@@ -112,4 +112,4 @@ Turning such a model into formulas is no way out. Autodesk advises fewer than 10
 
 ## Not tested
 
-A print. Opening a file in Fusion, FreeCAD or Onshape. Foam cut by a curved surface. Cutting an own model. How large a STEP file may get.
+A print. Opening a file in Fusion, FreeCAD or Onshape. How large a STEP file may get.

@@ -30,6 +30,11 @@ export class Step {
   ruled(f, g, k) { const a = spline(f, k), b = spline(g, k), [m, t] = knots(k); return this.add(`B_SPLINE_SURFACE_WITH_KNOTS('',3,1,(${a.map((p, i) => L([this.point(p), this.point(b[i])])).join(',')}),.UNSPECIFIED.,.F.,.F.,.F.,${m},(2,2),${t},(0.,1.),.UNSPECIFIED.)`); }
   /** the profile f(0..1) turned around the z axis */
   turned(f, k) { const [m, t] = knots(k), c = this.add(`B_SPLINE_CURVE_WITH_KNOTS('',3,${L(spline(f, k).map((p) => this.point(p)))},.UNSPECIFIED.,.F.,.F.,${m},${t},.UNSPECIFIED.)`); return this.add(`SURFACE_OF_REVOLUTION('',#${c},#${this.add(`AXIS1_PLACEMENT('',#${this.point([0, 0, 0])},#${this.dir([0, 0, 1])})`)})`); }
+  sphere(c, z, x, r) { return this.add(`SPHERICAL_SURFACE('',#${this.axis(c, z, x)},${n(r)})`); }
+  /** a cone that is r wide at p and opens along z by the half angle */
+  cone(p, z, x, r, half) { return this.add(`CONICAL_SURFACE('',#${this.axis(p, z, x)},${n(r)},${n(half)})`); }
+  /** any smooth surface f(0..1, 0..1) in k by l pieces */
+  patch(f, k, l) { const A = 2 * k + 2, B = 2 * l + 2, rows = spline((v) => spline((u) => f(u, v), k).flat(), l), [m, t] = knots(k), [o, w] = knots(l); return this.add(`B_SPLINE_SURFACE_WITH_KNOTS('',3,3,(${Array.from({ length: A }, (_, i) => L(Array.from({ length: B }, (_, j) => this.point(rows[j].slice(3 * i, 3 * i + 3))))).join(',')}),.UNSPECIFIED.,.F.,.F.,.F.,${m},${o},${t},${w},.UNSPECIFIED.)`); }
   /** every edge belongs to exactly two faces */
   open() { return [...this.edges.values()].flat().filter((e) => e.used !== 2).length; }
   text() {
