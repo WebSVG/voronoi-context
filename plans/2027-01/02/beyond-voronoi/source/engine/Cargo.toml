@@ -1,0 +1,11 @@
+[package]
+name = "beyond-engine"
+version = "0.1.0"
+edition = "2021"
+license = "MIT"
+description = "Gives other patterns to the unchanged engine and saves STEP files"
+publish = false
+
+[dependencies]
+# the engine of ../voronoi, only read, never changed
+voronoi-core = { path = "../../../../../../../voronoi/core" }

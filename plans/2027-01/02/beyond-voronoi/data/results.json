@@ -1,0 +1,31 @@
+{
+"flat":[
+{"name":"Voronoi","mean":0.0435},
+{"name":"Same seeds, joined","mean":0.11},
+{"name":"Honeycomb","mean":0.0462},
+{"name":"Triangles","mean":0.1167},
+{"name":"Squares","mean":0.0427},
+{"name":"Star 60","mean":0.0268},
+{"name":"Star 45","mean":0.0708},
+{"name":"Star 72","mean":0.0142},
+{"name":"Star 30","mean":0.1188},
+{"name":"Star 38","mean":0.1037},
+{"name":"Inward honeycomb","mean":0.0066},
+{"name":"Veins closed","mean":0.0275}
+],
+"body":[
+{"name":"bone along","N":40,"share":0.25,"least":0.0002,"mean":0.002,"most":0.0674,"x":0.0003,"y":0.0003,"z":0.0592,"steps":10107},
+{"name":"bone","N":40,"share":0.25,"least":0.0091,"mean":0.0125,"most":0.0171,"x":0.0155,"y":0.0137,"z":0.0112,"steps":4194},
+{"name":"foam","N":40,"share":0.25,"least":0.0547,"mean":0.0598,"most":0.0713,"x":0.0708,"y":0.065,"z":0.0608,"steps":1138},
+{"name":"gyroid net","N":40,"share":0.255,"least":0.0507,"mean":0.0658,"most":0.0797,"x":0.0507,"y":0.0507,"z":0.0507,"steps":234},
+{"name":"gyroid wall","N":40,"share":0.258,"least":0.0935,"mean":0.0964,"most":0.0984,"x":0.0935,"y":0.0935,"z":0.0935,"steps":276},
+{"name":"octet","N":40,"share":0.272,"least":0.0694,"mean":0.0869,"most":0.1023,"x":0.0693,"y":0.0693,"z":0.0693,"steps":195},
+{"name":"foam","N":48,"share":0.25,"least":0.0538,"mean":0.059,"most":0.0706,"x":0.07,"y":0.0643,"z":0.0603,"steps":1389},
+{"name":"gyroid net","N":48,"share":0.25,"least":0.0479,"mean":0.0613,"most":0.0737,"x":0.0479,"y":0.048,"z":0.048,"steps":647},
+{"name":"gyroid wall","N":48,"share":0.25,"least":0.0881,"mean":0.0931,"most":0.0968,"x":0.0881,"y":0.0881,"z":0.088,"steps":455},
+{"name":"octet","N":48,"share":0.25,"least":0.055,"mean":0.0727,"most":0.0893,"x":0.0551,"y":0.055,"z":0.0551,"steps":678},
+{"name":"bone along","N":40,"share":0.4,"least":0.0245,"mean":0.0569,"most":0.2592,"x":0.025,"y":0.0316,"z":0.2558,"steps":2326},
+{"name":"bone","N":40,"share":0.4,"least":0.0898,"mean":0.0999,"most":0.1182,"x":0.0937,"y":0.1005,"z":0.1067,"steps":1477},
+{"name":"foam","N":40,"share":0.4,"least":0.1398,"mean":0.1503,"most":0.1692,"x":0.1688,"y":0.1595,"z":0.1504,"steps":904},
+{"name":"gyroid wall","N":40,"share":0.424,"least":0.1907,"mean":0.2026,"most":0.2111,"x":0.1907,"y":0.1907,"z":0.1907,"steps":234}
+]}

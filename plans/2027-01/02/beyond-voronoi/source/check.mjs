@@ -1,0 +1,4 @@
+// Reads STEP files with OpenCascade: node check.mjs <folder with node_modules> <files...>
+import fs from 'node:fs'; import { createRequire } from 'node:module'; import { pathToFileURL } from 'node:url'; import path from 'node:path';
+const { OcctKernel } = await import(pathToFileURL(path.resolve(process.argv[2], 'node_modules/occt-wasm/dist/index.js')).href); const k = await OcctKernel.init();
+for (const f of process.argv.slice(3)) { const t = Date.now(); try { const s = k.importStep(fs.readFileSync(f, 'utf8')), n = k.getSubShapes(s, 'solid').length; console.log(path.basename(f), 'solids', n, 'faces', k.getSubShapes(s, 'face').length, 'valid', k.isValid(s), 'volume', k.getVolume(s).toFixed(4), (Date.now() - t) + ' ms', (fs.statSync(f).size / 1e6).toFixed(2) + ' MB'); } catch (e) { console.log(path.basename(f), 'failed', String(e).slice(0, 200)); } }
