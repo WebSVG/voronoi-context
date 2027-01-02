@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>From two nets to foam</title>
+<meta name="claude:search" content="Research page on how real foam between two plates changes as the gap grows, and what in nature has 3D Voronoi cells. Moving 3D pictures with sliders for the gap, the seeds and the roundness of the openings, photos of soap foam, lava glass, pomegranate, fat and cork, a checked list and sources. Dark red and white.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;700&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#1c0810);--ink:light-dark(#2b0c18,#fbeef1);--soft:light-dark(#6d4552,#d3abb7);--line:light-dark(#ecd5db,#4d2231);--field:#43101f;--bar:light-dark(#43101f,#fbeef1);--hot:#ff5a68;--link:light-dark(#b3152f,#ff8d98)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Outfit,system-ui,sans-serif;overflow-x:clip}
+section,header{padding:clamp(28px,5vw,64px) max(5vw,16px)}section>*,header>*{max-width:1160px;margin-inline:auto}
+header,.dark{background:var(--field);color:#fff}header{padding-bottom:28px}
+h1{font-size:clamp(34px,6vw,52px);line-height:1.05;margin:0 auto 12px;font-weight:700}h2{font-size:clamp(26px,4vw,36px);line-height:1.1;margin:0 auto 12px}h3{font-size:20px;margin:0 0 4px}
+p{margin:0 auto 14px}p>span,.t{display:block;max-width:66ch}a{color:var(--link)}.dark a,header a{color:#ffb3bb}
+canvas{display:block;width:100%;height:clamp(300px,46vw,480px);touch-action:pan-y;cursor:grab}
+.say{font-size:20px;font-weight:600;min-height:3.1em;margin-bottom:8px}
+.ctl{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center}.ctl label{flex:1 1 220px;font-size:15px}
+input[type=range]{width:100%;height:44px;accent-color:var(--hot);margin:0;display:block}
+button{font:600 16px Outfit,system-ui,sans-serif;min-height:44px;padding:0 18px;border-radius:22px;border:2px solid currentColor;background:none;color:inherit;cursor:pointer}button[aria-pressed=true]{background:#fff;color:#43101f;border-color:#fff}
+:focus-visible{outline:3px solid var(--hot);outline-offset:2px}
+.two{display:grid;gap:24px clamp(20px,4vw,48px);grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr))}
+figure{margin:0}figure img{display:block;width:100%;height:250px;object-fit:cover}figcaption{font-size:14px;color:var(--soft);padding-top:6px}.dark figcaption{color:#e9c3cb}
+ol{padding-left:1.2em;margin:0 auto}li{margin-bottom:14px;max-width:70ch}
+table{width:100%;border-collapse:collapse;font-size:16px;line-height:1.45}td,th{text-align:left;vertical-align:top;padding:10px 14px 10px 0;border-top:1px solid var(--line)}th{border:0;font-weight:600;color:var(--soft)}td:first-child{font-weight:600}
+svg{display:block;width:100%;height:auto}
+.num{display:flex;flex-wrap:wrap;gap:10px 32px;margin:12px auto}.num b{display:block;font-size:34px;line-height:1.1}.num div{font-size:15px;max-width:200px}
+@media(max-width:600px){.stack thead{display:none}.stack tr{display:block;padding:10px 0;border-top:1px solid var(--line)}.stack td{display:block;border:0;padding:1px 0}}
+</style></head><body>
+<header><h1>Real foam jumps too</h1>
+<p><span>Squeezed between two plates, foam has no slow passage from net to foam. It adds one whole layer of bubbles at a time. The first bubble that touches neither plate arrives with the third layer. So your rule, foam only when a whole cell fits, is how nature does it.</span></p>
+<canvas id="gap" role="img" aria-label="Bubbles between two plates, turning"></canvas>
+<p class="say" id="gapSay">One layer: two equal nets, joined by straight rods.</p>
+<div class="ctl"><button id="play">Pause</button><label for="high">Gap between the plates<input type="range" id="high" min="0.7" max="3.1" step="0.01" value="1"></label></div>
+<p style="font-size:14px;color:#e9c3cb;margin-top:8px"><span>Every bubble keeps its volume. Drag the picture to turn it. Layers as in published simulations; where one layer changes to the next is my own calculation with flat films and ordered bubbles. In real, messy foam the jump comes earlier or later.</span></p></header>
+
+<section><h2>What that means for our wall</h2><div class="two">
+<div><h3>One layer is our double net</h3><p>One layer of bubbles leaves the same net on both plates, with a rod from corner to corner. Simulated dry foam gives exactly this. So two nets are not a makeshift, they are the thinnest real foam.</p></div>
+<div><h3>Two layers: the back net slides</h3><p>Next, the back net moves by half a cell and a third net appears in the middle. Honeycombs of bees are built this way, back to back. There is still no whole bubble, and it is close to the half-deep foam that didn't convince you. I would skip it.</p></div>
+<div><h3>Three layers: whole bubbles</h3><p>In my calculation this pays off at about 2.0 to 2.4 cell widths. Ours starts near 1.5, because our inner cells may sit closer together than those you see outside. Both are fine for the look.</p></div></div></section>
+
+<section class="dark"><h2>Let the seeds settle</h2>
+<p><span>Real bubbles push each other until they are evenly large. Ours stay where chance put them. If the inner seeds settle too, the foam gets calmer. The net outside doesn't move, and every cell stays exact, without a grid.</span></p>
+<canvas id="wall" role="img" aria-label="Foam in a wall, seen from the side"></canvas>
+<div class="ctl"><button id="today" aria-pressed="true">As today</button><button id="settled" aria-pressed="false">Settled</button><label for="deep"><span id="deepSay">Depth</span><input type="range" id="deep" min="0" max="3" step="1" value="2"></label></div>
+<div class="num"><div><b id="n1"></b>of the sides between cells are too small for a good opening</div><div><b id="n2"></b>how much the inner cells differ in size</div><div><b id="n3"></b>whole bubbles, in red, on 36 cells of the net</div></div>
+<p><span>The price: settled seeds like two layers better, so right at the start there are fewer whole bubbles, and foam should begin a little deeper, near 1.6 cell widths. And moving the depth slider would then shift the inner cells, while today it only adds some.</span></p></section>
+
+<section><h2>Dry foam, wet foam</h2><div class="two"><div>
+<p>The liquid in foam collects where films meet. Dry foam has thin, sharp edges. Wet foam has thick joints and round openings. We have a bar width and a rounding already, so one slider could move both together, the way foam does.</p>
+<label for="wet">Dry to wet<input type="range" id="wet" min="0" max="100" value="35"></label>
+<p class="t" style="font-size:15px;color:var(--soft)">All lines stay curves with exact numbers.</p></div>
+<svg id="net" viewBox="0 0 400 260" role="img" aria-label="Openings that get rounder as the foam gets wetter"></svg></div></section>
+
+<section class="dark"><h2>Two photos to copy from</h2><div class="two">
+<figure><img src="pic/foam.jpg" style="height:420px" alt="Soap foam on black with thin bright edges"><figcaption>Soap foam. Only the edges and a few shining sides are visible, and small bubbles sit in the gaps between large ones. Photo: <a href="https://commons.wikimedia.org/wiki/File:Foam_-_big.jpg">André Karwath</a>, <a href="https://creativecommons.org/licenses/by-sa/2.5">CC BY-SA 2.5</a>, made smaller</figcaption></figure>
+<figure><img src="pic/reticulite.jpg" style="height:420px" alt="Reticulite, a lump of fine glass net"><figcaption>Reticulite, glass foam from very high lava fountains. The films burst and only the struts froze. It is our Foam, made by a volcano: cells of 12 to 14 sides, up to 98 % air. Photo: <a href="https://commons.wikimedia.org/wiki/File:Reticulite.JPG">J. D. Griggs, USGS</a>, public domain</figcaption></figure></div></section>
+
+<section><h2>3D Voronoi in nature, checked</h2>
+<p><span>Yes, there is more than foam. Almost nothing is exactly Voronoi, though: nature also has large and small cells side by side, and curved walls.</span></p>
+<div class="two" style="margin-bottom:28px">
+<figure><img src="pic/pomegranate.jpg" alt="Open pomegranate"><figcaption>Pomegranate. Photo: <a href="https://commons.wikimedia.org/wiki/File:Split_pomegranate_(Punica_granatum)_showing_ruby_arils_close-up_01.jpg">Gkm563</a>, CC0</figcaption></figure>
+<figure><img src="pic/fat.jpg" alt="Fat cells under the microscope"><figcaption>Fat cells, a cut at 400×. Photo: <a href="https://commons.wikimedia.org/wiki/File:Connective_Tissue_Adipose_(41066513194)_(cropped).jpg">Berkshire Community College</a>, CC0</figcaption></figure>
+<figure><img src="pic/pith.jpg" alt="Pith of a pine, round cells"><figcaption>Pith of a young pine, 400×: round where there is room, angular where it is tight. Photo: <a href="https://commons.wikimedia.org/wiki/File:Gymnosperm_Stem_Pith_in_Two_Year_Pinus_(35486479534).jpg">Berkshire Community College</a>, CC0</figcaption></figure>
+<figure><img src="pic/cork.png" alt="Hooke's drawing of cork, 1665" style="object-position:50% 38%;background:#fff"><figcaption>Cork, drawn by <a href="https://commons.wikimedia.org/wiki/File:Cork_Micrographia_Hooke.png">Robert Hooke</a>, 1665. From one side it is a net, from the other rows of bricks</figcaption></figure></div>
+<table class="stack"><thead><tr><th>What</th><th>How close to our cells</th><th>Source</th></tr></thead><tbody id="list"></tbody></table>
+<p style="margin-top:18px"><span><strong>Corrected from the first list.</strong> Skin is mostly a sheet of cells, not a 3D filling. Metal grains are exactly Voronoi only in one special case. Fat follows the weighted kind, with large and small cells. An apple is less like it than a pear, because nearly a quarter of it is air.</span></p></section>
+
+<section class="dark"><h2>What I would do</h2><ol>
+<li><strong>Keep the jump</strong> from two nets to foam. No slow blend is needed.</li>
+<li><strong>Try settled seeds</strong> for the foam on the vase and the lamp, with foam from about 1.6 cell widths.</li>
+<li><strong>Try one slider from dry to wet</strong> for bars and round openings together.</li>
+<li><strong>Later: large and small cells side by side,</strong> as in the soap photo and in fat. It needs the weighted kind of Voronoi. Its walls are flat too, so it would stay exact.</li></ol>
+<p><span><strong>One question:</strong> shall I make pictures of 2 and 3 on the vase, so you can compare them with today? Nothing in the editor changes for that.</span></p></section>
+
+<section><h2>Simulations, photos and sources</h2><p><span>Several papers let me see only their summary or an excerpt, so take a single line in the list as a pointer, not as a full review.</span></p><ul id="src" style="padding-left:1.1em;margin:0 auto"></ul></section>
+
+<script type="module">
+import { cell, layers } from './cells.js';
+const D = /*DATA*/null, $ = (i) => document.getElementById(i), still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/// edges of these cells, each once, and the sides of the red ones
+const wire = (seeds, size, high, show, hot) => { const m = new Map(), fill = [], key = (q) => q.map((x) => Math.round(x * 500)).join();
+  for (const i of show) { const c = cell(seeds, i, size, high), h = hot(c, i); for (const s of c) { if (h) fill.push(s.p); s.p.forEach((a, k) => { const b = s.p[(k + 1) % s.p.length], x = key(a), y = key(b); if (x === y) return; const id = x < y ? x + '|' + y : y + '|' + x, o = m.get(id); if (o) o.h ||= h; else m.set(id, { a, b, h, out: a[2] < 1e-6 && b[2] < 1e-6 }); }); } }
+  return { edges: [...m.values()], fill }; };
+const views = {};
+const draw = (id) => { const v = views[id], cv = $(id), r = Math.min(devicePixelRatio || 1, 2), W = cv.clientWidth, H = cv.clientHeight; if (!v.w || !W) return; if (cv.width !== Math.round(W * r)) { cv.width = Math.round(W * r); cv.height = Math.round(H * r); }
+  const g = cv.getContext('2d'); g.setTransform(r, 0, 0, r, 0, 0); g.clearRect(0, 0, W, H);
+  const c = Math.cos(v.yaw), s = Math.sin(v.yaw), ct = Math.cos(v.tilt), st = Math.sin(v.tilt), k = Math.min(W / v.wide, H / v.tall), [mx, my, mz] = v.mid;
+  const at = (q) => { const x = q[0] - mx, y = q[1] - my, z = q[2] - mz, X = x * c + z * s, Z = -x * s + z * c, Y = y * ct - Z * st; return [W / 2 + X * k, H / 2 + Y * k, y * st + Z * ct]; };
+  const all = []; for (const e of v.w.edges) { const a = at(e.a), b = at(e.b); all.push({ a, b, z: (a[2] + b[2]) / 2, e }); } for (const p of v.w.fill) { const q = p.map(at); all.push({ q, z: q.reduce((t, x) => t + x[2], 0) / q.length }); }
+  all.sort((a, b) => b.z - a.z); const z0 = all.length ? all[all.length - 1].z : 0, z1 = all.length ? all[0].z : 1; g.lineCap = 'round';
+  for (const o of all) { const t = (o.z - z0) / (z1 - z0 || 1); if (o.q) { g.beginPath(); o.q.forEach((q, i) => i ? g.lineTo(q[0], q[1]) : g.moveTo(q[0], q[1])); g.closePath(); g.fillStyle = 'rgba(255,90,104,.16)'; g.fill(); continue; }
+    const w = k * 0.085 * (1 - 0.3 * t); g.beginPath(); g.moveTo(o.a[0], o.a[1]); g.lineTo(o.b[0], o.b[1]); g.lineWidth = w + 2.5; g.strokeStyle = '#43101f'; g.stroke(); g.lineWidth = w; const f = 1 - 0.6 * t; g.strokeStyle = o.e.h ? `rgb(${255 * (1 - .3 * t)},${100 * f},${112 * f})` : `rgb(${67 + 188 * f},${16 + 226 * f},${31 + 214 * f})`; g.stroke(); } };
+const turn = (id) => { const cv = $(id), v = views[id]; let p; cv.onpointerdown = (e) => { p = [e.clientX, e.clientY]; v.held = true; cv.setPointerCapture(e.pointerId); }; cv.onpointermove = (e) => { if (!p) return; v.yaw += (e.clientX - p[0]) * 0.008; if (e.pointerType === 'mouse') v.tilt = Math.max(-1, Math.min(1, v.tilt + (e.clientY - p[1]) * 0.006)); p = [e.clientX, e.clientY]; draw(id); }; cv.onpointerup = cv.onpointercancel = () => { p = null; v.held = false; }; };
+
+// between the plates
+views.gap = { yaw: 0.85, tilt: 0.32, wide: 6.6, tall: 5.7 };
+const [t1, t2] = D.turns, mixed = (H, k) => { const l = D.seeds, i = Math.max(0, Math.min(l.length - 2, Math.floor((H - l[0][0]) * 10))), t = Math.min(1, Math.max(0, (H - l[i][0]) * 10)); return l[i][k] + (l[i + 1][k] - l[i][k]) * t; };
+const gap = (H) => { const n = H < t1 ? 1 : H < t2 ? 2 : 3, w = Math.sqrt(n / H), { seeds, size } = layers(n, H, w, n === 1 ? 0 : mixed(H, n - 1)), show = seeds.map((_, i) => i);
+  views.gap.w = wire(seeds, size, H, show, (c, i) => n === 3 ? !c.some((s) => s.n === -1 || s.n === -2) && [21, 22, 25, 26].includes(i) : false); views.gap.mid = [size[0] / 2 - w * 0.2, size[1] / 2 - w * 0.5, H / 2];
+  const say = ['One layer: two equal nets, joined by straight rods.', 'Two layers: the back net has slid by half a cell. Every bubble still touches a plate.', 'Three layers: the first whole bubbles, in red. They touch neither plate.'][n - 1]; if ($('gapSay').textContent !== say) $('gapSay').textContent = say; draw('gap'); };
+let run = !still, way = 1; $('play').textContent = run ? 'Pause' : 'Play';
+$('play').onclick = () => { run = !run; $('play').textContent = run ? 'Pause' : 'Play'; }; $('high').oninput = (e) => { run = false; $('play').textContent = 'Play'; gap(+e.target.value); }; turn('gap');
+
+// the wall
+views.wall = { yaw: 0.95, tilt: 0.3, wide: 6.4, tall: 5.7 }; turn('wall');
+const N = { 1.45: [[30, 24, 8], [26, 10, 3]], 1.6: [[27, 19, 19], [24, 8, 12]], 2: [[27, 17, 32], [20, 7, 31]], 2.5: [[26, 14, 62], [19, 7, 57]] }; let kind = 'today';
+const wall = () => { const o = D.walls[+$('deep').value], seeds = o[kind], show = seeds.map((p, i) => i).filter((i) => seeds[i][0] > 1 && seeds[i][0] < 5 && seeds[i][1] > 1.1 && seeds[i][1] < 4.9); views.wall.mid = [3, 3, o.d / 2];
+  views.wall.w = wire(seeds, [6, 6], o.d, show, (c) => !c.some((s) => s.n === -1 || s.n === -2)); views.wall.w.fill = []; draw('wall');
+  $('deepSay').textContent = `Depth: ${o.d} cell widths`; const n = N[o.d][kind === 'today' ? 0 : 1]; $('n1').textContent = n[0] + ' %'; $('n2').textContent = n[1] + ' %'; $('n3').textContent = n[2]; for (const k of ['today', 'settled']) $(k).setAttribute('aria-pressed', k === kind); };
+$('deep').oninput = wall; for (const k of ['today', 'settled']) $(k).onclick = () => { kind = k; wall(); }; wall();
+
+// dry to wet
+const flat = D.walls[0].today.slice(0, D.net), nets = []; flat.forEach((p, i) => { const c = cell(flat, i, [6, 6], 1).find((s) => s.n === -1); nets.push(c.p.map((q) => [q[0] * 80 - 40, q[1] * 80 - 110])); });
+const wet = () => { const t = $('wet').value / 100, bar = 3 + 8 * t; $('net').innerHTML = `<rect width="400" height="260" fill="var(--bar)"/><g fill="var(--bg)">` + nets.map((p) => { const n = p.length, m = p.reduce((a, q) => [a[0] + q[0] / n, a[1] + q[1] / n], [0, 0]), q = p.map((a) => { const d = Math.hypot(a[0] - m[0], a[1] - m[1]), f = Math.max(0.2, 1 - bar / d); return [m[0] + (a[0] - m[0]) * f, m[1] + (a[1] - m[1]) * f]; }), r = 0.08 + 0.42 * t;
+  return '<path d="' + q.map((a, k) => { const b = q[(k + n - 1) % n], c = q[(k + 1) % n], f = (u) => [a[0] + (u[0] - a[0]) * r, a[1] + (u[1] - a[1]) * r].map((x) => x.toFixed(1)).join(' '); return `${k ? 'L' : 'M'}${f(b)}Q${a.map((x) => x.toFixed(1)).join(' ')} ${f(c)}`; }).join('') + 'z"/>'; }).join('') + '</g>'; }; $('wet').oninput = wet; wet();
+
+const A = (u, t) => `<a href="${u}">${t}</a>`;
+$('list').innerHTML = [
+ ['Reticulite, lava foam', 'Closest to what we make: open cells, only struts. 12 to 14 sides', A('https://meetingorganizer.copernicus.org/EGU2017/EGU2017-14686.pdf', 'EGU 2017')],
+ ['Pomegranate', 'The seeds swell and press each other flat. Kepler used them to think about packing in 1611', A('https://old.maa.org/node/3406617', 'MAA') + ', ' + A('https://journals.ashs.org/view/journals/hortsci/46/6/article-p908.xml', 'HortScience')],
+ ['Squeezed peas', 'Stephen Hales pressed them in 1727 and saw neat twelve-sided shapes. A later repeat found them far more irregular', A('https://golem.ph.utexas.edu/category/2008/08/this_weeks_finds_in_mathematic_30.html', 'John Baez')],
+ ['Plant pith', 'Close to dry foam: nearly 14 sides on average, hardly ever the ideal shape', A('https://archive.org/download/biostor-275994/biostor-275994.pdf', 'Old cell studies')],
+ ['Fat', 'Foam-like and tightly packed. Plain Voronoi is too strict, the weighted kind fits', A('https://pubs.rsc.org/en/content/articlehtml/2024/sm/d3sm01661g', 'Soft Matter 2024')],
+ ['Metal grains', 'Exactly Voronoi if all crystals start together and grow equally fast. Real metal has more small grains', A('https://arxiv.org/pdf/1507.03379', 'Grain growth')],
+ ['Galaxies', 'Voids as cells, galaxies on walls and edges. A model for the large picture, not for details', A('https://arxiv.org/abs/0707.2877', 'van de Weygaert')],
+ ['Apple and pear', 'Voronoi was tried for fruit, ellipses fit better. Air between the cells: apple 23 %, pear 5 %', A('https://link.springer.com/article/10.1007/s11947-013-1127-3', 'Fruit models') + ', ' + A('https://doi.org/10.1007/s00425-007-0504-4', 'Planta')],
+ ['Honeycomb', 'Regular Voronoi, two layers back to back, shifted against each other', A('https://journals.iucr.org/a/issues/2025/02/00/uv5034/index.html', 'IUCr 2025')],
+ ['Sea urchin shell', 'The pattern in its knobs matches Voronoi to 82 %. A pattern more than a filling', A('https://pmc.ncbi.nlm.nih.gov/articles/PMC9363984/', 'Study 2022')],
+ ['Skin and gut lining', 'A sheet of cells. Curved sheets make a twisted cell, the scutoid', A('https://www.scientificamerican.com/blog/observations/voronoi-tessellations-and-scutoids-are-everywhere/', 'Scientific American')],
+ ['Inside of bones', 'Looks similar, but is rods and plates that differ from Voronoi models', A('https://arxiv.org/pdf/2211.13036', 'Bone models')],
+ ['Bread, pumice, sponges', 'Similar look only: pores of very mixed size that run into each other', 'General knowledge, not checked'],
+ ['Basalt columns, dragonfly wings, giraffe skin, turtle shell', 'Flat Voronoi, on a surface or drawn out into columns', 'General knowledge, partly checked'],
+].map((r) => `<tr>${r.map((x) => `<td>${x}</td>`).join('')}</tr>`).join('');
+$('src').innerHTML = [
+ [A('https://www.osti.gov/servlets/purl/1145990', 'Structure of wet foams'), 'Sandia, 2008. Pictures of simulated foam with one and two layers between plates. The source for the three stages'],
+ [A('https://pmc.ncbi.nlm.nih.gov/articles/PMC5522397/', 'Two layers of bubbles'), 'simulated from dry to wet, free to read, with pictures'],
+ [A('https://ar5iv.labs.arxiv.org/html/1611.10055', 'How bees and foams respond to curved walls'), 'bubbles between bent plates, the closest to a vase'],
+ [A('https://link.springer.com/article/10.1140/epje/i2011-11082-y', 'From 3D to 2D foam'), 'Jones and Cox, 2011. Messy foam must be squeezed to about one bubble size before only one layer is left. I read the summary only'],
+ [A('https://www.lrsm.upenn.edu/art/bubbles/', 'Photo: wet foam between glass plates'), 'University of Pennsylvania'],
+ [A('https://ar5iv.labs.arxiv.org/html/1503.05785', 'X-ray film of foam flowing around a ball'), 'real bubbles in 3D'],
+ [A('https://users.aber.ac.uk/sxc/CECAM/Kraynik_CECAM.pdf', 'Slides by Andy Kraynik'), 'random foams, made from weighted Voronoi and then settled'],
+ [A('https://commons.wikimedia.org/wiki/File:Weaire%E2%80%93Phelan_Sculpture2.jpg', 'Photo: foam as a steel sculpture'), 'the Weaire-Phelan structure'],
+].map(([a, b]) => `<li>${a}: ${b}</li>`).join('');
+
+const size = new ResizeObserver(() => { draw('gap'); draw('wall'); }); size.observe($('gap')); size.observe($('wall'));
+const seen = {}; const eye = new IntersectionObserver((l) => l.forEach((e) => { seen[e.target.id] = e.isIntersecting; })); eye.observe($('gap')); eye.observe($('wall'));
+gap(1); let last = 0; const step = (t) => { const d = Math.min(60, t - last); if (d > 30) { last = t; if (run && seen.gap) { let h = +$('high').value + way * d * 0.00018; if (h > 3.1) way = -1; if (h < 0.7) way = 1; $('high').value = h; views.gap.held || (views.gap.yaw = 0.85 + 0.25 * Math.sin(t / 4000)); gap(Math.min(3.1, Math.max(0.7, h))); } if (!still && seen.wall && !views.wall.held) { views.wall.yaw += d * 0.00012; draw('wall'); } } requestAnimationFrame(step); }; requestAnimationFrame(step);
+</script></body></html>

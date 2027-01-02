@@ -1,0 +1,156 @@
+[
+ {
+  "depth": 0.8,
+  "kind": "as today",
+  "cells": 65,
+  "whole": 0,
+  "shown": 0.018,
+  "faces": 0,
+  "small": 0.311,
+  "short": 0.182,
+  "uneven": 0.182
+ },
+ {
+  "depth": 0.8,
+  "kind": "settled",
+  "cells": 65,
+  "whole": 0,
+  "shown": 0.034,
+  "faces": 0,
+  "small": 0.304,
+  "short": 0.181,
+  "uneven": 0.098
+ },
+ {
+  "depth": 1,
+  "kind": "as today",
+  "cells": 71,
+  "whole": 0,
+  "shown": 0.018,
+  "faces": 0,
+  "small": 0.267,
+  "short": 0.141,
+  "uneven": 0.2
+ },
+ {
+  "depth": 1,
+  "kind": "settled",
+  "cells": 71,
+  "whole": 0,
+  "shown": 0.032,
+  "faces": 0,
+  "small": 0.25,
+  "short": 0.136,
+  "uneven": 0.085
+ },
+ {
+  "depth": 1.2,
+  "kind": "as today",
+  "cells": 78,
+  "whole": 0,
+  "shown": 0.018,
+  "faces": 0,
+  "small": 0.268,
+  "short": 0.145,
+  "uneven": 0.212
+ },
+ {
+  "depth": 1.2,
+  "kind": "settled",
+  "cells": 78,
+  "whole": 0,
+  "shown": 0.024,
+  "faces": 0,
+  "small": 0.2,
+  "short": 0.122,
+  "uneven": 0.08
+ },
+ {
+  "depth": 1.45,
+  "kind": "as today",
+  "cells": 97.333,
+  "whole": 8.333,
+  "shown": 0.018,
+  "faces": 13.806,
+  "small": 0.301,
+  "short": 0.174,
+  "uneven": 0.238
+ },
+ {
+  "depth": 1.45,
+  "kind": "settled",
+  "cells": 97.333,
+  "whole": 3,
+  "shown": 0.033,
+  "faces": 7.85,
+  "small": 0.259,
+  "short": 0.159,
+  "uneven": 0.103
+ },
+ {
+  "depth": 1.6,
+  "kind": "as today",
+  "cells": 106.333,
+  "whole": 18.667,
+  "shown": 0.018,
+  "faces": 13.757,
+  "small": 0.267,
+  "short": 0.156,
+  "uneven": 0.188
+ },
+ {
+  "depth": 1.6,
+  "kind": "settled",
+  "cells": 106.333,
+  "whole": 12,
+  "shown": 0.035,
+  "faces": 13.167,
+  "small": 0.235,
+  "short": 0.139,
+  "uneven": 0.08
+ },
+ {
+  "depth": 2,
+  "kind": "as today",
+  "cells": 124.667,
+  "whole": 32,
+  "shown": 0.018,
+  "faces": 14.083,
+  "small": 0.269,
+  "short": 0.155,
+  "uneven": 0.168
+ },
+ {
+  "depth": 2,
+  "kind": "settled",
+  "cells": 124.667,
+  "whole": 31,
+  "shown": 0.031,
+  "faces": 13.989,
+  "small": 0.204,
+  "short": 0.128,
+  "uneven": 0.065
+ },
+ {
+  "depth": 2.5,
+  "kind": "as today",
+  "cells": 152.667,
+  "whole": 62,
+  "shown": 0.018,
+  "faces": 14.323,
+  "small": 0.264,
+  "short": 0.158,
+  "uneven": 0.142
+ },
+ {
+  "depth": 2.5,
+  "kind": "settled",
+  "cells": 152.667,
+  "whole": 56.667,
+  "shown": 0.034,
+  "faces": 14.134,
+  "small": 0.193,
+  "short": 0.115,
+  "uneven": 0.066
+ }
+]
