@@ -14,6 +14,15 @@ The page is [Animal collection concept](https://claude.ai/artifact/4ygZ26u8NEFDu
 - "Deploy" means the GitHub copy. Firebase needs its own OK.
 - Duck, turtle and elephant first, then the other nine.
 
+## A disk for an NFC tag
+
+Wish of the owner, 2 January 2027: a disk under every animal, so that an NFC tag of 25 mm can be stuck there.
+
+- It can be switched on for every animal. 30 mm wide and 2 mm high at first, both can be changed, the height down to 1 mm.
+- Closed and flat underneath. The openings never reach it. It sits on the ground between the feet and is one piece with the animal.
+- Where the animal is too small for it, the page says so and the disk keeps its size.
+- The whale comes right after the first three, because the owner has an NFC project with a whale.
+
 ## How it is built
 
 - `app/animals.js` in WebSVG/voronoi: the collection as data. Each animal is a list of named round parts, so any two can be mixed part by part.
