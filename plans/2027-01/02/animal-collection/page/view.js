@@ -1,0 +1,19 @@
+// Draws the triangles of animals.js. One WebGL canvas out of sight paints for every canvas on the page.
+const VIEW = (() => {
+  const big = document.createElement('canvas'), gl = big.getContext('webgl', { antialias: true, alpha: true, premultipliedAlpha: true, preserveDrawingBuffer: true }); if (!gl) return null;
+  const sh = (t, s) => { const o = gl.createShader(t); gl.shaderSource(o, s); gl.compileShader(o); if (!gl.getShaderParameter(o, gl.COMPILE_STATUS)) console.error(gl.getShaderInfoLog(o)); return o; }, pr = gl.createProgram();
+  gl.attachShader(pr, sh(gl.VERTEX_SHADER, `attribute vec3 p,n;attribute vec2 k;uniform mat3 r;uniform vec3 c,s;varying vec3 N;varying vec2 K;void main(){vec3 q=r*(p-c);N=r*n;K=k;gl_Position=vec4(q.x*s.x,q.y*s.y+s.z,q.z*-.004,1.);}`));
+  gl.attachShader(pr, sh(gl.FRAGMENT_SHADER, `precision highp float;varying vec3 N;varying vec2 K;uniform vec3 a,b,e;void main(){vec3 n=normalize(N);vec3 col=K.x>2.5?a*.62:K.x>1.5?e:K.x>.5?b:a;float key=max(dot(n,normalize(vec3(-.45,.75,.6))),0.),fill=.5+.5*n.y,rim=pow(1.-max(n.z,0.),3.);vec3 h=normalize(vec3(-.45,.75,1.6));float sp=pow(max(dot(n,h),0.),K.x>1.5&&K.x<2.5?60.:22.)*(K.x>2.5?0.:K.x>1.5?.9:.16);vec3 c=col*(.36*fill*vec3(.95,.97,1.1)+.2+.72*key*vec3(1.05,1.,.94))*mix(.35,1.,K.y)+sp+rim*.07*K.y;gl_FragColor=vec4(pow(c,vec3(.92)),1.);}`));
+  gl.linkProgram(pr); gl.useProgram(pr); const U = Object.fromEntries(['r', 'c', 's', 'a', 'b', 'e'].map((n) => [n, gl.getUniformLocation(pr, n)])), L = ['p', 'n', 'k'].map((n) => gl.getAttribLocation(pr, n)); gl.enable(gl.DEPTH_TEST);
+  const rgb = (h) => [1, 3, 5].map((i) => (parseInt(h.slice(i, i + 2), 16) / 255) ** 1.25);
+  const load = (m, old) => { const B = old || L.map(() => gl.createBuffer());[m.pos, m.nor, m.kind].forEach((d, i) => { gl.bindBuffer(gl.ARRAY_BUFFER, B[i]); gl.bufferData(gl.ARRAY_BUFFER, d, gl.DYNAMIC_DRAW); }); return B; };
+  // it: { buf, n, box }, look: { turn, tip, scale (pixels for a mm), col, hot, eye, floor (share of the height) }
+  const draw = (cv, it, look) => { const q = min2(window.devicePixelRatio || 1), w = Math.round(cv.clientWidth * q), h = Math.round(cv.clientHeight * q); if (!w || !h || !it) return; if (cv.width !== w || cv.height !== h) { cv.width = w; cv.height = h; } if (big.width !== w || big.height !== h) { big.width = w; big.height = h; }
+    gl.viewport(0, 0, w, h); gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT); const a = look.turn, t = look.tip ?? .22, C = Math.cos(a), S = Math.sin(a), c = Math.cos(t), s = Math.sin(t);
+    // turn around z, then tip towards the eye: right, up, near
+    gl.uniformMatrix3fv(U.r, false, [C, s * S, -c * S, S, -s * C, c * C, 0, c, s].map((v) => v)); const k = look.scale; gl.uniform3f(U.c, (it.box[0][0] + it.box[1][0]) / 2, 0, 0); gl.uniform3f(U.s, 2 * k / cv.clientWidth, 2 * k / cv.clientHeight, -1 + 2 * (look.floor ?? .16));
+    gl.uniform3fv(U.a, rgb(look.col)); gl.uniform3fv(U.b, rgb(look.hot || '#e5772e')); gl.uniform3fv(U.e, rgb(look.eye || '#1d1420')); it.buf.forEach((b, i) => { gl.bindBuffer(gl.ARRAY_BUFFER, b); gl.enableVertexAttribArray(L[i]); gl.vertexAttribPointer(L[i], i < 2 ? 3 : 2, gl.FLOAT, false, 0, 0); }); gl.drawArrays(gl.TRIANGLES, 0, it.n);
+    const x = cv.getContext('2d'); x.clearRect(0, 0, w, h); if (look.shade !== 0) { const X = (it.box[1][0] - it.box[0][0]) / 2, Y = (it.box[1][1] - it.box[0][1]) / 2, rx = Math.hypot(X * C, Y * S) * k * q * .9, ry = Math.hypot(X * S, Y * C) * s * k * q + 5 * q; x.save(); x.translate(w / 2, h * (1 - (look.floor ?? .16))); x.scale(1, ry / rx); const g = x.createRadialGradient(0, 0, 0, 0, 0, rx); g.addColorStop(0, 'rgba(40,10,25,.38)'); g.addColorStop(.6, 'rgba(40,10,25,.22)'); g.addColorStop(1, 'rgba(40,10,25,0)'); x.fillStyle = g; x.beginPath(); x.arc(0, 0, rx, 0, 7); x.fill(); x.restore(); } x.drawImage(big, 0, 0); };
+  const min2 = (v) => Math.min(v, 2);
+  return { load, draw };
+})();

@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Animal collection concept</title>
+<meta name="claude:search" content="A concept for a collection of 3D printable Voronoi animal figurines in one shared style. Twelve turning animals made from a few numbers, sliders that change the whole collection, seeds that follow the body, and a survey of animals, precision and 3D databases with their licences.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&family=Nunito+Sans:wght@400;600;700&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#1f1219);--ink:light-dark(#35141f,#fbe9e4);--soft:light-dark(#77525c,#cfaeb0);--line:light-dark(#ecd3cd,#4c2f3a);--tint:light-dark(#ffe9e2,#2c1a23);--red:light-dark(#c03a2b,#ff8f78);--stage:light-dark(#ffd2c4,#5a2f39)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "Nunito Sans",system-ui,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(30px,5vw,60px);padding-inline:max(5vw,16px)}.band>*{max-width:1180px;margin-inline:auto}.tint{background:var(--tint)}.top{background:var(--stage);padding-top:26px;--line:light-dark(#dd9f8d,#8d5763);--soft:light-dark(#6b3a42,#f0cfc9)}
+h1,h2,h3{font-family:Fredoka,"Nunito Sans",sans-serif;font-weight:600;text-wrap:balance}h1{font-size:clamp(33px,6vw,52px);line-height:1.05;margin:0 auto 10px}h2{font-size:clamp(26px,4vw,37px);line-height:1.1;margin:0 auto 12px}h3{font-size:20px;line-height:1.25;margin:22px 0 6px}
+p,ul,ol{max-width:68ch;margin:0 0 14px}@media(min-width:1180px){.band>p{margin-inline:max(0px,calc((100% - 1180px)/2))}}ul,ol{padding-left:1.25em}li{margin-bottom:7px}a{color:var(--red)}small,.note,figcaption{font-size:14px;line-height:1.45;color:var(--soft)}figure{margin:0}
+.two{display:grid;gap:26px 44px;grid-template-columns:minmax(0,1fr)}@media(min-width:820px){.two{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.wide{grid-template-columns:minmax(0,1.2fr) minmax(0,1fr)}}
+canvas{display:block;width:100%;touch-action:pan-y;cursor:grab}
+#shelf{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 4px;margin-block:6px 10px}@media(min-width:700px){#shelf{grid-template-columns:repeat(6,minmax(0,1fr))}}#shelf canvas{aspect-ratio:1/1.08}#shelf div{text-align:center;font-size:14px;font-weight:600}
+.ctl{display:grid;gap:4px 28px;grid-template-columns:repeat(2,minmax(0,1fr))}@media(min-width:820px){.top .ctl{grid-template-columns:repeat(4,minmax(0,1fr))}}label{display:block;font-size:15px;font-weight:600}input[type=range]{width:100%;height:44px;margin:0;accent-color:var(--red)}
+.row{display:flex;flex-wrap:wrap;gap:8px;margin:12px auto}button{font:600 16px "Nunito Sans",system-ui,sans-serif;min-height:44px;padding:8px 15px;border:1.5px solid var(--line);border-radius:22px;background:none;color:var(--ink);cursor:pointer}button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:var(--bg)}button:focus-visible,input:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.stage{background:var(--stage);border-radius:22px;overflow:hidden}#one{aspect-ratio:1/.95}.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.pair canvas{aspect-ratio:1/1.05}.pair figcaption{padding:0 12px 12px;color:var(--ink);text-align:center;font-weight:600}
+.three{display:grid;gap:22px;grid-template-columns:minmax(0,1fr)}@media(min-width:640px){.three{grid-template-columns:repeat(3,minmax(0,1fr))}}.three img{width:100%;aspect-ratio:5/4;object-fit:cover;border-radius:16px;display:block;margin-bottom:8px}.three b{display:block}
+table{border-collapse:collapse;width:100%;font-size:15.5px;line-height:1.4}th,td{text-align:left;vertical-align:top;padding:9px 14px 9px 0;border-top:1px solid var(--line)}thead th{border:0;color:var(--soft);font-weight:600}td:first-child{font-weight:700}
+@media(max-width:700px){.stack thead{display:none}.stack tr{display:block;border-top:1px solid var(--line);padding:10px 0}.stack td{display:block;border:0;padding:2px 0}.stack td:first-child{font-size:17px}.stack td:not(:first-child)::before{content:attr(data-l) ": ";color:var(--soft)}}
+.bar{display:grid;grid-template-columns:minmax(0,11em) minmax(0,1fr) 5em;gap:10px;align-items:center;font-size:15px;line-height:1.25;padding:5px 0}.bar i{display:block;height:18px;border-radius:9px;background:var(--red)}.bar b{text-align:right}@media(max-width:480px){.bar{grid-template-columns:minmax(0,7.4em) minmax(0,1fr) 4.8em}}
+pre{overflow-x:auto;background:var(--tint);border-radius:14px;padding:14px;font-size:14px;line-height:1.5;margin:0 0 14px}.tint pre{background:var(--bg)}.ask{border-top:3px solid var(--red);padding-top:12px}.ask h3{margin-top:0}
+</style></head><body>
+
+<section class="band top">
+<h1>Twelve animals, one touch</h1>
+<p>Each animal is a short list of numbers, and they share one style. Move a slider and the whole collection follows. Turn an animal with your finger.</p>
+<div id="shelf"></div>
+<div class="ctl" id="touch"></div>
+<div class="row" id="how"></div>
+<p class="note">Sketches calculated on this page with a small trial of my own. Not the editor, not printed, and not checked for overhangs. No model or photo of anybody was used for them.</p>
+</section>
+
+<section class="band">
+<h2>What I suggest</h2>
+<div class="two"><ol>
+<li><b>Our own generator for animals,</b> not a folder of models. It works like your two curves: few controls, many animals, and all free of rights.</li>
+<li><b>12 animals at first,</b> from three body plans: four legs, birds, swimmers. Duck, turtle and elephant come first, one from each plan.</li></ol>
+<ol start="3"><li><b>Calm face, open body.</b> Head, feet and beak stay closed. The cells begin at the neck and follow the animal.</li>
+<li><b>Bring in no outside models.</b> Museum models and silhouettes under CC0 serve to measure proportions. Everything in our database is our own recipe.</li></ol></div>
+</section>
+
+<section class="band tint">
+<h2>One list of numbers makes all four-legged animals</h2>
+<div class="two wide"><div class="stage"><canvas id="one" role="img" aria-label="A four-legged animal that changes with the sliders"></canvas></div>
+<div><div class="row" id="who" style="margin-top:0"></div><div class="ctl" id="body"></div>
+<p style="margin-top:10px">An animal here is 21 numbers. Six sliders are enough to move from one to another, and also to animals nobody has named. Try the giraffe with short legs.</p>
+<p>Research supports this. A <a href="https://arxiv.org/abs/1611.07700">study of 41 scanned toy animals</a> found that lions, zebras, cows and hippos share one shape space, and it maps the families with only 8 numbers.</p></div></div>
+</section>
+
+<section class="band">
+<h2>Seeds that follow the animal</h2>
+<div class="two wide"><div class="stage pair"><figure><canvas id="cha" role="img" aria-label="The animal with seeds by chance"></canvas><figcaption>By chance</figcaption></figure><figure><canvas id="fol" role="img" aria-label="The animal with seeds that follow the body"></canvas><figcaption>Following the body</figcaption></figure></div>
+<div><div class="row" id="seedwho" style="margin-top:0"></div><p id="seedwhy"></p>
+<p>Three rules work for every animal: both sides mirror each other, cells grow from the neck to the back, and the face has no openings. On top of that, each animal may bring one pattern of its own.</p></div></div>
+<h3>Patterns nature already gives us</h3>
+<table class="stack"><thead><tr><th>Animal</th><th>Its own cells</th><th>Seeds</th></tr></thead><tbody>
+<tr><td>Turtle</td><td>5 plates in the middle, 4 on each side, 12 on each edge, and a small one at the neck (<a href="https://ucmp.berkeley.edu/anapsids/testudines/testudinesmm.html">Berkeley</a>)</td><td>One seed for each plate. The sketch has 11 on each edge and none at the neck</td></tr>
+<tr><td>Giraffe</td><td>Patches. Researchers who modelled the coat joked that a Voronoi diagram should be called a <a href="https://www.cs.ubc.ca/labs/imager/contributions/marcelow/cm.html">giraffe diagram</a></td><td>Large on the body, small up the neck</td></tr>
+<tr><td>Elephant</td><td>A fine net of <a href="https://www.nature.com/articles/s41467-018-06257-3">cracks in the skin</a></td><td>Irregular, larger on the back</td></tr>
+<tr><td>Crocodile</td><td>Uneven plates on the head. They come from <a href="https://archive-ouverte.unige.ch/unige:177693">folding skin</a>, no longer explained as cracks</td><td>Rows on the back, by chance on the head</td></tr>
+<tr><td>Duck, owl</td><td>Feathers, in shifted rows</td><td>Rows along the wing</td></tr>
+<tr><td>Fish</td><td>Scales, in shifted rows</td><td>Shifted rows along the side</td></tr></tbody></table>
+</section>
+
+<section class="band tint">
+<h2>The style, written as rules</h2>
+<p>A style that lives only in somebody's hand can't grow. So these are rules the generator can keep.</p>
+<div class="two"><ul><li><b>One size family.</b> Real differences are softened: the giraffe is about twice as tall as the cat, not ten times.</li><li><b>Large head,</b> high forehead, short nose. <a href="https://repository.upenn.edu/cog_neuro_pubs/11">A study with baby faces</a> found that these proportions make people find a face cute.</li><li><b>Short, thick legs</b> with flat feet. No toes, no claws.</li></ul>
+<ul><li><b>One eye for all:</b> a dark bead, about 5 mm. The owl's is larger.</li><li><b>No mouth.</b> The beak and the line of the neck carry the mood.</li><li><b>Soft joints</b> everywhere, so that it reads as one piece.</li><li><b>One colour,</b> and a second only for beak and feet.</li></ul></div>
+<h3>What old figurines teach</h3>
+<div class="three">
+<figure><img src="pic/met-rabbit.jpg" alt="Ivory rabbit, smooth and round, with one dark bead as an eye" loading="lazy"><b>One bead is enough</b><small>Rabbit, Japan, 19th century. Almost an egg, and still clearly a rabbit. <a href="https://www.metmuseum.org/art/collection/search/59689">The Met</a></small></figure>
+<figure><img src="pic/met-dog.jpg" alt="Red ceramic dog lying down, with swelling smooth forms" loading="lazy"><b>Swell the forms, skip the fur</b><small>Dog, Colima, 200 BCE to 300 CE. Shoulder and thigh are round volumes that flow together. <a href="https://www.metmuseum.org/art/collection/search/318964">The Met</a></small></figure>
+<figure><img src="pic/met-hippo.jpg" alt="Blue Egyptian hippopotamus with lotus flowers drawn on its body" loading="lazy"><b>The pattern tells the story</b><small>Hippopotamus, Egypt, about 1900 BCE. A plain body, and the river's plants drawn on it. This is what our cells can do. <a href="https://www.metmuseum.org/art/collection/search/544227">The Met</a></small></figure></div>
+<p class="note" style="margin-top:14px">Photos: The Metropolitan Museum of Art, public domain. Modern relatives to look at, not to copy: Kay Bojesen's <a href="https://collections.vam.ac.uk/item/O37039">wooden monkey, bear and elephant</a>, and the many <a href="https://www.printables.com/model/678642-voronoi-elephant">Voronoi elephants</a> and <a href="https://makerworld.com/en/models/186521-voronoi-cat">cats</a>.</p>
+</section>
+
+<section class="band">
+<h2>How many, and which ones?</h2>
+<p>A collection needs enough animals to look like one, and few enough to make each good. New animals are cheap once their body plan exists, so I count in plans.</p>
+<table class="stack"><thead><tr><th>Body plan</th><th>First 12</th><th>Later</th></tr></thead><tbody>
+<tr><td>Four legs</td><td>Elephant, giraffe, cat, bear, fox, rabbit</td><td>Dog, hippo, lion, pig, sheep, horse, deer, hedgehog, dinosaur</td></tr>
+<tr><td>Birds</td><td>Duck, owl, penguin</td><td>Chick, flamingo, toucan, peacock</td></tr>
+<tr><td>Swimmers and shells</td><td>Turtle, whale, fish</td><td>Crocodile, seal, dolphin, snail</td></tr>
+<tr><td>New plans</td><td>None</td><td>Octopus and other many-armed animals, sitting animals, snake, butterfly</td></tr></tbody></table>
+<p style="margin-top:14px">The choice is a judgement, not a statistic: animals with cells of their own, animals known at a glance, and your rubber duck. I found no public ranking of animals by downloads. In <a href="https://3dprinterly.com/30-best-3d-prints-on-thingiverse-most-popular-models/">one public list</a>, a small octopus has 820,000 downloads, a jointed T. rex 642,000 and a pangolin 348,000, which speaks for an octopus and a dinosaur next.</p>
+</section>
+
+<section class="band tint">
+<h2>How precise?</h2>
+<p><b>Loose as an animal, exact as an object.</b> Nobody measures the ear of a figurine, but the surface should be as smooth as our vase.</p>
+<div class="two"><div><h3>As an animal</h3><ul><li>You know it from its outline alone, at 3 cm on a phone.</li><li>Proportions come from several sources, then the style exaggerates head and ears on purpose.</li><li>Nothing smaller than 2 mm. Bars are 2 mm wide, figures 35 to 120 mm tall.</li></ul></div>
+<div><h3>As an object</h3><p>On the last page I said animals can't be exact at first. I looked closer, and that was too careful. The body is one formula without a grid. I laid about 1,100 pieces of bar, 10 × 2 mm, on the 12 animals and wrote them as smooth faces, as STEP does:</p><div id="prec"></div>
+<small>Distance between the smooth face and the formula. 95 of 100 pieces stay below it. The rest sit in the soft joints and need more faces.</small></div></div>
+<p style="margin-top:16px"><b>So it can work like the bent vase.</b> What is missing is real work: openings as exact lines on a free body, bars that share their edges, and the thin places such as ears. I would start with fine triangles from the formula and add STEP afterwards.</p>
+</section>
+
+<section class="band">
+<h2>Which databases can we use?</h2>
+<p>Our objects are CC0, so anything that goes <b>into</b> them must be CC0 too. Looking and measuring is freer than copying.</p>
+<table class="stack" id="db"><thead><tr><th>Source</th><th>What it has</th><th>Licence</th><th>For us</th></tr></thead><tbody>
+<tr><td><a href="https://www.phylopic.org/articles/image-usage">PhyloPic</a></td><td>Silhouettes of animals, about 7,900 that need no name given</td><td>Each its own. Filter for CC0 and public domain</td><td><b>Best for proportions.</b> Our side view can be laid over them</td></tr>
+<tr><td><a href="https://3d.si.edu/cc0">Smithsonian 3D</a></td><td>About 3,500 CC0 models, among them many skulls and bones</td><td>CC0 where marked</td><td>Yes, to measure. Few whole animals</td></tr>
+<tr><td><a href="https://quaternius.com/packs/ultimateanimatedanimals.html">Quaternius</a></td><td>Simple game animals, 12 in one pack</td><td>CC0 for this pack. Newer packs may use a licence of their own</td><td>Yes, to compare volumes. Too angular as a body</td></tr>
+<tr><td><a href="https://animaltraits.org/">AnimalTraits</a></td><td>Body mass and brain size of many species</td><td>CC0</td><td>Only to order the sizes</td></tr>
+<tr><td><a href="https://metmuseum.github.io/">The Met</a></td><td>Thousands of old figurines as photos</td><td>CC0 where marked as public domain</td><td><b>Best for style</b></td></tr>
+<tr><td><a href="https://huggingface.co/datasets/allenai/objaverse">Objaverse</a></td><td>800,000 models of all kinds</td><td>Mostly CC BY. Only 3,500 are CC0</td><td>CC0 part only, and the uploader may be wrong</td></tr>
+<tr><td><a href="https://sketchfab.com/DigitalLife3D">Digital Life</a></td><td>Scans of living animals, very good</td><td>Non-profit use only</td><td>No</td></tr>
+<tr><td><a href="https://smal.is.tue.mpg.de/license.html">SMAL</a></td><td>The shape space of the 41 toys</td><td>No commercial use, no passing on</td><td>No. Only the idea</td></tr>
+<tr><td><a href="https://help.meshy.ai/en/articles/9992001-can-i-use-my-generated-assets-for-commercial-projects">AI generators</a> such as Meshy</td><td>Any animal from a text</td><td>Depends on the plan you pay for</td><td>No. Triangles without a recipe, and unclear origin</td></tr></tbody></table>
+<h3>Does "photos only teach proportions" hold?</h3>
+<div class="two"><p><b>For real animals, yes.</b> US courts said that what is <a href="https://law.justia.com/cases/federal/appellate-courts/F3/323/805/575893/">typical of an animal</a> belongs to everybody, and repeated it for <a href="https://www.loeb.com/en/insights/publications/2018/02/folkens-v-wyland-worldwide-llc">two crossing dolphins</a>. Still, use several photos for each animal and never trace one.</p>
+<p><b>For figurines of others, only with care.</b> Toys and figures are <a href="https://commons.wikimedia.org/wiki/Commons:Derivative_works">usually protected as works of art</a>. We may learn "round, no mouth", but not rebuild a known monkey or a cartoon character. This is my reading, not legal advice, and I didn't check German law.</p></div>
+</section>
+
+<section class="band tint">
+<h2>Our own database grows by recipes</h2>
+<div class="two"><div><p>We store the numbers, not the triangles. The elephant is this line:</p><pre id="recipe"></pre><p>A thousand animals take about 200 kB, less than one good photo. If the style changes, all of them change with it.</p></div>
+<div><p>Each new animal passes the same five steps:</p><ol><li>Side and front view from several free silhouettes.</li><li>Numbers set until the outline fits, then the shared touch.</li><li>One pattern of its own for the seeds.</li><li>Checks: stands by itself, one closed piece, no bar too thin, overhangs counted.</li><li>You say yes or no. Sources are noted beside the recipe.</li></ol></div></div>
+</section>
+
+<section class="band">
+<h2>Three questions for you</h2>
+<div class="three"><div class="ask"><h3>Is this the right touch?</h3><p>Move the four sliders at the top until you like the collection, and tell me where they stand.</p></div>
+<div class="ask"><h3>Closed face, open body?</h3><p>I recommend it, because the eye finds a calm place. The other way is a net over everything.</p></div>
+<div class="ask"><h3>Duck, turtle and elephant first?</h3><p>I would make these three properly, with checks for printing, before the other nine.</p></div></div>
+</section>
+
+<script src="animals.js"></script><script src="view.js"></script>
+<script>{
+const $=(i)=>document.getElementById(i),C={elephant:'#5f86ad',giraffe:'#e9a23b',cat:'#6a5c94',bear:'#a5623f',fox:'#dd5a2b',rabbit:'#efe6dc',duck:'#f6c425',owl:'#8a5a83',penguin:'#2f5078',turtle:'#3e8f6b',whale:'#2f7f9e',fish:'#e0574f'},ids=Object.keys(C),cap=(s)=>s[0].toUpperCase()+s.slice(1),calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+// --- each canvas is one view. The worker builds, the newest wish of a view wins
+const views=new Map(),todo=new Map();let busy=null,W=null;
+const got=(m)=>{const v=views.get(m.key);busy=null;if(v&&!m.error){v.buf=VIEW.load(m,v.buf);v.it={buf:v.buf,n:m.pos.length/3,box:m.box};v.dirty=true;v.done?.(m)}next()};
+const local=(j)=>setTimeout(()=>{let m;try{m=ANIMALS.build(j.id,j.opt)}catch(e){m={error:1}}got({key:j.key,...m})},20);
+const next=()=>{if(busy||!todo.size)return;const j=[...todo.values()].sort((a,b)=>(views.get(b.key).seen-views.get(a.key).seen)||a.at-b.at)[0];todo.delete(j.key);busy=j;W?W.postMessage(j):local(j)};
+try{W=new Worker('worker.js');W.onmessage=(e)=>got(e.data);W.onerror=()=>{W=null;const j=busy;if(j)local(j)}}catch{W=null}
+let n=0;const ask=(key,id,opt)=>{todo.set(key,{key,id,opt,at:n++});next()};
+const eye=new IntersectionObserver((l)=>{for(const e of l){const v=views.get(e.target.id);v.seen=e.isIntersecting?1:0;v.dirty=true}},{rootMargin:'80px'});
+const view=(cv,look)=>{const v={cv,look:{tip:.2,floor:.12,...look},face:look.turn??-.62,lag:views.size*.7,seen:0,dirty:true};views.set(cv.id,v);eye.observe(cv);let x0=null;cv.onpointerdown=(e)=>{x0=e.clientX;v.held=true;cv.setPointerCapture(e.pointerId)};cv.onpointermove=(e)=>{if(x0===null)return;for(const o of v.with?.()||[v]){o.face+=(e.clientX-x0)*.012;o.dirty=true}x0=e.clientX};cv.onpointerup=cv.onpointercancel=()=>{x0=null;v.held=false};return v};
+let was=0;const frame=(t)=>{requestAnimationFrame(frame);if(t-was<32)return;const dt=Math.min(.1,(t-was)/1000);was=t;for(const v of views.values()){if(!v.seen||!v.it)continue;if(!calm&&!v.held){v.sway=(v.sway||0)+dt;v.dirty=true}if(v.dirty){v.dirty=false;v.look.turn=v.face+(calm?0:Math.sin((v.sway||0)*.55+v.lag)*.5);v.look.scale=v.cv.clientWidth/(v.wide||116);VIEW.draw(v.cv,v.it,v.look)}}};
+const slider=(box,l,on)=>{box.innerHTML=l.map(([id,t,a,b,v])=>`<label for="${id}">${t}<input type="range" id="${id}" min="${a}" max="${b}" step="any" value="${v}"></label>`).join('');for(const[id]of l)$(id).oninput=()=>on(id)};
+const pick=(box,l,now,on)=>{box.innerHTML=l.map(([k,t])=>`<button id="${box.id}-${k}" aria-pressed="${k===now}">${t}</button>`).join('');box.onclick=(e)=>{const b=e.target.closest('button');if(!b)return;for(const x of box.children)x.setAttribute('aria-pressed',x===b);on(b.id.slice(box.id.length+1))}};
+addEventListener('resize',()=>{for(const v of views.values())v.dirty=true});
+if(VIEW){
+// the collection
+let net=true;const touch=()=>({head:+$('t-head').value,round:+$('t-round').value,legs:+$('t-legs').value,soft:+$('t-soft').value,ears:1}),all=()=>ids.forEach((id)=>ask('s-'+id,id,{style:touch(),net,res:64}));
+$('shelf').innerHTML=ids.map((id)=>`<div><canvas id="s-${id}" role="img" aria-label="${cap(id)}"></canvas>${cap(id)}</div>`).join('');ids.forEach((id,i)=>{view($('s-'+id),{col:C[id],floor:.07}).wide=132});
+slider($('touch'),[['t-head','Head',.75,1.35,1],['t-round','Roundness',.8,1.2,1],['t-legs','Legs',.5,1.6,1],['t-soft','Softness',.3,1.7,1]],all);pick($('how'),[['net','With cells'],['body','Body only'],['reset','Reset']],'net',(k)=>{if(k==='reset'){for(const i of['head','round','legs','soft'])$('t-'+i).value=1;net=true;$('how-reset').setAttribute('aria-pressed',false);$('how-net').setAttribute('aria-pressed',true)}else net=k==='net';all()});
+// one plan
+const Q=ANIMALS.Q,F=ANIMALS.FOUR,G=[['b-leg','Legs','leg',5,40],['b-neck','Neck','neck',2,48],['b-body','Body','front',10,23],['b-head','Head','head',9,19],['b-ear','Ears','earH',4,22],['b-trunk','Trunk','trunk',0,1]];let base=[...F.elephant],col=C.elephant,anim=0;const one=view($('one'),{floor:.09});one.wide=150;
+const showOne=()=>{one.look.col=col;ask('one',base,{res:72})},sync=()=>{for(const[i,,k]of G)$(i).value=base[Q.indexOf(k)]};
+slider($('body'),G.map(([i,t,k,a,b])=>[i,t,a,b,F.elephant[Q.indexOf(k)]]),(i)=>{cancelAnimationFrame(anim);const g=G.find((x)=>x[0]===i),q=Q.indexOf(g[2]),old=base[q],v=+$(i).value;base[q]=v;if(g[2]==='front')base[Q.indexOf('rear')]*=v/old;if(g[2]==='earH')base[Q.indexOf('earW')]*=Math.sqrt(v/old);showOne()});
+pick($('who'),Object.keys(F).map((k)=>[k,cap(k)]),'elephant',(k)=>{cancelAnimationFrame(anim);const a=[...base],b=F[k],t0=performance.now();col=C[k];if(calm){base=[...b];sync();showOne();return}const go=(t)=>{let s=Math.min(1,(t-t0)/1400);const e=s*s*(3-2*s);base=a.map((v,i)=>v+(b[i]-v)*e);sync();if(s<1){anim=requestAnimationFrame(go);if(!busy)ask('one',base,{res:48,net:false})}else showOne()};anim=requestAnimationFrame(go)});
+// seeds
+const why={turtle:'<b>Turtle:</b> one seed for each plate of a real shell, and a row of small cells along the edge.',duck:'<b>Duck:</b> shifted rows on the wing, like feathers, and larger cells to the tail.',owl:'<b>Owl:</b> shifted rows run down the folded wings. Chest and back mirror each other.',giraffe:'<b>Giraffe:</b> large patches on the body that get smaller up the neck.'},cha=view($('cha'),{}),fol=view($('fol'),{});cha.with=fol.with=()=>[cha,fol];
+const seeds=(k)=>{$('seedwhy').innerHTML=why[k];for(const v of[cha,fol]){v.look.col=C[k];v.look.tip=k==='turtle'?.5:.24;v.look.floor=k==='turtle'?.3:.14;v.wide=k==='giraffe'?135:112;v.face=-.8;v.lag=0;v.sway=0}ask('cha',k,{follow:false,res:84});ask('fol',k,{res:84})};pick($('seedwho'),Object.keys(why).map((k)=>[k,cap(k)]),'turtle',seeds);
+all();showOne();seeds('turtle');requestAnimationFrame(frame)}else $('shelf').innerHTML='<p style="grid-column:1/-1">This browser can\'t draw 3D here, so the animals are missing.</p>';
+const P=[['One face',.095],['Two faces',.014],['Four faces',.003]];$('prec').innerHTML=P.map(([t,v])=>`<div class="bar"><span>${t}</span><i style="width:${v/.095*100}%"></i><b>${v} mm</b></div>`).join('');
+$('recipe').textContent='elephant: '+ANIMALS.Q.map((k,i)=>k+' '+ANIMALS.FOUR.elephant[i]).join(', ');$('recipe').style.whiteSpace='pre-wrap';
+for(const t of document.querySelectorAll('.stack')){const h=[...t.tHead.rows[0].cells].map((c)=>c.textContent);for(const r of t.tBodies[0].rows)[...r.cells].forEach((c,i)=>c.dataset.l=h[i])}
+}</script></body></html>

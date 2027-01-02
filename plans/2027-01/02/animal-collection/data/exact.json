@@ -1,0 +1,65 @@
+{
+ "bar 10 x 2 mm, one face": {
+  "patches": 1062,
+  "middle": 0.00999,
+  "of95": 0.09482,
+  "of99": 0.45746,
+  "largest": 1.43117,
+  "each95": {
+   "elephant": 0.0389,
+   "giraffe": 0.0459,
+   "cat": 0.0424,
+   "bear": 0.0486,
+   "fox": 0.0734,
+   "rabbit": 0.046,
+   "duck": 0.2149,
+   "owl": 0.4869,
+   "penguin": 0.0473,
+   "turtle": 0.2248,
+   "whale": 0.0387,
+   "fish": 0.0532
+  }
+ },
+ "bar 10 x 2 mm, two faces": {
+  "patches": 1072,
+  "middle": 0.00113,
+  "of95": 0.01371,
+  "of99": 0.09081,
+  "largest": 0.28653,
+  "each95": {
+   "elephant": 0.0053,
+   "giraffe": 0.0054,
+   "cat": 0.0063,
+   "bear": 0.0048,
+   "fox": 0.0043,
+   "rabbit": 0.0051,
+   "duck": 0.0224,
+   "owl": 0.0982,
+   "penguin": 0.0117,
+   "turtle": 0.0185,
+   "whale": 0.0121,
+   "fish": 0.0033
+  }
+ },
+ "bar 10 x 2 mm, four faces": {
+  "patches": 1073,
+  "middle": 0.00015,
+  "of95": 0.00348,
+  "of99": 0.01111,
+  "largest": 0.10192,
+  "each95": {
+   "elephant": 0.001,
+   "giraffe": 0.0006,
+   "cat": 0.0011,
+   "bear": 0.0009,
+   "fox": 0.0014,
+   "rabbit": 0.0006,
+   "duck": 0.008,
+   "owl": 0.007,
+   "penguin": 0.0026,
+   "turtle": 0.0058,
+   "whale": 0.0035,
+   "fish": 0.0004
+  }
+ }
+}

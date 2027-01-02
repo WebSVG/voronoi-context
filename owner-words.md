@@ -576,3 +576,11 @@ On foam from nature, and a list of objects, the same day:
 > foot massage roller
 > phone stand (adjusted to a list of phone model as parameter!!!)
 > beer battery crate (box looks like beer, to hold AA and AAA batteries where you can paramterize the nb width length batteries.
+
+On few controls, a style of our own for animals, foam from nature, and trying objects, the same day:
+
+> "two curves that make..." section is excellent, that's the spirit, few controls for a wide vareity of adjustable shapes and objects
+> for animal figurines, we should initiate our own 'Style' of figurine, we look at any existing photo from the internet for examples, then we generate each ones with a touch of proportions and style that makes them feel all like they belong to a collection, I know this in itslef is lots of work, but we need to grow our own databse of generated objects and shapes.
+> Voronoi in nature is very inspiring, we should use that to provide a preselection in foam, that people can pick, and they'd get smthg very close to the nature shape and style.
+> let's start experimenting on the github cooy with richer parametric shapes and objects, non voronoi not ready yet still in analysis
+> for other shapes, vases, containers, organizers you can start experimenting too even if not final. for animals, just a survey and concept at first, nb animals, precisions, which db can we use as input,...
