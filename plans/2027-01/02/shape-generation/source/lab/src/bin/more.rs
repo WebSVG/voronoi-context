@@ -1,4 +1,4 @@
-//! Balls of foam, the shape of the cells inside a wall, a lamp shade with graded cells, and a shelf: cargo run --release --bin more -- <file.json> <ball|inside|lamp|shelf> [cells, for inside]
+//! Balls of foam, the shape of the cells inside a wall, a lamp shade with graded cells, and a shelf: cargo run --release --bin more -- <file.json> <ball|inside|lamp|shelf|moods> [cells, for inside]
 use shape_lab::*;
 use std::f64::consts::TAU;
 use voronoi_core::{exact::Exact, foam::{ball, deep, fill, spread, starts, Ball, Kind}, roll::{rolled, Cells, Job}};
@@ -38,6 +38,12 @@ fn main() {
             let e = object(120.0, 130.0, [1.0, 0.7, 0.05], 160, small, 1);
             let g = Grid::of(&deep(&e, d, 1, Some(kind)).unwrap().0.mesh(0.1).0, 0.4); let (l, b) = light(&g, 22.0, 8);
             say(format!("{{\"cells\":\"{name}\",\"kind\":\"{kind:?}\",\"depth\":{d},\"cm3\":{:.1},\"light\":{l:.3},\"bands\":{b:.2?}}}", g.volume() / 1000.0));
+        } },
+        // one shade with three insides, for the plan light-objects
+        "moods" => for (name, kind, d) in [("clear", Kind::Net, 1.4), ("soft", Kind::Double, 10.8), ("glow", Kind::Foam, 21.8)] { for seed in 1..4 {
+            let mut e = object(120.0, 90.0, [1.0, 0.75, 0.0], 150, 0.0, seed); e.bar = 1.6; e.wall = 1.4;
+            let (s, got) = deep(&e, d, seed, Some(kind)).unwrap(); let g = Grid::of(&s.mesh(0.1).0, 0.4); let (l, _) = light(&g, 22.0, 8);
+            say(format!("{{\"name\":\"{name}\",\"kind\":\"{got:?}\",\"depth\":{d},\"seed\":{seed},\"cm3\":{:.1},\"light\":{l:.3}}}", g.volume() / 1000.0));
         } },
         // a shelf 120 × 60 mm on two edges, pressed in the middle along a line. Same plastic as a closed plate
         _ => { let h = 0.75; let n = [160usize, 80, 8]; let share = 0.45;

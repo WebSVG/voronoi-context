@@ -20,7 +20,7 @@ After each step run `node tools/check.mjs`, commit here and push. Threads and ch
 
 1. Run `node --test` in `../voronoi/engine`. All tests must pass.
 2. Run `node tools/version.mjs` in `../voronoi` after the last change, before the commit. It gives both pages a new version, and `app/load.js` then fetches all files again. Without it a browser mixes new files with old ones for 10 minutes, and the page can stay empty. That happened to the owner on 1 January 2027. `theme.js?v=` in `app/guide.html` is still raised by hand.
-   After a change in `core/`, run `node core/build.mjs` and `node --test core/tests/shapes.test.mjs core/tests/objects.test.mjs`, and commit `3d/core.wasm` with it.
+   After a change in `core/`, run `node core/build.mjs` and `node --test core/tests/shapes.test.mjs core/tests/objects.test.mjs`, and commit `3d/core.wasm` with it. `shapes.test.mjs` needs about a quarter of an hour. It is much quicker in parts at the same time, with `--test-name-pattern=", raised: all mixes"` and the same for the other reliefs.
 3. Commit on `next`, then `git push origin next next:master`. GitHub Pages shows it at <https://websvg.github.io/voronoi/> after about a minute.
    The owner wants this copy to follow every experiment, 1 January 2027. Say on the page what is a trial.
 4. Ask the owner to test it there, and wait for the OK for Firebase.

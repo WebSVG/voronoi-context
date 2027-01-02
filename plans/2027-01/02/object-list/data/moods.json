@@ -1,0 +1,11 @@
+[
+{"name":"clear","kind":"Net","depth":1.4,"seed":1,"cm3":10.8,"light":0.715},
+{"name":"clear","kind":"Net","depth":1.4,"seed":2,"cm3":10.9,"light":0.717},
+{"name":"clear","kind":"Net","depth":1.4,"seed":3,"cm3":10.9,"light":0.717},
+{"name":"soft","kind":"Double","depth":10.8,"seed":1,"cm3":51.7,"light":0.469},
+{"name":"soft","kind":"Double","depth":10.8,"seed":2,"cm3":52.0,"light":0.474},
+{"name":"soft","kind":"Double","depth":10.8,"seed":3,"cm3":52.0,"light":0.476},
+{"name":"glow","kind":"Foam","depth":21.8,"seed":1,"cm3":90.5,"light":0.111},
+{"name":"glow","kind":"Foam","depth":21.8,"seed":2,"cm3":90.7,"light":0.117},
+{"name":"glow","kind":"Foam","depth":21.8,"seed":3,"cm3":90.4,"light":0.121}
+]

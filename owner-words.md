@@ -559,3 +559,20 @@ On where the numbers come from, and a survey of other algorithms before coral, t
 > - can we before touching coral, make an assessment of our out of voronoi extensions, e.g. you said triangle, bones, corals, can you here split in a separate survey documents of most impressive algorithms that stand between technical mec usefulness and artistic look, and that we can compute in vectorial form for endless precision of almost.
 > so we have paramteric objects, we transform them.
 > We might also want to explore where the generation is what also generates the whole objects withoutnpredefined outer shape, although I'm not sure here if this makes sense, basically that algo generation params are part of the full paramterisation surface of the object to be generated, just ideas
+
+Answers to the three questions of the report on interiors, the same day: foam out of Auto until a whole bubble fits, Light or Desk first, useful parts but no bridges:
+
+> 1 yes foam only when a cell appear in depth
+> 2 ok in any order
+> 3 yes, forget load, we're more in artistic areas
+
+On foam from nature, and a list of objects, the same day:
+
+> can yiu research foam simulations and photos from internet to i spire our double net to foam transition ?
+> does anything else in nature has 3d voronoi, other than foam ? e.g. apple grenade, can you make a list ?
+> list of objects of interest: plant pots, vase, bowl all things to put stuff inside. pen holder, cospetics organizer, electronics organizer, this category has not a single opening (pot,...) but multiple.
+> Animals, toys, rubber duck,... figurines, artwork figures,.... voronoi makes them more artistic especially if seeds follow a specific pattern matching the animal shape
+> candles, part of lighting,...
+> foot massage roller
+> phone stand (adjusted to a list of phone model as parameter!!!)
+> beer battery crate (box looks like beer, to hold AA and AAA batteries where you can paramterize the nb width length batteries.

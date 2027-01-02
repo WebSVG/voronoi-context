@@ -12,20 +12,20 @@ Coral, triangles, bones and whole generated objects are not here. The owner move
 
 | Topic | Proposal | State |
 | --- | --- | --- |
-| Foam in a wall | Auto gives one net, then two nets. Foam only from about 1.6 cell widths, where whole bubbles fit, or as an own choice | **Open, owner** |
+| Foam in a wall | Auto gives one net, then two nets. Foam only where whole bubbles fit | **Yes, owner, 2 January 2027:** "foam only when a cell appear in depth". Claude reads this for Foam chosen by hand too. Built, see [state](implementation.md) |
 | Foam in general | For bodies filled all the way: ball, later star and heart | Open, follows from the first |
-| First category of objects | Light: table shade, hanging ball, LED tea light, night light cover. The other option is Desk: pen holder and box | **Open, owner** |
-| Useful parts | Offer grilles, shelves, lids and trays. No load-bearing bridges made of Voronoi | **Open, owner** |
+| First category of objects | Light: table shade, hanging ball, LED tea light, night light cover. The other option is Desk: pen holder and box | **In any order, owner.** Goes on in [Objects and their seeds](../object-list/plan.md) |
+| Useful parts | Offer grilles, shelves, lids and trays. No load-bearing bridges made of Voronoi | **Yes, owner:** "forget load, we're more in artistic areas" |
 | Seeds | Each object starts with its own placement. A control "Easy to print" goes from wild to a honeycomb with steep roofs and counts risky openings | Open |
 | Root shapes | A side line and an outline make ball, box, star, cup and plate. First more side lines around a circle, then other outlines | Open |
 | List of objects | First version in [data/objects.json](data/objects.json): 30 popular things with public downloads, and 17 objects of ours with sliders, inside and seeds | Draft |
 
-## Paths in the code, if the owner agrees
+## Paths in the code
 
 - `core/src/foam/`: from which depth Auto chooses foam.
-- `3d/`: ready objects, their sliders and the placement of seeds.
+- `3d/ready.js`: the Foam lamp, `3d/main.js`: what the page says about the depth.
 
 ## Exit checks
 
-- The owner has answered the three open questions.
-- What is accepted has a plan of its own, and nothing was built here.
+- [x] The owner has answered the three open questions.
+- [ ] The owner has tried the foam rule on the GitHub copy.
