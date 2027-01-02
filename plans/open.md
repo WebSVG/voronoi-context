@@ -3,7 +3,7 @@
 | Plan | Waits for | Next action |
 | --- | --- | --- |
 | [A collection of animals](2027-01/02/animal-collection/plan.md) | Owner | Look at the private page and answer three questions: the touch, closed face with open body, and duck, turtle and elephant first. No editor code before that |
-| [Foam between plates, and 3D Voronoi in nature](2027-01/02/foam-nature/plan.md) | Owner | Look at the private page and say whether settled seeds and a slider from dry to wet get pictures on the vase. No editor code before that |
+| [Foam between plates, and 3D Voronoi in nature](2027-01/02/foam-nature/plan.md) | Owner | Try the four foam styles on the GitHub copy, under Surface on a vase, a lamp shade or the foam ball. Say which stay, and whether the open rim is right for all foam |
 | [Objects and their seeds](2027-01/02/object-list/plan.md) | Owner | Look at the private page and answer three questions: order of the families, own animals or own STL, and the first turned objects. No generator before that |
 | [Objects, seeds and interiors](2027-01/02/shape-generation/plan.md) | Owner | Try the foam rule on the [GitHub copy](https://websvg.github.io/voronoi/3d/): foam only where whole cells fit. Firebase needs a new OK |
 | [Exact shapes in 3D](2027-01/01/exact-3d/plan.md) | Owner | STEP for every surface and flat piece, and the ball of foam, are online, also on Firebase since 1 January 2027. The owner measured one vase in a program, which is not known. Still open: a STEP file checked in a named CAD program. Foam in the wall of the vase is there too, for the owner to try. Later: faster foam and smaller STEP files with many cells |
