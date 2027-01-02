@@ -8,7 +8,7 @@ Built there: the library with 611 designs and a picture of each, styles as pictu
 
 Still different from the plan that the owner is looking at: Turn 2D into 3D offers the ball, and it wraps any outline without asking. "Only its form" on a card wraps a flat drawing too, so the same rule has to hold there.
 
-After the yes: change that, run `node tools/version.mjs`, merge `origin/next`, push `next` and `master`. Then update the specification, the menu model and the README of `3d`. A style section holds up to 15 actions, over the proposed 12.
+After the yes: change that, let `live-test.mjs` open the lotus from the new library, run `node tools/version.mjs`, merge `origin/next`, push `next` and `master`. Then update the specification, the menu model and the README of `3d`. A style section holds up to 15 actions, over the proposed 12.
 
 Checked: `page-test.mjs` on phone and computer size, light and dark, and the tests in `engine` and `core/tests`, without `shapes.test.mjs`, because the core did not change.
 
