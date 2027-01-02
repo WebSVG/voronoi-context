@@ -601,3 +601,19 @@ On a disk for an NFC tag under each animal, and after the question how large the
 > one thing for animals, I'm working on the nfc whale project and would like to allow sticking nfc tags under each anumal, if we can allow a disk under each to be added with 30mm size by default, is that ok, not much intrusive
 
 > 25 mm tags, so 30mm and height say 1 or 2 mm
+
+On the four versions of the library, on ready-made and adjustable, and on the list in the object editor, the same day:
+
+> B clearly, but if you can add a way for the users to clear each filter easily from the top. also if you add pictures tabs , as you wish, let's make your proposal and I'll try it.
+> what is "open rim" ?
+> what is confusing is that it is not clear which preselection of foam type affects which other parameters, e.g. color, wall thickness, depth ?... we mixed pre selections and action sliders, maybe that should be on too with ready designs, I'm not sure at all, but you see what I mean ? what is a combo, and what is adjustable ? that boarder has to be clear.
+> when eidting the design, we get endless objects, long list on left side that is also confusing not the idea, we should not mix warping 2d to 3d and catalog of objects selection, or did I miss something ?
+
+> the foam lamp edits and its top shapes are very good, we should not loose that, that is part of editing flexibility to the same selected object
+> after thinking about it the variations on the left are not bad but only if they relate to the same family not mixing pots and multi holes organizers, no ?
+
+> "start from" in the object editor, is that preselections that chnage everything or family switch that carries the other params ? cause getting redundant with the top profile selector below that is clearer, so if we have preselections should be clear like ready deisgn or something very explicit
+
+On where animals belong and what can be wrapped, before the library went online, the same day:
+
+> make an animal is hidden into 2d to 3d, that does not make much sense, we should limit wrapping only of squared shapes, or allow an override. all other complex animals should be in ready designs which would be future entry of the whole collection no ? before changing anything can you explan the plan and create me a diagram that shows navigation and state machine what turns into what from whcih menu ?

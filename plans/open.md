@@ -2,9 +2,9 @@
 
 | Plan | Waits for | Next action |
 | --- | --- | --- |
-| [A library for 1000 designs and more](2027-01/02/library-scale/plan.md) | Owner | Try the four versions on the private page and choose. Proposed: the wall with picture filters, and large picture tabs on top. No editor code before that |
+| [A library for 1000 designs and more](2027-01/02/library-scale/plan.md) | Owner | Look at the plan and the diagram of the navigation, and say yes or change it. The wall with picture tabs is built, but not online before that |
 | [A collection of animals](2027-01/02/animal-collection/plan.md) | Owner | Try the twelve animals on the [GitHub copy](https://websvg.github.io/voronoi/3d/), under 2D into 3D, Animal: the slider from closed to fully Voronoi, turning into each other, and the disk for an NFC tag. Print one |
-| [Foam between plates, and 3D Voronoi in nature](2027-01/02/foam-nature/plan.md) | Owner | Try the four foam styles on the GitHub copy, under Surface on a vase, a lamp shade or the foam ball. Say which stay, and whether the open rim is right for all foam |
+| [Foam between plates, and 3D Voronoi in nature](2027-01/02/foam-nature/plan.md) | Owner | Try the four foam styles on the GitHub copy, under Surface on a vase, a lamp shade or the foam ball. Say which stay, and whether the top edge is right for all foam: it is cut through the bubbles, so it has holes and no closed ring |
 | [Parametric 3D objects as recipes](2027-01/02/object-recipes/plan.md) | Owner | Try the 12 groups on the [GitHub copy](https://websvg.github.io/voronoi/3d/), under 2D into 3D. Say which stay, and print one battery crate |
 | [Objects, seeds and interiors](2027-01/02/shape-generation/plan.md) | Owner | Try the foam rule on the [GitHub copy](https://websvg.github.io/voronoi/3d/): foam only where whole cells fit. Firebase needs a new OK |
 | [Exact shapes in 3D](2027-01/01/exact-3d/plan.md) | Owner | STEP for every surface and flat piece, and the ball of foam, are online, also on Firebase since 1 January 2027. The owner measured one vase in a program, which is not known. Still open: a STEP file checked in a named CAD program. Foam in the wall of the vase is there too, for the owner to try. Later: faster foam and smaller STEP files with many cells |

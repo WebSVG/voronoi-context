@@ -28,6 +28,23 @@ All show the same 1008 designs of 91 objects. A design opens in 3D, with a pictu
 | Algorithms beyond Voronoi | Parked by the owner, 2 January 2027 |
 | Pictures | Proposed: one file for each design, 168 pixels, taken by script from the recipe |
 
+### The owner's answer, 2 January 2027
+
+- **B, the wall, with the picture tabs of A on top.** Every filter can be cleared from the top, one by one.
+- It has to be clear **what is ready-made and what is adjustable.**
+- The full list of objects goes out of the editor. **The forms beside an open object are only those of its own family,** and all its sliders and "Seen from above" stay.
+- **Nothing goes online before the owner has seen the navigation as a plan with a diagram** and said yes. Animals, boxes and other complex objects open from the library, not from Turn 2D into 3D. Wrapping is for rectangular drawings, or with an override.
+
+### Ready-made and adjusted, proposed
+
+| Ready-made | Replaces | Keeps |
+| --- | --- | --- |
+| A card of the library | Everything. One Undo brings the old design back | Nothing |
+| A form of the same family | All sizes and the outline from above | Cells, style, colours |
+| A style, such as Lava foam | Cells, bars, surface, depth, wall, colours | Form and size |
+
+Every other control changes one thing. After that the style or the form says "adjusted", and the style has a button that brings it back.
+
 ## What a recipe needs for it
 
 Each entry is an object and a look. To filter, a recipe needs: the group (tab), the kind of cells, the colour family, whether light shines through, and one line on its use. The recipes of the objects are in `app/recipes.js` of the work on objects. A look of its own, apart from the object, is what lets 91 objects become 1008 designs.
