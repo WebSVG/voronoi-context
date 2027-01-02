@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Library for 1000 designs</title>
+<meta name="claude:search" content="Four working mock-ups of a picture library with about 1000 parametric 3D objects with Voronoi cells: shelves with tabs, a wall with picture filters, guided steps, and a map to wander. Each design opens in 3D with picture sliders. A comparison shows taps, loading time and size. A gallery browser prototype for the Voronoi editor.">
+<script type="importmap">{"imports":{"three":"./3d/three/three.module.min.js"}}</script>
+<link rel="stylesheet" href="style.css"></head>
+<body>
+<div id="home">
+  <header><div class="in"><h1>Choosing among 1000 designs</h1><p>Four versions to try with your thumb. Every picture is a real shape from today's editor or from the sketches of boxes and animals, <b id="count"></b> in all. Tap one, and it opens in 3D.</p></div><div id="parade" aria-hidden="true"></div></header>
+  <main class="in">
+    <div id="cards"></div>
+    <section><h2>My pick: the wall, with the tabs of the shelves on top</h2>
+      <p>The wall shows one of each object first, and it keeps working with 5000 designs. The large picture tabs of the shelves give beginners a first step. Your idea of tabs is good for that first step, but the largest tab still holds 216 designs, so the filters have to do the rest. The steps could come later, as a button “Help me choose”. I would not build the map for now: it is fun to wander in, but slow to find something in.</p>
+    </section>
+    <section><h2>Seen on a phone before the first touch</h2><p>Designs on the first screen, those cut off at the edge included.</p><div id="seen" class="bars"></div></section>
+    <section><h2>Taps to a white honeycomb lamp in 3D</h2><p>The shelves win when the right row is already in view. The wall needs more taps, but only the wall can show everything that is white and honeycomb, whatever the object.</p><div id="taps" class="bars"></div></section>
+    <section><h2>What each version loads before you can choose</h2><p>Pictures only, on a phone screen. The page itself adds <b id="code"></b>.</p><div id="loads" class="bars"></div><p id="time"></p></section>
+    <section><h2>What growing costs</h2><div id="grow" class="facts"></div>
+      <p>No server is needed. All pictures are plain files next to the editor, and a visitor loads only those that come into view. Someone who never opens the library loads nothing of it.</p></section>
+    <section><h2>What is real here, and what is not</h2>
+      <p>Turned objects, flat pieces and foam balls are complete designs of today's editor. Boxes, stands and animals are sketches: their walls come from the editor, but nobody has checked them for printing. Names and uses are placeholders. The button at the end of a design does nothing yet.</p></section>
+  </main>
+</div>
+<div id="app" hidden>
+  <div id="top"><a href="#" id="back" aria-label="Back to the four versions"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></a><b id="name"></b><span id="loaded" title="Pictures loaded since you opened this page"></span><nav id="switch" aria-label="Versions"></nav></div>
+  <div id="view"></div>
+</div>
+<dialog id="detail" aria-labelledby="d-name"></dialog>
+<canvas id="still" aria-hidden="true"></canvas>
+<script type="module" src="main.js"></script>
+</body></html>

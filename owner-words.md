@@ -590,3 +590,8 @@ On the collection of animals, and after the question whether duck, turtle and el
 > - the animal collection concept is awesome, but we should treat that as one collection, we might think of other collections in the future that have other premises and precision level, but we can start with this one, that we can interpolate animals is really impressive, so we deploy that as is. I only hesitated about what can be voronoied and what not, if that can be slided as well, from closed to fully voronoied
 
 > 3 yes, let's go
+
+On other algorithms, and a library for 1000 objects, the same day:
+
+> yeah, let's pause the non voronoi formulas, it's quite hard and need a lot of thoughts and research. Let's park it and focuson voronoi, and the paramteric 3d objects infrastructure.
+> should we like add tabs in the ready design, or can you now mock a ui in 3 or 4 variants how would younscale this tomsay 1000 object and growing even more ? e.g. small ready thumbnails for fast scrolling, filters by categories, I want visuals in all steps to have very invovled user selection and high and easy discoverability.

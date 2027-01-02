@@ -1,0 +1,20 @@
+<!DOCTYPE html><meta charset="utf-8"><title>Pictures</title><script type="importmap">{"imports":{"three":"./3d/three/three.module.min.js"}}</script><style>body{margin:0;background:#8aa}canvas{width:200px;height:200px}</style><canvas id="c"></canvas>
+<script type="module">
+// Takes the pictures, for source/thumbs.mjs. Not part of the page
+import { makeViewer } from './3d/viewer.js'; import { LIST, OBJECTS, PIC } from './list.js'; import { lookFrom } from './make.js';
+const c = document.getElementById('c'), view = makeViewer(c); view.size();
+const crew = Array.from({ length: 6 }, () => { const w = new Worker('./worker.js', { type: 'module' }), wait = new Map(); w.onmessage = ({ data }) => { const f = wait.get(data.no); wait.delete(data.no); f(data); }; return { left: 0, ask(n) { this.left++; return new Promise((ok) => { wait.set(n, (d) => { this.left--; ok(d); }); w.postMessage({ no: n, n }); }); } }; });
+const ask = (n) => crew.reduce((a, b) => b.left < a.left ? b : a).ask(n);
+const canvas = (w, h) => Object.assign(document.createElement('canvas'), { width: w, height: h }), rows = (n, c) => Math.ceil(n / c);
+const all = { tiny: canvas(PIC.tinyCols * PIC.tiny, rows(LIST.length, PIC.tinyCols) * PIC.tiny), covers: canvas(PIC.covers * PIC.big, rows(OBJECTS.length, PIC.covers) * PIC.big) };
+const put = (s, i, cols, size) => { const x = s.getContext('2d'); x.imageSmoothingQuality = 'high'; x.drawImage(c, (i % cols) * size, Math.floor(i / cols) * size, size, size); };
+const text = async (s, q) => { const b = await new Promise((ok) => s.toBlob(ok, 'image/webp', q)), u = new Uint8Array(await b.arrayBuffer()); let t = ''; for (let i = 0; i < u.length; i += 8192) t += String.fromCharCode(...u.subarray(i, i + 8192)); return btoa(t); };
+window.extra = (k, q) => text(all[k], q);
+/** the entries of `ns` on one sheet, `cols` beside each other, each `size` pixels */
+window.sheet = async (ns, cols, size, q) => {
+  const s = canvas(cols * size, rows(ns.length, cols) * size), bad = [], ms = [];
+  await Promise.all(ns.map(async (n, i) => { const d = await ask(n); if (d.error) { bad.push([n, d.error]); return; } ms.push(Math.round(d.ms)); view.show(d.m); view.look(lookFrom(LIST[n].o)); view.picture(); put(s, i, cols, size); put(all.tiny, n, PIC.tinyCols, PIC.tiny); const o = LIST[n].o; if (o.cover === n) put(all.covers, o.i, PIC.covers, PIC.big); }));
+  return { data: await text(s, q), bad, ms };
+};
+window.total = LIST.length; document.title = 'ready';
+</script>
