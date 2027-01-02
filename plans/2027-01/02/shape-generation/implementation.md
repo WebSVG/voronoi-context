@@ -11,7 +11,7 @@ Status: Open
 - Older designs open. Auto with a shallower depth gives two nets. Foam chosen by hand gets as deep as the first whole cell, or two nets where that doesn't fit.
 - **With the sizes at first, neither the vase nor the lamp shade has room for foam.** The neck of the vase allows 8 mm. The lamp shade allows 22 mm and needs 27, so a few more cells are enough. The page says so.
 - The ready Foam lamp was too shallow. It has 150 cells instead of 70, 19 mm depth, and a wider top.
-- Tests: a new one counts whole cells, and all others pass, in Rust, in the engine and for the shapes. One test of the colours of ready designs had failed since `a402a41`, because it did not know that bars carry the colours. It does now. `page-test.mjs` pressed everything at 390 and 1280 pixels without an error.
+- Tests: a new one counts whole cells, and all others pass, in Rust, in the engine and for the shapes. One test of the colours of ready designs had failed since `a402a41`, because it did not know that bars carry the colours. Only the test was wrong, and it is fixed. `page-test.mjs` pressed everything at 390 and 1280 pixels without an error.
 - The numbers in `data/wall.json`, `cuts.json` and `layers.json` were made with the engine of 1 January 2027, `539fb92`. Today's engine no longer makes foam of 8 to 20 mm there.
 
 ## The report
