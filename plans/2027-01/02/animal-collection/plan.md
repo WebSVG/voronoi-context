@@ -2,7 +2,7 @@
 
 Opened 2 January 2027. [State](implementation.md), [survey and numbers](results.md)
 
-Outcome: the owner has chosen the style, the first animals and the sources. The survey and the concept are done, now they are built.
+Outcome: the owner has chosen the style, the first animals and the sources. All twelve animals are on the GitHub copy since 2 January 2027, for the owner to try.
 
 The page is [Animal collection concept](https://claude.ai/artifact/4ygZ26u8NEFDueeG4Tby73), private to the owner. Its source is in [page/](page/).
 
@@ -27,7 +27,7 @@ Wish of the owner, 2 January 2027: a disk under every animal, so that an NFC tag
 
 - `app/animals.js` in WebSVG/voronoi: the collection as data. Each animal is a list of named round parts, so any two can be mixed part by part.
 - `core/src/body.rs`: any body made of round parts as one formula, its cells, and a closed solid for STL and 3MF. It knows no animals.
-- In the page an animal is an object with recipes, like the other objects. Work goes on in the branch `animals`.
+- In the page an animal is an object with recipes, like the other objects. How it works is in `3d/README.md` there, under Animals.
 
 ## What we propose
 
@@ -49,6 +49,7 @@ Head, Roundness, Legs, Softness. They act on all animals at once. 1 is the propo
 ## Exit checks
 
 - [x] The owner has answered the three questions.
-- [ ] Duck, turtle and elephant on the GitHub copy, each one closed solid at every place of the slider.
-- [ ] The other nine.
+- [x] Duck, turtle and elephant on the GitHub copy, one closed solid at every tested place of the slider.
+- [x] The other nine.
 - [ ] The owner has tried them.
+- [ ] One animal is printed, with a tag under it.

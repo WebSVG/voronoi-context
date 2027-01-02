@@ -3,7 +3,7 @@
 | Plan | Waits for | Next action |
 | --- | --- | --- |
 | [A library for 1000 designs and more](2027-01/02/library-scale/plan.md) | Owner | Try the four versions on the private page and choose. Proposed: the wall with picture filters, and large picture tabs on top. No editor code before that |
-| [A collection of animals](2027-01/02/animal-collection/plan.md) | Claude | The concept is accepted. Duck, turtle and elephant are being built for the GitHub copy, with a slider from closed to fully Voronoi and a disk for an NFC tag, then the whale, then the other eight |
+| [A collection of animals](2027-01/02/animal-collection/plan.md) | Owner | Try the twelve animals on the [GitHub copy](https://websvg.github.io/voronoi/3d/), under 2D into 3D, Animal: the slider from closed to fully Voronoi, turning into each other, and the disk for an NFC tag. Print one |
 | [Foam between plates, and 3D Voronoi in nature](2027-01/02/foam-nature/plan.md) | Owner | Try the four foam styles on the GitHub copy, under Surface on a vase, a lamp shade or the foam ball. Say which stay, and whether the open rim is right for all foam |
 | [Parametric 3D objects as recipes](2027-01/02/object-recipes/plan.md) | Owner | Try the 12 groups on the [GitHub copy](https://websvg.github.io/voronoi/3d/), under 2D into 3D. Say which stay, and print one battery crate |
 | [Objects, seeds and interiors](2027-01/02/shape-generation/plan.md) | Owner | Try the foam rule on the [GitHub copy](https://websvg.github.io/voronoi/3d/): foam only where whole cells fit. Firebase needs a new OK |
@@ -22,4 +22,4 @@
 | [Algorithms beyond Voronoi](2027-01/02/beyond-voronoi/plan.md) | Owner, on hold | Parked on 2 January 2027: Voronoi and the parametric 3D objects come first. The survey is done, and the plan says where to pick it up |
 | [Plugins for other tools](2026-12/26/plugins/plan.md) | Owner, on hold | Low priority. Research FreeCAD first |
 
-No code is half finished: `next` equals `master`. The GitHub copy holds `2fafe56` with the foam rule, the foam styles and the objects as recipes, for the owner to try. Firebase holds `539fb92`, uploaded on 1 January 2027 with the owner's OK. Every upload needs a new one. Search engines may list the 3D page since then, as the owner decided. It is in `sitemap.xml`.
+No code is half finished: `next` equals `master`. The GitHub copy holds `0268a06` with the foam rule, the foam styles, the objects as recipes and the animals, for the owner to try. Firebase holds `539fb92`, uploaded on 1 January 2027 with the owner's OK. Every upload needs a new one. Search engines may list the 3D page since then, as the owner decided. It is in `sitemap.xml`.
