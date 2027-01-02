@@ -584,3 +584,9 @@ On few controls, a style of our own for animals, foam from nature, and trying ob
 > Voronoi in nature is very inspiring, we should use that to provide a preselection in foam, that people can pick, and they'd get smthg very close to the nature shape and style.
 > let's start experimenting on the github cooy with richer parametric shapes and objects, non voronoi not ready yet still in analysis
 > for other shapes, vases, containers, organizers you can start experimenting too even if not final. for animals, just a survey and concept at first, nb animals, precisions, which db can we use as input,...
+
+On the collection of animals, and after the question whether duck, turtle and elephant come first, the same day:
+
+> - the animal collection concept is awesome, but we should treat that as one collection, we might think of other collections in the future that have other premises and precision level, but we can start with this one, that we can interpolate animals is really impressive, so we deploy that as is. I only hesitated about what can be voronoied and what not, if that can be slided as well, from closed to fully voronoied
+
+> 3 yes, let's go

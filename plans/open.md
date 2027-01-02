@@ -2,7 +2,7 @@
 
 | Plan | Waits for | Next action |
 | --- | --- | --- |
-| [A collection of animals](2027-01/02/animal-collection/plan.md) | Owner | Look at the private page and answer three questions: the touch, closed face with open body, and duck, turtle and elephant first. No editor code before that |
+| [A collection of animals](2027-01/02/animal-collection/plan.md) | Claude | The concept is accepted. Duck, turtle and elephant are being built for the GitHub copy, with a slider from closed to fully Voronoi, then the other nine |
 | [Foam between plates, and 3D Voronoi in nature](2027-01/02/foam-nature/plan.md) | Owner | Try the four foam styles on the GitHub copy, under Surface on a vase, a lamp shade or the foam ball. Say which stay, and whether the open rim is right for all foam |
 | [Objects and their seeds](2027-01/02/object-list/plan.md) | Owner | Look at the private page and answer three questions: order of the families, own animals or own STL, and the first turned objects. No generator before that |
 | [Objects, seeds and interiors](2027-01/02/shape-generation/plan.md) | Owner | Try the foam rule on the [GitHub copy](https://websvg.github.io/voronoi/3d/): foam only where whole cells fit. Firebase needs a new OK |
