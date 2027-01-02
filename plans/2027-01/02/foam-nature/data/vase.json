@@ -1,0 +1,5 @@
+[{"name":"today","bar":2,"round":0.6,"whole":138,"uneven":0.197,"openings":417,"windows":2573,"cm3":205.5},
+{"name":"settled","bar":2,"round":0.6,"whole":115,"uneven":0.089,"openings":449,"windows":2685,"cm3":202.5},
+{"name":"dry","bar":1.2,"round":0.15,"whole":138,"uneven":0.197,"openings":433,"windows":2825,"cm3":99.9},
+{"name":"wet","bar":2.8,"round":1,"whole":138,"uneven":0.197,"openings":388,"windows":2278,"cm3":335.3},
+{"name":"both","bar":1.2,"round":0.15,"whole":115,"uneven":0.089,"openings":461,"windows":2840,"cm3":98.7}]

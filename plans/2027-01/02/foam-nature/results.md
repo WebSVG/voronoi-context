@@ -31,6 +31,22 @@ In dry foam, [simulated at Sandia](https://www.osti.gov/servlets/purl/1145990), 
 
 A side is small when twice its area divided by its edge is below 0.15 widths. The price: at 1.45 there are fewer whole bubbles, a deeper wall would move inner cells instead of only adding some, and inner cells show on 3 % of the outside instead of 2 %. Measured on this small model, not with the engine, and not printed.
 
+## Both ideas on a vase
+
+Made with the engine, which was only read: [source/lab](source/lab/) gives it other seeds or other bars. Vase 130 × 150 mm, neck 78 mm, 200 cells of 16.0 mm, wall 26 mm deep, which is 1.63 cell widths. Foam starts at 23.1 mm there. The standard vase, 110 × 150 mm with a neck of 55 mm and 90 cells, needs 30.7 mm and has room for 25.4.
+
+| Vase | Bar, rounding | Plastic | Whole bubbles | Windows inside | Spread of size |
+| --- | --- | --- | --- | --- | --- |
+| Today | 2 mm, 0.6 | 206 cm³ | 138 | 2573 | 20 % |
+| Settled | 2 mm, 0.6 | 203 cm³ | 115 | 2685 | 9 % |
+| Dry | 1.2 mm, 0.15 | 100 cm³ | 138 | 2825 | 20 % |
+| Wet | 2.8 mm, 1 | 335 cm³ | 138 | 2278 | 20 % |
+| Dry and settled | 1.2 mm, 0.15 | 99 cm³ | 115 | 2840 | 9 % |
+
+All are closed. Dry makes the big difference, settled seeds are hard to see, and wet closes up near the neck. Nothing was printed.
+
+To repeat: `cargo run --release --manifest-path source/lab/Cargo.toml -- <folder> 130 150 0.6 200 26`, then `node source/stills.mjs <folder>`. Set `CARGO_TARGET_DIR` to a folder in `.cache/`.
+
 ## 3D Voronoi in nature
 
 Several sources could only be read as a summary or an excerpt of a search. Lines without a source come from general knowledge.

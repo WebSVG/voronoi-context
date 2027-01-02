@@ -1,0 +1,14 @@
+[package]
+name = "foam-lab"
+version = "0.1.0"
+edition = "2021"
+license = "MIT"
+description = "The foam of the engine with settled seeds, and from dry to wet, on a vase"
+publish = false
+
+[dependencies]
+# the engine of ../voronoi, only read, never changed
+voronoi-core = { path = "../../../../../../../voronoi/core" }
+
+[profile.release]
+opt-level = 3

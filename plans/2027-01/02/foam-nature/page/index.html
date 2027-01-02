@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><title>From two nets to foam</title>
-<meta name="claude:search" content="Research page on how real foam between two plates changes as the gap grows, and what in nature has 3D Voronoi cells. Moving 3D pictures with sliders for the gap, the seeds and the roundness of the openings, photos of soap foam, lava glass, pomegranate, fat and cork, a checked list and sources. Dark red and white.">
+<meta name="claude:search" content="Research page on how real foam between two plates changes as the gap grows, and what in nature has 3D Voronoi cells. Moving 3D pictures with sliders for the gap, the seeds and the roundness of the openings, pictures of five vases, photos of soap foam, lava glass, pomegranate, fat and cork, a checked list and sources. Dark red and white.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;700&display=swap">
 <style>
@@ -32,6 +32,11 @@ svg{display:block;width:100%;height:auto}
 <p class="say" id="gapSay">One layer: two equal nets, joined by straight rods.</p>
 <div class="ctl"><button id="play">Pause</button><label for="high">Gap between the plates<input type="range" id="high" min="0.7" max="3.1" step="0.01" value="1"></label></div>
 <p style="font-size:14px;color:#e9c3cb;margin-top:8px"><span>Every bubble keeps its volume. Drag the picture to turn it. Layers as in published simulations; where one layer changes to the next is my own calculation with flat films and ordered bubbles. In real, messy foam the jump comes earlier or later.</span></p></header>
+
+<section id="vase"><h2>Both ideas on a vase</h2>
+<p><span>Dry makes the big difference. Settled seeds hardly show. All five vases have the same net outside and come from our engine, with other seeds or other bars, so every shape is exact. Nothing in the editor changed.</span></p>
+<div class="two" id="vases"></div>
+<p style="margin-top:18px"><span>Each vase is 130 × 150 mm with a neck of 78 mm, 200 cells about 16 mm wide, and a wall 26 mm deep. That is 1.6 cell widths, and foam starts at 23.1 mm. The standard vase with 90 cells has no room for foam: it would need 30.7 mm, and only 25.4 mm fit. Nothing was printed yet. Bars of 1.2 mm are thin, so that needs a test.</span></p></section>
 
 <section><h2>What that means for our wall</h2><div class="two">
 <div><h3>One layer is our double net</h3><p>One layer of bubbles leaves the same net on both plates, with a rod from corner to corner. Simulated dry foam gives exactly this. So two nets are not a makeshift, they are the thinnest real foam.</p></div>
@@ -67,10 +72,10 @@ svg{display:block;width:100%;height:auto}
 
 <section class="dark"><h2>What I would do</h2><ol>
 <li><strong>Keep the jump</strong> from two nets to foam. No slow blend is needed.</li>
-<li><strong>Try settled seeds</strong> for the foam on the vase and the lamp, with foam from about 1.6 cell widths.</li>
-<li><strong>Try one slider from dry to wet</strong> for bars and round openings together.</li>
+<li><strong>Make foam drier.</strong> Thin bars and sharper openings let you see into the foam, and take less than half the plastic. A slider from dry to wet could do it, starting on the dry side.</li>
+<li><strong>Leave settled seeds out for now.</strong> The gain is hard to see on the vase, and the inner cells would shift whenever the depth changes.</li>
 <li><strong>Later: large and small cells side by side,</strong> as in the soap photo and in fat. It needs the weighted kind of Voronoi. Its walls are flat too, so it would stay exact.</li></ol>
-<p><span><strong>One question:</strong> shall I make pictures of 2 and 3 on the vase, so you can compare them with today? Nothing in the editor changes for that.</span></p></section>
+<p><span><strong>One question:</strong> should foam get a slider from dry to wet that starts dry?</span></p></section>
 
 <section><h2>Simulations, photos and sources</h2><p><span>Several papers let me see only their summary or an excerpt, so take a single line in the list as a pointer, not as a full review.</span></p><ul id="src" style="padding-left:1.1em;margin:0 auto"></ul></section>
 
@@ -115,6 +120,8 @@ const flat = D.walls[0].today.slice(0, D.net), nets = []; flat.forEach((p, i) =>
 const wet = () => { const t = $('wet').value / 100, bar = 3 + 8 * t; $('net').innerHTML = `<rect width="400" height="260" fill="var(--bar)"/><g fill="var(--bg)">` + nets.map((p) => { const n = p.length, m = p.reduce((a, q) => [a[0] + q[0] / n, a[1] + q[1] / n], [0, 0]), q = p.map((a) => { const d = Math.hypot(a[0] - m[0], a[1] - m[1]), f = Math.max(0.2, 1 - bar / d); return [m[0] + (a[0] - m[0]) * f, m[1] + (a[1] - m[1]) * f]; }), r = 0.08 + 0.42 * t;
   return '<path d="' + q.map((a, k) => { const b = q[(k + n - 1) % n], c = q[(k + 1) % n], f = (u) => [a[0] + (u[0] - a[0]) * r, a[1] + (u[1] - a[1]) * r].map((x) => x.toFixed(1)).join(' '); return `${k ? 'L' : 'M'}${f(b)}Q${a.map((x) => x.toFixed(1)).join(' ')} ${f(c)}`; }).join('') + 'z"/>'; }).join('') + '</g>'; }; $('wet').oninput = wet; wet();
 
+const V = { today: ['Today', 'Bars 2 mm, medium round'], settled: ['Settled seeds', 'The same bars, calmer cells inside'], dry: ['Dry', 'Bars 1.2 mm, almost sharp'], wet: ['Wet', 'Bars 2.8 mm, fully round. It closes up near the neck'], both: ['Dry and settled', 'Both ideas together'] };
+$('vases').innerHTML = D.vases.map((v) => `<figure><div style="display:grid;grid-template-columns:1fr 1fr"><img src="pic/vase-${v.name}.webp" style="height:auto" alt="${V[v.name][0]}, from outside"><img src="pic/vase-${v.name}-cut.webp" style="height:auto" alt="${V[v.name][0]}, cut open"></div><h3>${V[v.name][0]}: ${Math.round(v.cm3)} cm³ of plastic</h3>${V[v.name][1]}. ${v.whole} whole bubbles, ${v.windows} windows inside</figure>`).join('');
 const A = (u, t) => `<a href="${u}">${t}</a>`;
 $('list').innerHTML = [
  ['Reticulite, lava foam', 'Closest to what we make: open cells, only struts. 12 to 14 sides', A('https://meetingorganizer.copernicus.org/EGU2017/EGU2017-14686.pdf', 'EGU 2017')],
