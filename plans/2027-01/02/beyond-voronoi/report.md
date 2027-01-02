@@ -58,11 +58,12 @@ Calculated on the trial files, not printed. "Hangs over" is the share of the ski
 | Triangles on a vase, level bars | 8.8 % | 8.0 % |
 | Today's Voronoi lamp shade, for comparison | 16.3 % | 7.7 % |
 | Coral, bush and table | 8.7 and 14.5 % | 1.3 and 2.8 % |
+| Coral fan, standing | 1.5 % | 0 % |
 | Seashell, standing and in its best position | 18.7 and 11.3 % | 5.5 and 2.1 % |
 | Gyroid net in a ball | 12.4 % | 1.7 % |
 | Bone in a ball | 18.6 % | 3.8 % |
 
-Corals and the seashell also have places that start in the air, so they need support in every position tried.
+The round corals and the seashell also have places that start in the air, so they need support in every position tried. The standing fan has none, but its file still has wrong patches.
 
 Share of bar length flatter than 45° on an upright wall: about half for Voronoi and for its joined seeds. Triangles and 60° stars with one bar upright, 1.8 times as tall, have none. Stars at other angles keep 23 to 29 % at that height, except 30° turned by 90°, which also has none. [overhang.mjs](source/overhang.mjs), [lean.mjs](source/lean.mjs)
 

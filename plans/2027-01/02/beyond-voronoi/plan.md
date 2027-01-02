@@ -35,7 +35,7 @@ Popular objects, parametric generators and the interiors of Voronoi belong to th
 | --- | --- | --- |
 | 1. Star patterns with one angle | Strongest look for little work, exact, flat pieces need no support | Proposed |
 | 2. Folded vase, then seashell | First objects that are their own rule. The folded vase has no overhang | Proposed |
-| 3. Coral with fixed places | Strongest look of all. Crowded joints, a flat foot and support are open | Proposed |
+| 3. Coral with fixed places | Strongest look of all. Start with a fan, which hangs over by less than 2 %. Crowded joints, a flat foot and support for round ones are open | Proposed |
 | 4. Gyroid as an object or an inside | Same patches as coral. The wall form has no clean export yet | Proposed |
 | 5. Triangles from the same seeds | Little work, every design stays usable, quieter look | Proposed |
 | Later: spiral seeds, bone | | Proposed |
