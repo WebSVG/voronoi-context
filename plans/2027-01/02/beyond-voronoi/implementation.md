@@ -5,6 +5,17 @@ Status: Open
 - 2 January 2027: survey, trials and page made on the owner's laptop. Nothing was changed in `../voronoi`, nothing was uploaded to the GitHub copy or Firebase.
 - The engine was only called, at `539fb92`, by the small program in [source/engine](source/engine/src/main.rs).
 
+- 2 January 2027: parked by the owner. The survey is complete, nothing is half built.
+
+## Where to pick it up
+
+- Star patterns are the nearest: today's engine already made the flat panels exactly, from [main.rs](source/engine/src/main.rs). Around a vase, the engine has to accept openings by their outline, not only by cell centres.
+- The folded vase and the seashell export cleanly from [objects.mjs](source/objects.mjs).
+- Open in coral: wrong patches at crowded joints, and a flat foot. The standing fan hangs over least.
+- Open in the gyroid as a wall, and in bone: two skins that pass through one square of the starting grid.
+- Nothing was printed or opened in a CAD program.
+- The STEP files were only in `.cache/` on the owner's laptop. The commands below make them again.
+
 ## Run it again
 
 `occt-wasm` 5.33.1 is only for the check, in `.cache/beyond`.

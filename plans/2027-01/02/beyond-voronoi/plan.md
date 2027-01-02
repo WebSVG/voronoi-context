@@ -8,6 +8,8 @@ The page is [Shape algorithms beyond Voronoi](https://claude.ai/artifact/2KQ6aXD
 
 ## Decided
 
+**Parked.** Owner, 2 January 2027: "yeah, let's pause the non voronoi formulas, it's quite hard and need a lot of thoughts and research. Let's park it and focuson voronoi, and the paramteric 3d objects infrastructure." None of the steps below is planned. The order is Claude's proposal, not a decision.
+
 **Load is not a goal, the direction is artistic.** Owner, 2 January 2027: "forget load, we're more in artistic areas".
 
 ## What the owner asked
@@ -45,5 +47,5 @@ Popular objects, parametric generators and the interiors of Voronoi belong to th
 
 - [x] The algorithms are compared, with sources.
 - [x] Exactness, file size and stiffness are measured where I could.
-- [ ] The owner has chosen what comes first, or said not now.
+- [x] The owner has chosen what comes first, or said not now: not now.
 - [ ] Each chosen step has a plan of its own.
