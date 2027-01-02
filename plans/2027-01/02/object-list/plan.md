@@ -2,7 +2,7 @@
 
 Opened 2 January 2027. [State](implementation.md)
 
-Outcome: the owner has chosen which objects the editor makes first, with their few sliders and where the seeds go. **A proposal. No generator is built before the owner has discussed it.**
+Outcome: the owner has chosen which objects the editor makes first, with their few sliders and where the seeds go. The owner answered on 2 January 2027. The building goes on in [object recipes](../object-recipes/plan.md).
 
 The page is [Objects and their seeds](https://claude.ai/artifact/ULYZeEtvS1vBiNaUu4w3Gj), private to the owner. Its source is in [page/](page/), a plain page with pictures. `node source/pics.mjs` takes the pictures with today's editor.
 
@@ -55,9 +55,9 @@ Seeds follow the body: around the wing like feathers, small around the eye. Two 
 
 | Question | Recommendation | State |
 | --- | --- | --- |
-| Order | Turned objects, battery crate, phone stand, with the duck as a trial beside it | Open, owner |
-| Animals | A first | Open, owner |
-| First turned objects | Table shade, hanging lamp, candle cover, plant pot, bowl | Open, owner |
+| Order | Turned objects, battery crate, phone stand, with the duck as a trial beside it | Go ahead as experiments, owner, 2 January 2027. Built as [recipes](../object-recipes/plan.md), the phone stand is missing |
+| Animals | A first | Owner, 2 January 2027, in [their own plan](../animal-collection/plan.md) |
+| First turned objects | Table shade, hanging lamp, candle cover, plant pot, bowl | Built, with pen cup and massage roller |
 | Direction | Artistic, load is no goal | Owner, 2 January 2027 |
 | Light or Desk first | Any order | Owner, 2 January 2027 |
 

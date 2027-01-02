@@ -1,4 +1,4 @@
-// Goes through the 3D page of the editor: SITE=<checkout> node page-test.mjs <width> <height>. Presses every choice on every object, moves every slider, and saves every format
+// Goes through the 3D page of the editor: SITE=<checkout> node page-test.mjs <width> <height>. Presses every choice on every object, moves every slider, and saves every format. ONLY=vase,lamp tries only these
 import { site } from '../../../../2026-12/31/ready-3d/source/site.mjs'; import fs from 'node:fs'; import os from 'node:os'; import path from 'node:path';
 const [, , w = 1280, h = 800, page = '/3d/'] = process.argv, { b, t } = await site(page, +w, +h, { mobile: +w < 560 }), wait = (n) => new Promise((r) => setTimeout(r, n)), bad = []; let n = 0; const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'save-'));
 await t.send('Page.setDownloadBehavior', { behavior: 'allow', downloadPath: dir }); await wait(1500);
@@ -16,7 +16,7 @@ const keep = async (o, all) => {
   await js(`document.querySelector('#studio [data-done]').click()`); await idle(); if (all) { await press('[data-do=undo]'); await keep(o); }
 };
 reach.push(['start', await js(shown)]);
-for (const object of ['flat', 'vase', 'lamp', 'ball']) {
+for (const object of (process.env.ONLY || 'flat,vase,lamp,pot,ball').split(',')) {
   await keep(object, true);
   for (const id of await js(`[...document.querySelectorAll('#panel .sec')].filter((s) => !s.hidden && !['sec-start','sec-export'].includes(s.id)).map((s) => s.id.slice(4))`)) {
     await keep(object); await show(id); reach.push([object + ' ' + id, await js(shown)]);
