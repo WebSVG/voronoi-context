@@ -617,3 +617,16 @@ On the four versions of the library, on ready-made and adjustable, and on the li
 On where animals belong and what can be wrapped, before the library went online, the same day:
 
 > make an animal is hidden into 2d to 3d, that does not make much sense, we should limit wrapping only of squared shapes, or allow an override. all other complex animals should be in ready designs which would be future entry of the whole collection no ? before changing anything can you explan the plan and create me a diagram that shows navigation and state machine what turns into what from whcih menu ?
+
+On the plan and its diagram, and where wrapping belongs, the same day:
+
+> wrapping 2d to 3d should be disabled and allow user to rest the shape to a panel maybe, then the panel can be wrapped, if that make sense so that we limit mechanically what can be wrapped and transitions, I'm not confident here, just an idea.
+> 1 yes, but clicking it offer right away the option to flatten it, that means clicking greyed function asks a popup question "reset
+> et shape to use it ?" and shows resulting squared shaoe, maybe ?
+> let's go progressively as these are hard to imagine, please proceed improve what you think is right direction on github copy and I'll test
+
+> I'm wondering if the turn 2d into 3d section makes any sense ? the outline 2d is resp of 2d page and is duplicate and wrapping is duplocate of ready designs, where we should offer to keep the the voronoi pattern surface,... like checkboxes, to tick or remove to go from fully fledged desig to only wrapping. Makes sense ? or is that too much for the whole library if we intended to show prerendered thumbnails ? basically how to switch from full ready to just take the shape ? we're converging no ?
+
+> section should not then be "ready designs" what do you suggest ? as it can do both niw
+
+> but the 2d stay separate right ? as patterns are most important

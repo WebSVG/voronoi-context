@@ -77,7 +77,7 @@ More levels are not better by themselves. [Nielsen Norman Group](https://www.nng
 ## Limits for new buttons, proposed
 
 1. The panel has at most 10 actions at the start, and the whole page at most 25.
-2. Only one section is open at a time, and the list stays. A section has at most 12. This is the owner's wish, the 12 is proposed.
+2. Only one section is open at a time, and the list stays. A section has at most 12. This is the owner's wish, the 12 is proposed. On the GitHub copy the section Style has up to 15 since 2 January 2027: 12 styles as pictures, the way back, Patterns and New cells.
 3. At most two taps to any function.
 4. A rare function that would add to the first view is an extra, off until it is switched on.
 5. A new function becomes another choice in an existing part. A new part needs the owner's OK.

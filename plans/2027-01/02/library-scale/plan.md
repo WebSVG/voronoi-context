@@ -33,13 +33,17 @@ All show the same 1008 designs of 91 objects. A design opens in 3D, with a pictu
 - **B, the wall, with the picture tabs of A on top.** Every filter can be cleared from the top, one by one.
 - It has to be clear **what is ready-made and what is adjustable.**
 - The full list of objects goes out of the editor. **The forms beside an open object are only those of its own family,** and all its sliders and "Seen from above" stay.
-- **Nothing goes online before the owner has seen the navigation as a plan with a diagram** and said yes. Animals, boxes and other complex objects open from the library, not from Turn 2D into 3D. Wrapping is for rectangular drawings, or with an override.
+- **One way in for finished objects:** the library. The section Turn 2D into 3D goes. The outline belongs to 2D, and the button 3D gives a flat drawing its height.
+- **A card can be taken in parts,** with checkboxes: form and size, cells, surface, colours. All are ticked at first. Only form and size is what wrapping was.
+- **What doesn't go with the design as it is stays in sight, in grey.** A tap asks, and shows the flat rectangular panel that makes it possible. Only such a panel can be wrapped.
+- **2D stays a page of its own,** and patterns stay the most important part there.
+- The owner goes step by step and tests on the GitHub copy. The name "Library", with "Take a whole design, or only parts of it", is a proposal. In the code it is one word, `LIBRARY` in `app/library.js`.
 
-### Ready-made and adjusted, proposed
+### Ready-made and adjusted
 
 | Ready-made | Replaces | Keeps |
 | --- | --- | --- |
-| A card of the library | Everything. One Undo brings the old design back | Nothing |
+| A card of the library | What is ticked, at first everything. One Undo brings the old design back | What is not ticked |
 | A form of the same family | All sizes and the outline from above | Cells, style, colours |
 | A style, such as Lava foam | Cells, bars, surface, depth, wall, colours | Form and size |
 

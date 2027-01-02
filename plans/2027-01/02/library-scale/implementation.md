@@ -2,15 +2,31 @@ Status: Open
 
 # State
 
-2 January 2027: version B with the tabs of A is built, and **not online**. It is a local commit on the branch `library` of WebSVG/voronoi, in the worktree `voronoi-library` on omni, not pushed. The owner wants to see the navigation first.
+2 January 2027: version B with the tabs of A is on the [GitHub copy](https://websvg.github.io/voronoi/3d/) since `19a3e1c`, for the owner to try. Firebase is unchanged. How it works is in `3d/README.md` of WebSVG/voronoi.
 
-Built there: the library with 611 designs and a picture of each, styles as picture cards, the page Form and size with the forms of the same family, and Turn 2D into 3D with flat piece, vase, lamp shade and ball. How it works is in its `3d/README.md`.
+| Part | File in `3d` |
+| --- | --- |
+| The wall with 611 designs, picture tabs and filters | `wall.js`, `cards.js`, `cards/` |
+| What to take from a card, and what is locked | `take.js` |
+| The grey functions and their question | `panel.js` |
+| Styles as picture cards | `styles.js` |
+| A card before it is used, and Form and size with the forms of the same family | `studio.js` |
 
-Still different from the plan that the owner is looking at: Turn 2D into 3D offers the ball, and it wraps any outline without asking. "Only its form" on a card wraps a flat drawing too, so the same rule has to hold there.
+How the parts go together:
 
-After the yes: change that, let `live-test.mjs` open the lotus from the new library, run `node tools/version.mjs`, merge `origin/next`, push `next` and `master`. Then update the specification, the menu model and the README of `3d`. A style section holds up to 15 actions, over the proposed 12.
+| Case | What happens |
+| --- | --- |
+| Own flat drawing, only Form and size | The cells go around the form, with the moving picture. The surface starts plain, as an open net or as the form needs it |
+| The same with another outline than a rectangle | Cells is grey and ticked. A tap offers the panel |
+| An animal or the ball, and something else | Cells and surface come with the form. Colours are free |
+| Form and size not ticked, a flat piece and an object | Surface is grey, since the two have different ones |
+| A box takes the surface of a vase | Foam and double net become one net, because there is no room behind its wall |
 
-Checked: `page-test.mjs` on phone and computer size, light and dark, and the tests in `engine` and `core/tests`, without `shapes.test.mjs`, because the core did not change.
+Checked in headless Chrome: `page-test.mjs` on phone and computer size, light and dark. `cards.test.mjs` takes every mix of parts of seven designs and six own ones, and all are closed. Not checked: a real phone, Safari, a print.
+
+Found on the way and fixed: Undo while a shape was still being made, then Redo, brought back an older design. It was so before too.
+
+The style section holds up to 15 actions, over the proposed 12.
 
 The mock-ups:
 
