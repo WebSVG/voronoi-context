@@ -1,0 +1,1 @@
+A second run with cubes half the size changed weight and light by about 1 % and the stiffness of nets by up to about 8 %. How much hangs in the air depends on the layer height, so those numbers only compare one interior with another.

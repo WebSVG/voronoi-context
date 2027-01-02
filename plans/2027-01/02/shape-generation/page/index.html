@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Objects, seeds and interiors</title>
+<meta name="claude:search" content="A research report on generating 3D printable Voronoi objects: how deep foam must be, one net against two nets, which seeds print without support, what makers download, and parametric root shapes. It has moving SVG cuts through real shapes, a small shape generator to play with, and questions for a decision.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;600;800&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0c1a1d);--ink:light-dark(#10262b,#e6f0f1);--soft:light-dark(#4b6268,#a3b9bd);--line:light-dark(#cfdcde,#29444a);--teal:light-dark(#1f6573,#6fb9c8);--tint:light-dark(#e3eff1,#13292e);--cut:light-dark(#d95a14,#ff8a47);--air:light-dark(#c4123f,#ff5c80)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "Hanken Grotesk",system-ui,sans-serif;overflow-x:clip}
+html{scroll-padding-top:16px}
+.band{padding-block:clamp(30px,5vw,64px);padding-inline:max(5vw,16px)}.band>*{max-width:1180px;margin-inline:auto}
+.top{background:#123f49;color:#f2f8f9;--ink:#f2f8f9;--soft:#b6d0d5;--line:#3a6670;--teal:#8fd0dc;--tint:#1b4f5b;--cut:#ff9150;--bg:#123f49;padding-top:26px}
+.tint{background:var(--tint)}
+h1{font-size:clamp(32px,6vw,52px);line-height:1.05;font-weight:800;margin:0 auto 10px;text-wrap:balance}
+h2{font-size:clamp(25px,4vw,36px);line-height:1.1;font-weight:800;margin:0 auto 12px;text-wrap:balance}
+h3{font-size:20px;line-height:1.25;font-weight:800;margin:28px 0 6px}
+p{max-width:68ch;margin:0 0 14px}.band>p{margin-inline:auto}@media(min-width:1180px){.band>p{margin-inline:max(0px,calc((100% - 1180px)/2))}}
+a{color:var(--teal)}small,figcaption,.note{font-size:14px;color:var(--soft);line-height:1.45}
+.two{display:grid;gap:26px 44px;grid-template-columns:minmax(0,1fr)}@media(min-width:820px){.two{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.wide{grid-template-columns:minmax(0,1.25fr) minmax(0,1fr)}}
+svg{display:block;width:100%;height:auto}figure{margin:0}figcaption{margin-top:8px}
+button{font:600 16px "Hanken Grotesk",system-ui,sans-serif;min-height:44px;padding:8px 15px;border:1.5px solid var(--line);border-radius:10px;background:none;color:var(--ink);cursor:pointer}
+button[aria-pressed=true]{background:var(--teal);border-color:var(--teal);color:var(--bg)}button:focus-visible,input:focus-visible{outline:3px solid var(--cut);outline-offset:2px}
+.row{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+input[type=range]{width:100%;height:44px;accent-color:var(--cut);margin:0}
+label{display:block;font-size:15px}label b{float:right}
+dl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 20px;margin:14px 0}dt{font-size:14px;color:var(--soft);line-height:1.3}dd{margin:0;font-weight:800;font-size:26px;line-height:1.15}dd small{font-weight:400}
+.bar{display:grid;grid-template-columns:minmax(0,11.5em) minmax(0,1fr) 3.6em;gap:10px;align-items:center;font-size:15px;line-height:1.25;padding:5px 0}.bar i{display:block;height:18px;border-radius:3px;background:var(--teal)}.bar.hot i{background:var(--cut)}.bar span:last-child{text-align:right;font-weight:600}
+@media(max-width:480px){.bar{grid-template-columns:minmax(0,8.6em) minmax(0,1fr) 3.4em}}
+.four{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}@media(min-width:820px){.four{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.four img{width:100%;aspect-ratio:1;object-fit:contain;display:block}.four b{display:block;line-height:1.25}
+table{border-collapse:collapse;width:100%;font-size:15px;line-height:1.35}th,td{text-align:left;vertical-align:top;padding:9px 12px 9px 0;border-top:1px solid var(--line)}thead th{border:0;color:var(--soft);font-weight:600}
+@media(max-width:700px){.stack thead{display:none}.stack tr{display:block;border-top:1px solid var(--line);padding:10px 0}.stack td{display:block;border:0;padding:2px 0}.stack td:first-child{font-weight:800;font-size:17px}.stack td:not(:first-child)::before{content:attr(data-l) ": ";color:var(--soft)}}
+summary{font-weight:600;min-height:44px;padding:10px 0;cursor:pointer}ul,ol{max-width:68ch;padding-left:1.2em;margin:0 0 14px}li{margin-bottom:7px}
+.ask{border-top:3px solid var(--cut);padding-top:12px}
+.tag{font-size:13px;font-weight:600;color:var(--soft);white-space:nowrap}
+.say{font-weight:600}
+</style></head><body>
+
+<section class="band top">
+<h1>Foam needs room, and objects need a purpose</h1>
+<div class="two wide">
+<figure><svg id="cut" viewBox="-20 -420 440 440" role="img" aria-label="A horizontal cut through a round wall, from one thin net to deep foam"></svg>
+<figcaption>A flat cut through a round wall, 80 mm wide, seen from above. One quarter of it, really calculated by our engine. Orange is plastic.</figcaption></figure>
+<div>
+<p>You weren't convinced by foam that doesn't have its full depth. The measurements agree with you. Drag the depth and watch when whole bubbles appear.</p>
+<div class="row" id="kinds"></div>
+<label for="depth">Depth of the wall <b id="depthv"></b></label><input type="range" id="depth" min="0" value="2" step="1">
+<div class="row"><button id="play">Play</button></div>
+<dl id="read"></dl>
+</div></div>
+</section>
+
+<section class="band">
+<h2>The short answer</h2>
+<div class="two"><ol>
+<li><b>Foam in a thin wall isn't foam.</b> Whole bubbles, touching neither side, only appear at about 1.6 cell widths. I saw the same with cells of 15 mm and of 10 mm. Today's Auto starts foam at 0.65. Between the two you get two layers of half bubbles.</li>
+<li><b>In a wall, two nets are the better middle.</b> At the same weight they let about 1.5 times as much light through as thin foam and resist squeezing a little better. Foam belongs in bodies that are filled all the way.</li>
+<li><b>Seeds decide whether it prints.</b> Cells of about 9 mm instead of 17 mm bring the risky openings from 83 % down to 2 %.</li>
+</ol><ol start="4">
+<li><b>A lighter bridge is the wrong job for Voronoi.</b> A thinner closed plate of the same weight is 2.6 times stiffer. Loaded from above, as a shelf, Voronoi wins by about 1.7 times.</li>
+<li><b>Stay with light, holders and table objects.</b> The three open-cell objects in a list of 30 popular prints are a lamp, a vase and a pencil holder.</li>
+<li><b>Objects need two curves, not a CAD tool.</b> A side line and an outline make the ball, box, star, cup and plate. I worked out Light as the first category.</li>
+</ol></div>
+<p class="note">Nothing in the editor was changed. "Measured" means calculated with today's engine and checked on small cubes, on your computer. Nothing was printed.</p>
+</section>
+
+<section class="band tint">
+<h2>Three interiors, cut open</h2>
+<div class="four" id="pics"></div>
+<h3>When does foam become foam?</h3>
+<div class="two"><div><p>Foam is a pile of whole bubbles. In a wall, the outermost cells are always half bubbles, because their centres sit on the skin. The inner side cuts the next ones. So a whole bubble needs depth.</p>
+<p>Counted in a wall with cells 15 mm wide: none at 17 mm depth, one at 20 mm, 75 at 24 mm. A cell inside is flat like a coin at 7 mm, as deep as wide at about 17 mm.</p>
+<p>Inside a closed body, such as a ball, star or stand, there is no inner wall. There foam is what its name says.</p></div>
+<figure id="whole"></figure></div>
+<h3>The same plastic, four ways</h3>
+<p>About 49 cm³ in the same round wall, 80 mm wide and high. This is the fair comparison, because more plastic is always stiffer.</p>
+<div class="two" id="same"></div>
+<p class="say">Two nets win for light and against squeezing. They lose from above, where foam and a deep single net carry more than twice as much. A closed wall carries most from above and is easiest to squeeze.</p>
+<h3>Mixtures at mid depth</h3>
+<table class="stack" id="mix"><thead><tr><th>Mixture</th><th>What comes out</th><th>Verdict</th></tr></thead><tbody>
+<tr><td>Thin foam, 0.45 to 0.65 cell widths</td><td>At 8 mm: 44 cm³, where two nets need about 33. Lets 36 % of the light out instead of 52 %. No whole bubble</td><td>Only for experts who switch Auto off</td></tr>
+<tr><td>Foam from 0.65 to 1.6 widths</td><td>Two layers of half bubbles. Dense and hard to read as foam, but strong from above</td><td>Take it out of Auto, or call it something else, such as Thick net</td></tr>
+<tr><td>Two nets, gap up to about 1 width</td><td>Light and clear. Past 9 mm some bars between the nets start in the air, see printing below</td><td>The best middle for walls</td></tr>
+<tr><td>Smaller cells inside the wall</td><td>With cells of 7.5 mm a 12 mm wall would hold a whole bubble. With 2 mm bars little opening is left. Not measured</td><td>Worth one trial, for resin or powder printers</td></tr>
+<tr><td>Depth that changes with the height</td><td>Foam in the foot, two nets in the middle, one net at the rim. The engine has one depth for the whole object today. An idea, not measured</td><td>My favourite mixture. It mixes by place, not by half measures</td></tr>
+</tbody></table>
+</section>
+
+<section class="band">
+<h2>Can it be printed?</h2>
+<div class="two wide"><figure><svg id="layer" viewBox="-20 -420 440 440" role="img" aria-label="The layers of a wall while it is printed. What hangs in the air is red"></svg></figure>
+<div><p>Watch the wall grow. Red is plastic laid more than 45° outside the layer below. A short red piece between two held ends is a bridge. A red piece alone starts in the air and needs support.</p>
+<div class="row" id="lkinds"></div>
+<label for="z">Height <b id="zv"></b></label><input type="range" id="z" min="0" max="49" value="18" step="1">
+<div class="row"><button id="lplay">Play</button></div>
+<dl id="lread"></dl>
+<p>A surprise: foam hangs in the air less than two nets do, because its walls lean in all directions. Two nets 14 mm deep have many bars that start in the air, foam 24 mm deep only a few. In layers of 0.4 mm I counted 36 against 3. Thinner layers give other counts, but the same order.</p></div></div>
+
+<h3>Only the seeds change, and it prints or not</h3>
+<p>A wall of 250 × 100 mm, rolled flat. An opening is orange when its upper edge is flatter than 45° for more than 10 mm, a common limit for bridges. Every pattern can be made by today's engine.</p>
+<div class="four" id="open"></div>
+<div id="openbars" style="margin-top:18px"></div>
+<div class="two"><ul>
+<li><b>Smaller cells help most.</b> The bridge is about as wide as the cell.</li>
+<li><b>Taller cells hardly help.</b> I expected more. The share only falls from 83 to 61 %, because the top of a stretched cell stays flat.</li>
+<li><b>A honeycomb with steep roofs prints everywhere except in the top row,</b> where the rim makes a flat bridge. Shaken a little it looks grown again, and still has far fewer risky openings than an even pattern.</li></ul>
+<p>So a good control would be <b>Easy to print</b>, from wild to steep honeycomb, with a count of risky openings beside it. Many printers bridge more than 10 mm: <a href="https://fab.cba.mit.edu/classes/863.20/CBA/people/group/reports/3d.html">one MIT test</a> reached 25 mm. So the limit should be a number people can change.</p></div>
+</section>
+
+<section class="band tint">
+<h2>What makers download</h2>
+<div class="two"><div id="pop"></div>
+<div><p>A <a href="https://3dprinterly.com/30-best-3d-prints-on-thingiverse-most-popular-models/">public list of 30 popular prints</a> with their downloads on Thingiverse, in 2022 and 2023. I sorted it into groups. Parts and tests for the printer itself come first. They are no market for us.</p>
+<p class="say">Of the other 25, three have open cells: a pencil holder (625,000), a honeycomb vase (550,000) and the Cellular Lamp (524,000). Together 12 % of those downloads.</p>
+<p>An <a href="https://3dprintingindustry.com/news/youmagine-survey-reveals-3d-printings-practical-side-52231/">older survey of 501 makers</a> also put household items first. In a <a href="https://edditiveblog.wordpress.com/wp-content/uploads/2020/10/500-days-of-thingiverse-preprint.pdf">study of 30 popular things</a> the small planter, the headphone stand, the hex drawers and two gift boxes are present too.</p>
+<p class="note">Limits: one author's choice, one site, and older than MakerWorld's rise. Printables, Thingiverse and others block automatic reading, and I didn't work around that. I found no public figures for Voronoi objects as a group.</p></div></div>
+<h3>Our list of objects, first version</h3>
+<p>What goes inside and where the seeds go is a proposal for each. Dots show how well Voronoi fits, in my judgement.</p>
+<details><summary>Show all 17 objects</summary><table class="stack" id="db"><thead><tr><th>Object</th><th>Root shape</th><th>Inside</th><th>Seeds at first</th><th>Fit</th></tr></thead><tbody></tbody></table></details>
+</section>
+
+<section class="band">
+<h2>Two curves make all root shapes</h2>
+<div class="two wide"><figure><svg id="shape" viewBox="0 0 440 400" role="img" aria-label="A turning object covered with Voronoi cells"></svg></figure>
+<div><p>The <b>side line</b> says how wide the object is at each height. The <b>outline</b> is what you see from above. Change one of them and the cells stay on the surface.</p>
+<div class="row" id="shapes"></div>
+<div class="two" style="grid-template-columns:1fr 1fr;gap:14px"><figure><svg id="side" viewBox="0 0 120 120" aria-hidden="true"></svg><figcaption>Side line</figcaption></figure><figure><svg id="outl" viewBox="0 0 120 120" aria-hidden="true"></svg><figcaption>Outline</figcaption></figure></div>
+<div id="dims"></div>
+<h3 id="usename"></h3><p id="usewhy"></p>
+<div class="row" id="seedk"></div></div></div>
+<p class="note">A sketch for this page, with straight bars and no thickness. It isn't the engine and can't be saved.</p>
+<table class="stack"><thead><tr><th>Root</th><th>Side line</th><th>Outline</th><th>In the engine today</th></tr></thead><tbody>
+<tr><td>Vase, lamp shade</td><td>Curve</td><td>Circle</td><td>Yes, exact, with STEP</td></tr>
+<tr><td>Cup, bowl, plate</td><td>Curve</td><td>Circle</td><td>Same method with other side lines. A flat bottom with cells is new</td></tr>
+<tr><td>Ball</td><td>Half circle</td><td>Circle</td><td>As foam. As a net around it with open poles it would be one more side line</td></tr>
+<tr><td>Box</td><td>Straight</td><td>Rounded square</td><td>New. The flat sides exist, the round corners have to be joined to them</td></tr>
+<tr><td>Star</td><td>Straight</td><td>Star</td><td>New. Bars would bend around an outline that isn't round</td></tr>
+</tbody></table>
+<p>So there are two steps: first more side lines around a circle, which is a small extension, then other outlines, which is real work on the exact shapes.</p>
+</section>
+
+<section class="band tint">
+<h2>Is a lighter bridge a wrong direction?</h2>
+<p>For a bridge, yes, as Voronoi. All five use 40 % of the plastic of a full plate, 200 × 60 mm, held at both ends and loaded along the top. I calculated how stiff each one is.</p>
+<div id="bridge" class="two"></div>
+<div class="two" style="margin-top:24px"><div><p>A Voronoi net has three bars at each joint. Under load along its plane they bend instead of pulling and pushing. Engineers know this: the stiffness of such nets falls with <a href="https://etd.auburn.edu/handle/10415/3706">the third power of their weight</a>.</p>
+<p>Seeds that follow the load didn't rescue it. The same seeds <b>joined by bars</b> instead of parted by them make triangles, and are 1.6 times as stiff. Only the shape made by the load alone is better than simply making the plate thinner, and only by a tenth.</p></div>
+<div><div id="shelf"></div><p>Turn the load by 90° and the answer changes. From above, thickness counts most, and holes let the same plastic stand thicker. So shelves, lids, grilles and trays are honest useful parts for Voronoi.</p></div></div>
+<p class="say">My answer: don't promise strength. Offer useful objects whose holes do a job: light, air, water, sight, or less plastic in a thick plate. Triangles and shapes that follow the load belong in the separate survey of algorithms.</p>
+<p class="note">Stiffness only, not breaking. A very thin closed plate can also buckle sideways, which wasn't calculated.</p>
+</section>
+
+<section class="band">
+<h2>First category: Light</h2>
+<div class="two"><div><p>Light is the one use where the inside is really seen, where holes do the work, and where nothing has to be strong or watertight. Makers already build <a href="https://www.printables.com/model/1088937-decorative-lamp-shade-with-voronoi-pattern">lamp shades from flat Voronoi panels</a>.</p>
+<table class="stack"><thead><tr><th>Object</th><th>Sliders</th><th>Starts with</th></tr></thead><tbody>
+<tr><td>Table shade</td><td>Height, bottom, top, belly, socket ring</td><td>One net. Smaller cells at the height of the eye, a closed ring at the socket</td></tr>
+<tr><td>Hanging ball</td><td>Width, opening</td><td>One net, even, closed rings at both poles</td></tr>
+<tr><td>LED tea light</td><td>Height, width, room for the light</td><td>Two nets. Small cells below hide the light. A tea light is about <a href="https://en.wikipedia.org/wiki/Tealight">38 mm</a> wide</td></tr>
+<tr><td>Night light cover</td><td>Width, height, depth</td><td>One net, closed rim to clip on</td></tr></tbody></table></div>
+<div><figure id="bands"></figure>
+<p style="margin-top:14px">Measured on a shade 120 mm wide and 130 mm high with 160 cells: placing the seeds closer together below cuts the direct light there from 64 to 51 % and lets more out above. <b>The seeds work like a dimmer with a direction.</b></p></div></div>
+<h3>What a Light object must check by itself</h3>
+<ul><li>Room between bulb and plastic. One printer maker advises <a href="https://qidi3d.com/blogs/print-lab/translucent-filaments-heat-safe-lampshades">at least 20 mm</a>, and warns that PLA softens from 55 to 60 °C. Only LED, and say so on the page.</li>
+<li>The socket ring and the foot stay closed, whatever the seeds do.</li>
+<li>Risky openings are counted for the chosen printer limit.</li>
+<li>Foam isn't offered by itself. At 20 mm depth only 9 % of the light gets out.</li></ul>
+</section>
+
+<section class="band top" style="padding-top:clamp(30px,5vw,64px)">
+<h2>What I suggest, and what I need from you</h2>
+<div class="two"><div><h3 style="margin-top:0">Order of work</h3><ol>
+<li>Change Auto: one net, then two nets. Foam only from 1.6 cell widths, or as an own choice.</li>
+<li>Foam for bodies filled all the way: ball, then star and heart.</li>
+<li>Light: shade and hanging ball, each with its own seeds at first.</li>
+<li>Easy to print, as a slider with a count.</li>
+<li>More side lines: cup, bowl, plate. Then other outlines: box, star.</li></ol></div>
+<div class="ask"><h3 style="margin-top:0">Three questions</h3><ol>
+<li><b>Auto:</b> may foam leave the automatic choice until a whole bubble fits?</li>
+<li><b>First category:</b> Light, as worked out here, or Desk with pen holder and box?</li>
+<li><b>Useful parts:</b> do you agree to offer grilles, shelves and lids, but no load-bearing bridges with Voronoi?</li></ol></div></div>
+</section>
+
+<section class="band">
+<h2>How it was measured</h2>
+<div class="two"><ul>
+<li>Shapes come from today's engine, unchanged: a ring 80 mm wide and high, 90 cells about 15 mm wide, bars 2 mm, nets 1.6 mm. Two different random patterns agreed within about 5 % on weight, light and stiffness. <span id="finetext"></span></li>
+<li>Weight, light and overhang are counted on cubes of 0.4 mm. Light is the share of straight rays from a bulb 20 mm wide that leave through the side. Reflected light isn't counted.</li>
+<li>Stiffness is calculated on cubes of 0.8 mm with one even material. Real prints are weaker between layers.</li></ul>
+<ul><li>A closed tube came out within about 5 % of the textbook formula when pressed from above.</li>
+<li>Seed patterns were tried 20 times each where chance plays a role, bridges 3 times.</li>
+<li>45° and 10 mm are rules of thumb, for example from <a href="https://ultimaker.com/learn/design-for-fff-3d-printing-maximize-your-success/">UltiMaker</a>.</li>
+<li>Others have tried this too: <a href="https://cris.bgu.ac.il/en/publications/build-to-last-strength-to-weight-3d-printed-objects-4/">Build-to-Last</a> hollows solid bodies with closed Voronoi cells, and <a href="https://history.siggraph.org/?p=100788">Martínez and others</a> shape the cells of foams with low overhangs in mind. Both fit "foam in full bodies".</li>
+<li>Not tested: a print, a slicer, a real lamp, heat.</li></ul></div>
+</section>
+<script>{
+const D=/*DATA*/null;
+const $=i=>document.getElementById(i),still=matchMedia('(prefers-reduced-motion: reduce)').matches,N={Net:'One net',Double:'Two nets',Foam:'Foam'};
+const chips=(id,l,get,set)=>{const e=$(id),draw=()=>{e.innerHTML=l.map(([k,t])=>`<button data-k="${k}" aria-pressed="${k===get()}">${t}</button>`).join('')};e.onclick=x=>{const b=x.target.closest('button');if(b){set(b.dataset.k);draw();e.querySelector(`[data-k="${b.dataset.k}"]`).focus()}};draw();return draw};
+const bars=(l,max,unit='')=>l.map(([t,v,hot,s])=>`<div class="bar${hot?' hot':''}"><span>${t}</span><span><i style="width:${Math.max(.6,v/max*100)}%"></i></span><span>${s??v+unit}</span></div>`).join('');
+const pct=v=>Math.round(v*100)+' %';
+// 1 depth
+{let k='Foam',i=3,timer;const of=()=>D.cuts.filter(c=>c.kind===k),near=(d)=>{const l=D.wall.filter(w=>w.kind===k).sort((a,b)=>a.depth-b.depth);let j=l.findIndex(w=>w.depth>=d);if(j<0)return l.at(-1);if(!j)return l[0];const a=l[j-1],b=l[j],t=(d-a.depth)/(b.depth-a.depth),o={};for(const q of['cm3','light','islands'])o[q]=a[q]+(b[q]-a[q])*t;return o};
+const wholeAt=d=>{if(k!=='Foam')return 0;const l=D.inside;let j=l.findIndex(w=>w.depth>=d);if(j<0)return l.at(-1).whole;if(!j)return 0;const a=l[j-1],b=l[j];return Math.round(a.whole+(b.whole-a.whole)*(d-a.depth)/(b.depth-a.depth))};
+const draw=()=>{const l=of(),c=l[i],m=near(c.depth),w=wholeAt(c.depth);$('depth').max=l.length-1;$('depth').value=i;$('depthv').textContent=c.depth+' mm, '+(c.depth/14.9).toFixed(1)+' cell widths';
+$('cut').innerHTML=`<path d="M400 0A400 400 0 0 0 0 -400" fill="none" stroke="var(--line)" stroke-width="2"/><path d="M${400-c.depth*10} 0A${400-c.depth*10} ${400-c.depth*10} 0 0 0 0 ${c.depth*10-400}" fill="none" stroke="var(--line)" stroke-width="2"/><path d="${c.path}" fill="var(--cut)" fill-rule="evenodd"/>`+(c.depth<15?'<text x="20" y="-20" font-size="17" fill="var(--soft)">hollow inside</text>':'');
+$('read').innerHTML=[['Whole bubbles',w||'none'],['Plastic',m.cm3.toFixed(0)+' cm³'],['Light that gets out',pct(m.light)],['Pieces that start in the air, 0.4 mm layers',Math.round(m.islands)||'none']].map(([a,b])=>`<div><dt>${a}</dt><dd>${b}</dd></div>`).join('')};
+chips('kinds',Object.entries(N),()=>k,v=>{k=v;i=Math.min(i,of().length-1);draw()});$('depth').oninput=e=>{stop();i=+e.target.value;draw()};
+const stop=()=>{clearInterval(timer);timer=0;$('play').textContent='Play'};$('play').onclick=()=>{if(timer)return stop();let u=1;timer=setInterval(()=>{if(i+u<0||i+u>=of().length)u=-u;i+=u;draw()},850);$('play').textContent='Pause'};draw();if(!still)$('play').click()}
+// 2 interiors
+$('pics').innerHTML=[['net','One net, 1.6 mm','A pattern. Most light, least plastic'],['double','Two nets, 9 mm','Two patterns with bars between them'],['foam-12','Foam, 12 mm','Two layers of half bubbles. Reads as a thick, busy net'],['foam-28','Foam, 28 mm','Whole bubbles at last, and 1 % of the light']].map(([f,t,s])=>`<figure><img src="pic/${f}.webp" alt="${t}, cut open"><b>${t}</b><figcaption>${s}</figcaption></figure>`).join('');
+{const w=360,h=210,x=d=>40+(d-5)/24*300,y=v=>170-v/110*140,l=D.inside;$('whole').innerHTML=`<svg viewBox="0 0 ${w} ${h}" role="img" aria-label="Whole bubbles by depth: none up to 17 mm, 103 at 28 mm"><rect x="${x(9.7)}" y="20" width="${x(23.8)-x(9.7)}" height="150" fill="var(--cut)" opacity=".16"/><text x="${x(10.2)}" y="36" font-size="13" fill="var(--ink)">Auto says foam,</text><text x="${x(10.2)}" y="52" font-size="13" fill="var(--ink)">hardly a whole bubble</text><path d="M40 170H345" stroke="var(--soft)"/>${[7,10,14,17,20,24,28].map(d=>`<text x="${x(d)}" y="187" font-size="12" text-anchor="middle" fill="var(--soft)">${d}</text>`).join('')}<text x="190" y="205" font-size="13" text-anchor="middle" fill="var(--soft)">Depth in mm, cells 15 mm wide</text><path d="M${l.map(p=>x(p.depth).toFixed(1)+' '+y(p.whole).toFixed(1)).join('L')}" fill="none" stroke="var(--teal)" stroke-width="3"/>${l.map(p=>`<circle cx="${x(p.depth)}" cy="${y(p.whole)}" r="4" fill="var(--teal)"/>`).join('')}<text x="${x(24)-8}" y="${y(75)-4}" font-size="13" font-weight="600" text-anchor="end" fill="var(--teal)">75</text><text x="${x(28)-9}" y="${y(103)-2}" font-size="13" font-weight="600" text-anchor="end" fill="var(--teal)">103</text></svg><figcaption>Whole bubbles in the wall, touching neither side. Measured.</figcaption>`}
+{const s=D.same,T=[['light','Light that gets out',v=>pct(v)],['side','Against squeezing from the side, foam is 1',v=>v.toFixed(1)],['top','Against pressing from above, foam is 1',v=>v.toFixed(1)]];$('same').innerHTML=T.map(([k,t,f])=>{const base=k==='light'?1:s.find(o=>o.n.startsWith('Foam'))[k],l=s.map(o=>[o.n,o[k]/base,o.n.startsWith('Two'),f(o[k]/base)]);return`<div><p style="margin:0 0 4px"><b>${t}</b></p>${bars(l,Math.max(...l.map(o=>o[1])))}</div>`}).join('')}
+// 3 layers
+fetch('layers.json').then(r=>r.json()).then(L=>{let k='Double',z=18,timer;const P={Net:[3.7,'none'],Double:[4.5,'36'],Foam:[2.3,'3']};const draw=()=>{const o=L.find(l=>l.kind===k),below=o.steps.slice(Math.max(0,z-5),z);$('zv').textContent=(z*1.6+.8).toFixed(0)+' of 80 mm, wall '+o.depth+' mm deep';$('layer').innerHTML=below.map((s,i)=>`<path d="${s[0]}" fill="var(--teal)" fill-rule="evenodd" opacity="${(.06+i*.05).toFixed(2)}"/>`).join('')+`<path d="${o.steps[z][0]}" fill="var(--teal)" fill-rule="evenodd"/><path d="${o.steps[z][1]}" stroke="var(--air)" stroke-width="5" fill="none"/>`;$('z').value=z;$('lread').innerHTML=`<div><dt>Hangs in the air, of everything</dt><dd>${P[k][0]} %</dd></div><div><dt>Pieces that start in the air</dt><dd>${P[k][1]}</dd></div>`};
+chips('lkinds',Object.entries(N),()=>k,v=>{k=v;draw()});const stop=()=>{clearInterval(timer);timer=0;$('lplay').textContent='Play'};$('z').oninput=e=>{stop();z=+e.target.value;draw()};$('lplay').onclick=()=>{if(timer)return stop();timer=setInterval(()=>{z=(z+1)%50;draw()},170);$('lplay').textContent='Pause'};draw();const io=new IntersectionObserver(([e])=>{if(e.isIntersecting&&!still){$('lplay').click();io.disconnect()}},{threshold:.5});io.observe($('layer'))}).catch(()=>{$('layer').innerHTML='<text x="10" y="-200" font-size="18" fill="var(--ink)">The layers could not be loaded.</text>'});
+{const pick=[['Even','Even, 17 mm cells'],['Even, 300 cells','Even, 9 mm cells'],['Steep honeycomb','Steep honeycomb'],['Steep honeycomb, a little shaken','The same, a little shaken']],o=n=>D.openings.find(p=>p.name===n);
+$('open').innerHTML=pick.map(([n,t])=>{const p=o(n);return`<figure><svg viewBox="0 0 125 100" role="img" aria-label="${t}"><rect width="125" height="100" fill="var(--teal)"/>${p.pic.map(([path,bad])=>`<path d="${path}" fill="${bad?'var(--cut)':'var(--bg)'}"/>`).join('')}</svg><b style="margin-top:6px">${t}</b><figcaption>${pct(p.over10)} risky</figcaption></figure>`}).join('');
+$('openbars').innerHTML='<p style="margin:0 0 4px"><b>Openings with a bridge over 10 mm, all patterns</b></p>'+bars(D.openings.map(p=>[p.name.replace('Even','Even').replace(/^Even$/,'Even, 90 cells'),p.over10*100,p.over10>.5,pct(p.over10)]),100)}
+// 4 downloads
+{const g={};for(const[,k,c]of D.objects.popular.things)g[c]=(g[c]||0)+k;$('pop').innerHTML='<p style="margin:0 0 4px"><b>Downloads in millions, by group</b></p>'+bars(Object.entries(g).sort((a,b)=>b[1]-a[1]).map(([t,v])=>[t==='Printer'?'The printer itself':t,v/1000,t==='Home and decoration'||t==='Holders and storage',(v/1000).toFixed(1)]),8.8)+'<p class="note">Orange: the groups where open cells already appear.</p>';
+$('db').tBodies[0].innerHTML=D.objects.objects.map(o=>`<tr><td>${o.name}</td><td data-l="Root">${o.root}</td><td data-l="Inside">${o.inside}</td><td data-l="Seeds">${o.seeds}</td><td data-l="Fit"><span aria-label="${o.fit} of 3">${'●'.repeat(o.fit)+'○'.repeat(3-o.fit)}</span></td></tr>`).join('')}
+// 5 root shapes
+{const S=x=>x*x*(3-2*x),circ=()=>1,sq=a=>1/Math.pow(Math.abs(Math.cos(a))**8+Math.abs(Math.sin(a))**8,1/8)/1.09,star=a=>.62+.38*Math.pow(.5+.5*Math.cos(5*a),1.3);
+const O={lamp:['Lamp',(t,c)=>[1+(c-1)*t,t],circ,130,120,'Top',.35,1.2,.7,160,'eye','Lamp shade: smaller cells at the height of the eye','The bulb dazzles less below, and light flows out above. Measured in the section on Light.'],
+ball:['Ball',(t,c)=>{const a=c+t*(Math.PI-2*c);return[Math.sin(a),.5-Math.cos(a)/2/Math.cos(c)]},circ,110,118,'Opening',.15,.7,.3,120,'even','Hanging ball: even all around','It is seen from every side. Both poles stay open for the cable.'],
+cup:['Cup',(t,c)=>[c+(1-c)*t,t],circ,95,82,'Foot',.5,1,.78,110,'foot','Pen holder: small cells at the foot','Openings below 7 mm at the foot keep the pens inside. Above, larger ones save plastic.'],
+bowl:['Bowl',(t,c)=>{const a=.35+t*1.1;return[c+(1-c)*(Math.sin(a)-Math.sin(.35))/(Math.sin(1.45)-Math.sin(.35)),(Math.cos(.35)-Math.cos(a))/(Math.cos(.35)-Math.cos(1.45))]},circ,62,170,'Foot',.25,.8,.42,130,'foot','Fruit bowl: smaller at the foot','There it carries the load. Any opening is much smaller than a fruit.'],
+plate:['Plate',(t,c)=>[c+(1-c)*t,Math.pow(t,2.4)],circ,22,180,'Foot',.3,.8,.5,110,'even','Plate: closed, with even hollows','Food and crumbs need a closed plate. The cells are only a relief.'],
+vase:['Vase',(t,c)=>[t<.34?.72+.28*S(t/.34):1+(c-1)*S((t-.34)/.66),t],circ,135,95,'Neck',.2,1,.42,150,'foot','Vase: smaller below','The wall stays closed for water, with raised bars. More of them below help it stand.'],
+box:['Box',(t,c)=>[1+(c-1)*t,t],sq,80,110,'Top',.7,1.2,1,120,'print','Box: shaken honeycomb with steep roofs','Straight sides are where flat bridges hurt most, so the seeds follow what prints well.'],
+star:['Star',(t,c)=>[1+(c-1)*t,t],star,60,140,'Top',.4,1.1,1,120,'even','Star: even','As a light it is a net. To hang up, it would be filled with foam all the way.']};
+let id='lamp',mode='default',turn=.4,from=null,mix=1,m={};const K=48;
+const rnd=a=>()=>{a=(a+0x6D2B79F5)|0;let t=Math.imul(a^(a>>>15),1|a);t=(t+Math.imul(t^(t>>>7),61|t))^t;return((t^(t>>>14))>>>0)/4294967296};
+const shape=()=>{const[,f,o]=O[id],p=Array.from({length:K+1},(_,i)=>{const[r,z]=f(i/K,m.c);return[r*m.w/2,z*m.h]}),out=Array.from({length:72},(_,i)=>o(i/72*2*Math.PI));return{p,out}};
+// the strip where angles stay as they are: dv = ds / r
+const strip=p=>{const v=[0];for(let i=0;i<K;i++){const a=p[i],b=p[i+1];v.push(v[i]+Math.hypot(b[0]-a[0],b[1]-a[1])/Math.max(3,(a[0]+b[0])/2))}return v};
+const clip=(p,nx,ny,c)=>{const o=[];for(let i=0;i<p.length;i++){const a=p[i],b=p[(i+1)%p.length],u=nx*a[0]+ny*a[1]-c,w=nx*b[0]+ny*b[1]-c;if(u<=0)o.push(a);if(u*w<0){const t=u/(u-w);o.push([a[0]+(b[0]-a[0])*t,a[1]+(b[1]-a[1])*t])}}return o};
+let cells=[],cur=null;
+const seeds=(p,v)=>{const r=rnd(5),T=2*Math.PI,long=v[K],at=y=>{let i=0;while(i<K-1&&v[i+1]<y)i++;const t=(y-v[i])/(v[i+1]-v[i]||1);return[p[i][0]+(p[i+1][0]-p[i][0])*t,i/K+t/K]},kind=mode==='default'?O[id][10]:'even',n=m.n,s=[];
+if(kind==='print'){const nx=Math.max(4,Math.round(Math.sqrt(n*T/long/2))),dx=T/nx,ny=Math.max(2,Math.ceil(long/(dx/2)));for(let j=0;j<ny;j++)for(let i=0;i<nx;i++)s.push([(i+(j%2)/2+(r()-.5)*.16)*dx,(j+.5+(r()-.5)*.3)*long/ny]);return s}
+const d=y=>{const t=at(y)[1];return kind==='foot'?2.4-1.9*t:kind==='eye'?.55+2.4*Math.exp(-(((t-.22)/.24)**2)):1},rm=Math.max(...p.map(q=>q[0]));
+while(s.length<n){let b,bd=-1;for(let k=0,g=0;k<9&&g<400;g++){const y=r()*long,R=at(y)[0];if(r()>(R/rm)**2)continue;k++;const x=r()*T;let e=1e9;for(const q of s){let dx=Math.abs(q[0]-x);dx=Math.min(dx,T-dx);e=Math.min(e,Math.hypot(dx,q[1]-y))}e*=R*Math.sqrt(d(y));if(e>bd){bd=e;b=[x,y]}}s.push(b)}return s};
+const build=()=>{const{p,out}=shape(),v=strip(p),T=2*Math.PI,l=seeds(p,v);cells=l.map(([x,y],i)=>{let q=[[x-T/2,0],[x+T/2,0],[x+T/2,v[K]],[x-T/2,v[K]]];l.forEach((o,j)=>{for(const w of[-T,0,T]){if(i===j&&!w)continue;const dx=o[0]+w-x,dy=o[1]-y,e=Math.hypot(dx,dy);if(e>1e-6&&e<2.4)q=clip(q,dx/e,dy/e,((o[0]+w)**2-x*x+o[1]**2-y*y)/2/e)}});const c=[];q.forEach((a,k)=>{const b=q[(k+1)%q.length],s=Math.max(1,Math.ceil(Math.hypot(b[0]-a[0],b[1]-a[1])/.16));for(let t=0;t<s;t++)c.push([a[0]+(b[0]-a[0])*t/s,(a[1]+(b[1]-a[1])*t/s)/v[K]])});return c});
+// places on the strip as shares of the side line
+cells=cells.map(c=>c.map(([a,y])=>{const w=y*v[K];let i=0;while(i<K-1&&v[i+1]<w)i++;return[a,(i+(w-v[i])/(v[i+1]-v[i]||1))/K]}));from=cur;cur={p,out};mix=from&&!still?0:1};
+const now=()=>{if(mix>=1||!from)return cur;const e=S(mix),f=(a,b)=>a+(b-a)*e;return{p:cur.p.map((q,i)=>[f(from.p[i][0],q[0]),f(from.p[i][1],q[1])]),out:cur.out.map((q,i)=>f(from.out[i],q))}};
+const draw=()=>{const g=now(),top=Math.max(...g.p.map(q=>q[1])),R=Math.max(...g.p.map(q=>q[0])),k=Math.min(390/(2*R),330/(top*.9+R*.9)),cs=Math.cos(.42),sn=Math.sin(.42);const pt=([a,t])=>{const i=Math.min(K-1,Math.floor(t*K)),f=t*K-i,r0=g.p[i][0]+(g.p[i+1][0]-g.p[i][0])*f,z=g.p[i][1]+(g.p[i+1][1]-g.p[i][1])*f;const w=((a/(2*Math.PI))%1+1)%1*72,j=Math.floor(w),h=w-j,r=r0*(g.out[j%72]*(1-h)+g.out[(j+1)%72]*h),x=r*Math.cos(a+turn),y=r*Math.sin(a+turn);return[220+x*k,200-((z-top/2)*cs-y*sn)*k]};
+let back='',front='';for(const c of cells){const q=c.map(pt);let s=0;for(let i=0;i<q.length;i++){const a=q[i],b=q[(i+1)%q.length];s+=a[0]*b[1]-b[0]*a[1]}const d='M'+q.map(a=>a[0].toFixed(1)+' '+a[1].toFixed(1)).join('L')+'z';if(s>0)back+=d;else front+=d}
+$('shape').innerHTML=`<path d="${back}" fill="none" stroke="var(--teal)" stroke-width="2" opacity=".28"/><path d="${front}" fill="var(--teal)" fill-opacity=".07" stroke="var(--teal)" stroke-width="3.6" stroke-linejoin="round"/>`;
+const q=Math.min(50/R,100/top);$('side').innerHTML=`<path d="M60 8V112" stroke="var(--line)" stroke-dasharray="4 4"/><path d="M${g.p.map(a=>(60+a[0]*q).toFixed(1)+' '+(60+top*q/2-a[1]*q).toFixed(1)).join('L')}" fill="none" stroke="var(--cut)" stroke-width="4" stroke-linecap="round"/><path d="M${g.p.map(a=>(60-a[0]*q).toFixed(1)+' '+(60+top*q/2-a[1]*q).toFixed(1)).join('L')}" fill="none" stroke="var(--line)" stroke-width="2"/>`;
+$('outl').innerHTML=`<path d="M${g.out.map((r,i)=>(60+50*r*Math.cos(i/36*Math.PI)).toFixed(1)+' '+(60+50*r*Math.sin(i/36*Math.PI)).toFixed(1)).join('L')}z" fill="none" stroke="var(--cut)" stroke-width="4" stroke-linejoin="round"/>`};
+const text=()=>{$('usename').textContent=O[id][11];$('usewhy').textContent=O[id][12]};
+const dims=()=>{const o=O[id];$('dims').innerHTML=[['h','Height',20,240,1,m.h,' mm'],['w','Width',60,240,1,m.w,' mm'],['c',o[5],o[6],o[7],.01,m.c,''],['n','Cells',40,220,5,m.n,'']].map(([k,t,a,b,s,v,u])=>`<label for="d${k}">${t} <b id="v${k}"></b></label><input type="range" id="d${k}" min="${a}" max="${b}" step="${s}" value="${v}">`).join('');vals()};
+const vals=()=>{for(const k of'hwn')$('v'+k).textContent=m[k]+(k==='n'?'':' mm');$('vc').textContent=id==='ball'?Math.round(Math.sin(m.c)*m.w)+' mm':Math.round(m.c*m.w)+' mm'};
+$('dims').oninput=e=>{m[e.target.id[1]]=+e.target.value;vals();build();from=null;mix=1;draw()};
+const load=k=>{id=k;const o=O[k];m={h:o[3],w:o[4],c:o[8],n:o[9]};dims();text();build();draw()};
+load('lamp');chips('shapes',Object.entries(O).map(([k,o])=>[k,o[0]]),()=>id,load);chips('seedk',[['default','Seeds for this use'],['even','Even seeds']],()=>mode,v=>{mode=v;build();from=null;mix=1;draw()});
+let seen=false,last=0;const io=new IntersectionObserver(([e])=>{seen=e.isIntersecting});io.observe($('shape'));if(!still){const tick=t=>{if(seen&&t-last>40){const dt=Math.min(100,t-last);last=t;turn+=dt*.00035;if(mix<1)mix=Math.min(1,mix+dt/700);draw()}requestAnimationFrame(tick)};requestAnimationFrame(tick)}}
+// 6 bridge
+$('bridge').innerHTML=D.bridge.map(b=>`<figure><svg viewBox="0 -8 200 74" role="img" aria-label="${b.name}: ${pct(b.stiff)} of the full plate">${b.path?`<path d="${b.path}" stroke="var(--teal)" stroke-width=".56" fill="none"/>`:'<rect width="200" height="60" fill="var(--teal)" opacity=".4"/>'}<path d="M0 60l-4 5h8zM200 60l-4 5h8z" fill="var(--ink)"/><path d="${Array.from({length:10},(_,i)=>`M${10+i*20} -7v5m-1.5-2l1.5 2l1.5-2`).join('')}" stroke="var(--cut)" stroke-width="1" fill="none"/></svg><div class="bar${b.hot?' hot':''}" style="grid-template-columns:minmax(0,10.5em) minmax(0,1fr) 3.4em"><span>${b.name}</span><span><i style="width:${b.stiff/.45*100}%"></i></span><span>${pct(b.stiff)}</span></div></figure>`).join('')+'<p class="note" style="align-self:center">Percent of the stiffness of the full, unopened plate. Voronoi and triangles are the middle of three random patterns. The arrows are the load, the small feet hold the ends.</p>';
+$('shelf').innerHTML='<p style="margin:0 0 4px"><b>A shelf loaded from above, 45 % of the plastic</b></p>'+bars([['Voronoi, 6 mm thick',.32,1,'32 %'],['Closed, 2.7 mm thick',.19,0,'19 %']],.45)+'<p class="note">Of the stiffness of a closed plate 6 mm thick. Held at two edges, pressed in the middle. The closed plate is read from a curve between measured ones.</p>';
+// 7 light by height
+{const l=D.lamp,w=360,h=250,x=v=>70+v*280,y=i=>205-i*25;$('bands').innerHTML=`<svg viewBox="0 0 ${w} ${h}" role="img" aria-label="Direct light by height, even seeds and smaller cells below"><path d="M70 15V215H350" stroke="var(--soft)" fill="none"/>${[.5,.7,.9].map(v=>`<path d="M${x(v)} 15V215" stroke="var(--line)"/><text x="${x(v)}" y="231" font-size="12" text-anchor="middle" fill="var(--soft)">${v*100} %</text>`).join('')}<text x="62" y="34" font-size="13" text-anchor="end" fill="var(--soft)">above</text><text x="62" y="210" font-size="13" text-anchor="end" fill="var(--soft)">below</text>${[['even','var(--soft)'],['smaller below','var(--cut)']].map(([n,c])=>{const b=l.find(q=>q.cells===n&&q.kind==='Net').bands;return`<path d="M${b.map((v,i)=>x(v).toFixed(1)+' '+y(i)).join('L')}" fill="none" stroke="${c}" stroke-width="4" stroke-linejoin="round"/>`}).join('')}<text x="${x(.67)}" y="46" font-size="13" text-anchor="end" fill="var(--soft)">even</text><text x="${x(.855)}" y="120" font-size="13" font-weight="600" fill="var(--cut)">smaller</text><text x="${x(.855)}" y="136" font-size="13" font-weight="600" fill="var(--cut)">below</text></svg><figcaption>Share of the direct light that gets out, at each height of the shade. Measured, one net.</figcaption>`}
+for(const t of document.querySelectorAll('.stack'))for(const w of t.tBodies[0].rows)[...w.cells].forEach((c,i)=>{c.dataset.l=t.tHead.rows[0].cells[i].textContent});
+$('finetext').textContent=D.fine||'';
+}</script></body></html>

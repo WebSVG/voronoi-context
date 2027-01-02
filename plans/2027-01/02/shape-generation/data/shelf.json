@@ -1,0 +1,9 @@
+[
+{"name":"closed","mm":1.5,"weight":0.25,"stiff":0.0422},
+{"name":"closed","mm":3,"weight":0.5,"stiff":0.2453},
+{"name":"closed","mm":4.5,"weight":0.75,"stiff":0.5779},
+{"name":"closed","mm":6,"weight":1,"stiff":1.0000},
+{"name":"voronoi","mm":6,"weight":0.45,"bar":3.72,"stiff":0.3197},
+{"name":"voronoi","mm":6,"weight":0.45,"bar":3.57,"stiff":0.3069},
+{"name":"voronoi","mm":6,"weight":0.45,"bar":3.69,"stiff":0.3321}
+]

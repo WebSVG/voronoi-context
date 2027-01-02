@@ -1,0 +1,15 @@
+[package]
+name = "shape-lab"
+version = "0.1.0"
+edition = "2021"
+license = "MIT"
+description = "Measures shapes of the engine: weight, light, what hangs in the air while printing, and stiffness"
+publish = false
+
+[dependencies]
+# the engine of ../voronoi, only read, never changed
+voronoi-core = { path = "../../../../../../../voronoi/core" }
+
+[profile.release]
+opt-level = 3
+lto = true

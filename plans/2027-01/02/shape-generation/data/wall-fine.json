@@ -1,0 +1,9 @@
+[
+{"name":"tube","kind":"Solid","depth":2.0,"cm3":39.32,"light":0.000,"air":0.0000,"far":0.0000,"reach":0.0,"islands":0,"top":6.290,"side":0.0090,"steps":900},
+{"name":"tube","kind":"Solid","depth":4.0,"cm3":76.38,"light":0.000,"air":0.0000,"far":0.0000,"reach":0.0,"islands":0,"top":12.324,"side":0.0696,"steps":900},
+{"name":"seed1","kind":"Net","depth":4.0,"cm3":23.20,"light":0.611,"air":0.0229,"far":0.0003,"reach":6.9,"islands":0,"top":0.686,"side":0.0106,"steps":1200,"wide":14.9,"below":0,"open":90,"windows":0,"triangles":14072},
+{"name":"seed1","kind":"Net","depth":14.0,"cm3":70.41,"light":0.332,"air":0.0208,"far":0.0001,"reach":6.9,"islands":0,"top":3.096,"side":0.3873,"steps":1200,"wide":14.9,"below":0,"open":90,"windows":0,"triangles":22128},
+{"name":"seed1","kind":"Double","depth":9.0,"cm3":36.28,"light":0.493,"air":0.0275,"far":0.0010,"reach":7.9,"islands":16,"top":0.708,"side":0.0803,"steps":1500,"wide":14.9,"below":0,"open":90,"windows":216,"triangles":30384},
+{"name":"seed1","kind":"Double","depth":14.0,"cm3":49.26,"light":0.408,"air":0.0283,"far":0.0009,"reach":9.6,"islands":75,"top":0.737,"side":0.2521,"steps":1800,"wide":14.9,"below":0,"open":90,"windows":216,"triangles":32024},
+{"name":"seed1","kind":"Foam","depth":14.0,"cm3":53.80,"light":0.231,"air":0.0184,"far":0.0000,"reach":5.0,"islands":4,"top":2.142,"side":0.3012,"steps":1500,"wide":14.9,"below":93,"open":185,"windows":637,"triangles":81122}
+]

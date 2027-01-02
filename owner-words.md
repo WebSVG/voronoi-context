@@ -541,3 +541,21 @@ On putting this version on voronoi-editor.web.app:
 On uploading the settings fix for returning visitors too:
 
 > sure go ahead, take your time, switch it after
+
+On what is generated inside, objects with generators and seeds for each use, 2 January 2027:
+
+> I think I'd like to dive deeper in the core or our business which is the algorithms of shapes generation, I'm currently not convinced of the foam with not full depth, so I'd like a systematic analysis of generated interior for say 3 ways, foam only first, double net, then mixtures of mid depth and so on.
+> to experiment with this, I'd like to give 3d shapes a first class generator help, I'm thinking of two levels of generation, first root shapes, e.g. ball, box, star, cup, plate, if you can start splitting categories and then create one examplemper category. if we can start a database of "most useful/downloaded" objects by makers, and dedicate parametric generators for them.
+> second step is how to voronoi them, imagine a bridge with full side, we want to empty it to make it lighter yet keep it solid, voronoi could seed it to transform it, is this a wrong direction, should we stay in more artistic ? lamp, covers, bowls. Let's do this survey based, mainpoint is:
+> - parametric objects generation
+> - for those objects we can offed a default voronoi seeds placement optimal for a specific usecase
+> - then we dive on the resulting geometric profile of the voronoisation, e.g. can it be prnted, overhang, detaisl.
+> we also still missing coral I think.
+> What do you think ? let's discuss before starting changes, if you can do surveys and theoretical analysis and make an argumented report html svg animations helping to understand
+
+On where the numbers come from, and a survey of other algorithms before coral, the same day:
+
+> not download from us but from public other websites, statistics from internet.
+> - can we before touching coral, make an assessment of our out of voronoi extensions, e.g. you said triangle, bones, corals, can you here split in a separate survey documents of most impressive algorithms that stand between technical mec usefulness and artistic look, and that we can compute in vectorial form for endless precision of almost.
+> so we have paramteric objects, we transform them.
+> We might also want to explore where the generation is what also generates the whole objects withoutnpredefined outer shape, although I'm not sure here if this makes sense, basically that algo generation params are part of the full paramterisation surface of the object to be generated, just ideas

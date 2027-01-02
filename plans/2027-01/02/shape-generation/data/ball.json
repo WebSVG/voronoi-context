@@ -1,0 +1,8 @@
+[
+{"n":25,"seed":1,"cm3":21.8,"full":0.081,"air":0.024,"far":0.0003,"reach":9.8,"islands":2},
+{"n":25,"seed":2,"cm3":20.7,"full":0.077,"air":0.024,"far":0.0000,"reach":8.6,"islands":0},
+{"n":60,"seed":1,"cm3":35.5,"full":0.133,"air":0.022,"far":0.0001,"reach":8.4,"islands":3},
+{"n":60,"seed":2,"cm3":35.1,"full":0.131,"air":0.022,"far":0.0001,"reach":8.5,"islands":3},
+{"n":120,"seed":1,"cm3":52.1,"full":0.194,"air":0.021,"far":0.0001,"reach":11.0,"islands":2},
+{"n":120,"seed":2,"cm3":52.2,"full":0.195,"air":0.021,"far":0.0002,"reach":16.7,"islands":1}
+]
